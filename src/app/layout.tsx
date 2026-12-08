@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -26,8 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
-      <body className="font-sans antialiased bg-canvas text-slate-100 selection:bg-emerald-500/30">
+    <html
+      lang="id"
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="paper-grain font-sans antialiased bg-ocean-deep text-ink selection:bg-marigold/40">
         {children}
       </body>
     </html>

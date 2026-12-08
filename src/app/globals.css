@@ -1,31 +1,131 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #080c14;
-  --bg-surface: #0f1624;
-  --bg-elevated: #151e30;
-  --border-subtle: #1f2b42;
-  --text-primary: #e8eef9;
-  --text-muted: #8ea0be;
+  /* Reference Paper-Cut Diorama Palette */
+  --paper-ocean-deep: #0c3b57;
+  --paper-ocean: #104f73;
+  --paper-cerulean: #1b6b93;
+  --paper-sky: #3895ba;
+  --paper-mist: #7ec4dc;
+
+  --paper-crimson: #b82019;
+  --paper-vermilion: #de3522;
+  --paper-tangerine: #f25c2a;
+  --paper-marigold: #ffb33b;
+  --paper-sun: #ffd166;
+
+  --paper-cream: #fff5e4;
+  --paper-sand: #f4e4c8;
+  --paper-edge: #dbc29d;
+
+  --ink-deep: #0b2d42;
+  --ink-muted: #4b6475;
 }
 
 @theme inline {
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-line: var(--border-subtle);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-ocean-deep: var(--paper-ocean-deep);
+  --color-ocean: var(--paper-ocean);
+  --color-cerulean: var(--paper-cerulean);
+  --color-sky-cut: var(--paper-sky);
+  --color-mist: var(--paper-mist);
+  --color-crimson: var(--paper-crimson);
+  --color-vermilion: var(--paper-vermilion);
+  --color-tangerine: var(--paper-tangerine);
+  --color-marigold: var(--paper-marigold);
+  --color-sun: var(--paper-sun);
+  --color-cream: var(--paper-cream);
+  --color-sand: var(--paper-sand);
+  --color-edge: var(--paper-edge);
+  --color-ink: var(--ink-deep);
+  --color-ink-muted: var(--ink-muted);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html,
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  background-color: var(--paper-ocean-deep);
+  color: var(--ink-deep);
   min-height: 100%;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Tactile cut cardstock sheet floating over deep teal paper */
+.paper-sheet {
+  background-color: var(--paper-cream);
+  color: var(--ink-deep);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 4px solid var(--paper-edge);
+  box-shadow:
+    0 12px 26px -6px rgba(5, 24, 38, 0.45),
+    0 3px 6px rgba(5, 24, 38, 0.28);
+}
+
+/* Subtle recessed paper tray inside a cardstock sheet */
+.paper-well {
+  background-color: var(--paper-sand);
+  border: 1px solid #e2cca8;
+  box-shadow: inset 0 2px 4px rgba(11, 45, 66, 0.08);
+}
+
+/* Deep blue cut-paper panel */
+.paper-blue {
+  background-color: var(--paper-ocean);
+  color: var(--paper-cream);
+  border-top: 1.5px solid rgba(126, 196, 220, 0.35);
+  border-bottom: 4px solid #08293d;
+  box-shadow:
+    0 12px 24px -6px rgba(4, 20, 31, 0.52),
+    0 2px 6px rgba(4, 20, 31, 0.3);
+}
+
+/* Tactile layered paper button */
+.paper-btn {
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.paper-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+/* Subtle matte paper grain overlay (zero external assets) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Custom warm paper range slider */
+input[type="range"].paper-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: #e2cca8;
+  box-shadow: inset 0 1px 2px rgba(11, 45, 66, 0.18);
+}
+
+input[type="range"].paper-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--paper-vermilion);
+  border: 2.5px solid var(--paper-cream);
+  box-shadow: 0 2px 5px rgba(11, 45, 66, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].paper-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--paper-vermilion);
+  border: 2.5px solid var(--paper-cream);
+  box-shadow: 0 2px 5px rgba(11, 45, 66, 0.35);
+  cursor: pointer;
 }
