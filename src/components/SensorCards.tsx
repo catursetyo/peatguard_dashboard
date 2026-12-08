@@ -1,14 +1,6 @@
 "use client";
 
 import {
-  Droplets,
-  Flame,
-  Gauge,
-  Thermometer,
-  Wind,
-  AlertTriangle,
-} from "lucide-react";
-import {
   FIRMWARE_THRESHOLDS,
   RISK_META,
   type PriorityResult,
@@ -17,43 +9,43 @@ import {
   type ZoneMeta,
 } from "@/lib/telemetry";
 
-export const RISK_STYLES: Record<
+export const RISK_PALETTE: Record<
   RiskLevel,
   {
-    badge: string;
+    strip: string;
     dot: string;
     bar: string;
-    panel: string;
     text: string;
+    btn: string;
   }
 > = {
   1: {
-    badge: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300",
-    dot: "bg-emerald-400",
-    bar: "bg-emerald-400",
-    panel: "border-emerald-500/25 bg-emerald-500/5",
-    text: "text-emerald-300",
+    strip: "bg-cerulean",
+    dot: "bg-cerulean",
+    bar: "bg-cerulean",
+    text: "text-ocean",
+    btn: "bg-cerulean text-cream border-ocean-deep hover:bg-ocean",
   },
   2: {
-    badge: "border-amber-500/40 bg-amber-500/15 text-amber-300",
-    dot: "bg-amber-400",
-    bar: "bg-amber-400",
-    panel: "border-amber-500/25 bg-amber-500/5",
-    text: "text-amber-300",
+    strip: "bg-marigold",
+    dot: "bg-marigold",
+    bar: "bg-marigold",
+    text: "text-[#9A5D00]",
+    btn: "bg-marigold text-ink border-[#C98114] hover:brightness-105",
   },
   3: {
-    badge: "border-orange-500/45 bg-orange-500/15 text-orange-300",
-    dot: "bg-orange-400",
-    bar: "bg-orange-400",
-    panel: "border-orange-500/35 bg-orange-500/10",
-    text: "text-orange-300",
+    strip: "bg-tangerine",
+    dot: "bg-tangerine",
+    bar: "bg-tangerine",
+    text: "text-[#B53A10]",
+    btn: "bg-tangerine text-cream border-[#B53A10] hover:brightness-105",
   },
   4: {
-    badge: "border-red-500/55 bg-red-500/20 text-red-200",
-    dot: "bg-red-500",
-    bar: "bg-red-500",
-    panel: "border-red-500/45 bg-red-500/12",
-    text: "text-red-300",
+    strip: "bg-vermilion",
+    dot: "bg-vermilion",
+    bar: "bg-vermilion",
+    text: "text-crimson",
+    btn: "bg-vermilion text-cream border-crimson hover:bg-crimson",
   },
 };
 
@@ -61,7 +53,7 @@ export function formatRelativeAge(
   timestamp: number | null,
   nowMs: number
 ): string {
-  if (!timestamp) return "Menunggu data...";
+  if (!timestamp) return "Menunggu data";
   const diffSec = Math.max(0, Math.floor((nowMs - timestamp) / 1000));
   if (diffSec < 5) return "Baru saja";
   if (diffSec < 60) return `${diffSec} dtk lalu`;
@@ -71,14 +63,14 @@ export function formatRelativeAge(
   return `${diffHour} jam lalu`;
 }
 
-function getMetricTone(
+function getMetricAccent(
   value: number | null,
   check: { critical?: boolean; warning?: boolean }
 ): string {
-  if (value === null) return "border-slate-700/80 bg-surface";
-  if (check.critical) return "border-red-500/45 bg-red-500/8";
-  if (check.warning) return "border-amber-500/40 bg-amber-500/8";
-  return "border-line bg-surface";
+  if (value === null) return "bg-edge";
+  if (check.critical) return "bg-vermilion";
+  if (check.warning) return "bg-marigold";
+  return "bg-cerulean";
 }
 
 interface SensorCardsProps {
@@ -95,21 +87,19 @@ export function SensorCards({
   nowMs,
 }: SensorCardsProps) {
   const level: RiskLevel | null = latest ? latest.level : null;
-  const riskStyle = level ? RISK_STYLES[level] : null;
+  const palette = level ? RISK_PALETTE[level] : null;
   const riskInfo = level ? RISK_META[level] : null;
 
   const cards = [
     {
       key: "water",
       label: "Tinggi Muka Air",
-      sensor: "SR04M-2",
       value: latest?.waterCm ?? null,
-      display: latest?.waterCm !== null && latest ? latest.waterCm.toFixed(1) : null,
+      display:
+        latest?.waterCm !== null && latest ? latest.waterCm.toFixed(1) : null,
       unit: "cm",
       hint: `<${FIRMWARE_THRESHOLDS.waterWaspadaMinCm} Aman · >${FIRMWARE_THRESHOLDS.waterSiagaGtCm} Siaga`,
-      icon: Droplets,
-      iconColor: "text-sky-400",
-      tone: getMetricTone(latest?.waterCm ?? null, {
+      accent: getMetricAccent(latest?.waterCm ?? null, {
         critical:
           latest?.waterCm !== null &&
           latest !== null &&
@@ -123,14 +113,12 @@ export function SensorCards({
     {
       key: "soil",
       label: "Suhu Bawah Tanah",
-      sensor: "DS18B20",
       value: latest?.soilC ?? null,
-      display: latest?.soilC !== null && latest ? latest.soilC.toFixed(1) : null,
+      display:
+        latest?.soilC !== null && latest ? latest.soilC.toFixed(1) : null,
       unit: "°C",
       hint: `<${FIRMWARE_THRESHOLDS.soilAmanLtC} Aman · ≥${FIRMWARE_THRESHOLDS.soilApiMinC} Api Aktif`,
-      icon: Flame,
-      iconColor: "text-orange-400",
-      tone: getMetricTone(latest?.soilC ?? null, {
+      accent: getMetricAccent(latest?.soilC ?? null, {
         critical:
           latest?.soilC !== null &&
           latest !== null &&
@@ -144,14 +132,12 @@ export function SensorCards({
     {
       key: "gas",
       label: "Gas & Asap",
-      sensor: "MQ-2 (12-bit)",
       value: latest?.gasAdc ?? null,
-      display: latest?.gasAdc !== null && latest ? String(latest.gasAdc) : null,
+      display:
+        latest?.gasAdc !== null && latest ? String(latest.gasAdc) : null,
       unit: "ADC",
-      hint: `0–4095 · ≥${FIRMWARE_THRESHOLDS.gasApiMinAdc} Api Aktif`,
-      icon: Gauge,
-      iconColor: "text-rose-400",
-      tone: getMetricTone(latest?.gasAdc ?? null, {
+      hint: `≥${FIRMWARE_THRESHOLDS.gasApiMinAdc} Api Aktif`,
+      accent: getMetricAccent(latest?.gasAdc ?? null, {
         critical:
           latest?.gasAdc !== null &&
           latest !== null &&
@@ -163,33 +149,26 @@ export function SensorCards({
     {
       key: "air",
       label: "Suhu Udara",
-      sensor: "DHT22",
       value: latest?.airC ?? null,
       display: latest?.airC !== null && latest ? latest.airC.toFixed(1) : null,
       unit: "°C",
       hint: `≥${FIRMWARE_THRESHOLDS.airSiagaMinC}°C Siaga`,
-      icon: Thermometer,
-      iconColor: "text-amber-400",
-      tone: getMetricTone(latest?.airC ?? null, {
+      accent: getMetricAccent(latest?.airC ?? null, {
         critical:
           latest?.airC !== null &&
           latest !== null &&
           latest.airC >= FIRMWARE_THRESHOLDS.airSiagaMinC,
-        warning:
-          latest?.airC !== null && latest !== null && latest.airC >= 32,
+        warning: latest?.airC !== null && latest !== null && latest.airC >= 32,
       }),
     },
     {
       key: "rh",
       label: "Kelembapan Udara",
-      sensor: "DHT22",
       value: latest?.rh ?? null,
       display: latest?.rh !== null && latest ? String(latest.rh) : null,
       unit: "%RH",
       hint: `≤${FIRMWARE_THRESHOLDS.rhWaspadaMaxPct}% Waspada · ≤${FIRMWARE_THRESHOLDS.rhSiagaMaxPct}% Siaga`,
-      icon: Wind,
-      iconColor: "text-emerald-400",
-      tone: getMetricTone(latest?.rh ?? null, {
+      accent: getMetricAccent(latest?.rh ?? null, {
         critical:
           latest?.rh !== null &&
           latest !== null &&
@@ -204,120 +183,105 @@ export function SensorCards({
 
   return (
     <section aria-label="Ringkasan Sensor Real-Time" className="space-y-4">
-      <div
-        className={`flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between ${
-          riskStyle ? riskStyle.panel : "border-line bg-surface"
-        }`}
-      >
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-semibold text-slate-50">{zone.name}</h2>
-            <span className="rounded-md border border-line bg-elevated px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-slate-300">
-              {zone.kind === "fisik" ? "Node Fisik" : "Node Virtual"}
-            </span>
-            {latest && (
-              <span className="rounded-md border border-line bg-canvas/70 px-2 py-0.5 text-[11px] text-slate-400">
-                {latest.source === "mqtt" ? "Live EMQX" : "Histori ThingSpeak"}
+      <div className="paper-sheet overflow-hidden rounded-2xl">
+        <div className={`h-2 w-full ${palette ? palette.strip : "bg-edge"}`} />
+        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-ink">
+              {zone.name}
+              <span className="ml-2 text-sm font-medium text-ink-muted">
+                · {zone.location}
               </span>
-            )}
-          </div>
-          <p className="text-sm text-slate-400">
-            {zone.location}
-            {riskInfo ? ` — ${riskInfo.summary}` : " — Belum ada telemetri masuk."}
-          </p>
-          {riskInfo && (
-            <p className="text-xs text-slate-500">
-              Indikator perangkat: {riskInfo.ledHint}
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              {riskInfo ? riskInfo.summary : "Belum ada telemetri yang diterima."}
             </p>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 sm:justify-end">
-          {level && riskStyle && riskInfo ? (
-            <div
-              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold ${riskStyle.badge}`}
-            >
-              <span
-                className={`h-2.5 w-2.5 rounded-full ${riskStyle.dot} ${
-                  level >= 3 ? "animate-pulse" : ""
-                }`}
-              />
-              <span>
-                Level {level} · {riskInfo.label}
-              </span>
-            </div>
-          ) : (
-            <div className="inline-flex items-center gap-2 rounded-xl border border-line bg-elevated px-3.5 py-2 text-sm font-medium text-slate-400">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-              <span>Menunggu Sinyal</span>
-            </div>
-          )}
-
-          <div className="rounded-xl border border-line bg-canvas/80 px-3.5 py-2 text-right">
-            <div className="text-[11px] uppercase tracking-wider text-slate-500">
-              Skor Prioritas
-            </div>
-            <div className="font-mono text-lg font-bold tabular-nums text-slate-100">
-              {priority ? `${priority.score}` : "—"}
-              <span className="text-xs font-normal text-slate-500">/100</span>
-            </div>
           </div>
 
-          <div className="text-right text-xs text-slate-400">
-            <div className="text-[11px] uppercase tracking-wider text-slate-500">
-              Pembaruan
+          <div className="flex flex-wrap items-center gap-6 border-t border-edge/80 pt-3 sm:border-t-0 sm:pt-0">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Status Risiko
+              </div>
+              {level && palette && riskInfo ? (
+                <div
+                  className={`mt-0.5 flex items-center gap-2 text-sm font-bold ${palette.text}`}
+                >
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full ${palette.dot} ${
+                      level >= 3 ? "animate-pulse" : ""
+                    }`}
+                  />
+                  <span>
+                    Level {level} · {riskInfo.label}
+                  </span>
+                </div>
+              ) : (
+                <div className="mt-0.5 text-sm font-semibold text-ink-muted">
+                  Menunggu sinyal
+                </div>
+              )}
             </div>
-            <div className="font-mono tabular-nums text-slate-300">
-              {formatRelativeAge(latest?.timestamp ?? null, nowMs)}
+
+            <div className="border-l border-edge pl-5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Prioritas
+              </div>
+              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-ink">
+                {priority ? priority.score : "—"}
+                <span className="text-xs font-medium text-ink-muted">/100</span>
+              </div>
+            </div>
+
+            <div className="border-l border-edge pl-5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Pembaruan
+              </div>
+              <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-ink">
+                {formatRelativeAge(latest?.timestamp ?? null, nowMs)}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((card) => {
-          const Icon = card.icon;
           const isSensorError = latest !== null && card.value === null;
           return (
             <article
               key={card.key}
-              className={`flex flex-col justify-between rounded-2xl border p-4 transition ${card.tone}`}
+              className="paper-sheet overflow-hidden rounded-2xl"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-xs font-medium text-slate-400">
-                    {card.label}
-                  </p>
-                  <p className="text-[11px] text-slate-500">{card.sensor}</p>
-                </div>
-                <div className="rounded-lg border border-line bg-canvas/70 p-2">
-                  <Icon className={`h-4 w-4 ${card.iconColor}`} />
-                </div>
-              </div>
+              <div className={`h-1.5 w-full ${card.accent}`} />
+              <div className="flex h-full flex-col justify-between p-4">
+                <p className="text-xs font-semibold text-ink-muted">
+                  {card.label}
+                </p>
 
-              <div className="my-3">
-                {isSensorError ? (
-                  <div className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300">
-                    <AlertTriangle className="h-3.5 w-3.5" />
-                    <span>Sensor Error</span>
-                  </div>
-                ) : card.display !== null ? (
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-mono text-2xl font-bold tracking-tight tabular-nums text-slate-50">
-                      {card.display}
+                <div className="my-3">
+                  {isSensorError ? (
+                    <span className="text-sm font-bold text-crimson">
+                      Sensor Error
                     </span>
-                    <span className="text-xs font-medium text-slate-400">
-                      {card.unit}
+                  ) : card.display !== null ? (
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="font-mono text-3xl font-extrabold tracking-tight tabular-nums text-ink">
+                        {card.display}
+                      </span>
+                      <span className="text-xs font-semibold text-ink-muted">
+                        {card.unit}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="font-mono text-3xl font-bold text-edge">
+                      —
                     </span>
-                  </div>
-                ) : (
-                  <span className="font-mono text-2xl font-bold text-slate-600">
-                    —
-                  </span>
-                )}
-              </div>
+                  )}
+                </div>
 
-              <p className="text-[11px] text-slate-500">{card.hint}</p>
+                <p className="text-[11px] text-ink-muted">{card.hint}</p>
+              </div>
             </article>
           );
         })}

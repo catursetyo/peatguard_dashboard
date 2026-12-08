@@ -4,14 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import mqtt, { type MqttClient } from "mqtt";
 import {
-  AlertOctagon,
-  Flame,
-  LogOut,
-  Wifi,
-  WifiOff,
-  UserCheck,
-} from "lucide-react";
-import {
   buildFirmwarePayload,
   buildTelemetryTopic,
   computePriorityScore,
@@ -21,7 +13,8 @@ import {
   type TelemetryPoint,
   type ZoneId,
 } from "@/lib/telemetry";
-import { SensorCards, RISK_STYLES } from "@/components/SensorCards";
+import { PaperHorizonBanner } from "@/components/PaperDiorama";
+import { SensorCards, RISK_PALETTE } from "@/components/SensorCards";
 import { TelemetryCharts } from "@/components/TelemetryCharts";
 import {
   PriorityAndSimulator,
@@ -127,7 +120,6 @@ export function DashboardClient({
     return () => controller.abort();
   }, [router]);
 
-  // Keep relative "X dtk lalu" indicators fresh without re-fetching
   useEffect(() => {
     const id = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(id);
@@ -250,102 +242,88 @@ export function DashboardClient({
     : null;
 
   return (
-    <div className="min-h-screen bg-canvas text-slate-100">
-      <header className="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-              <Flame className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-base font-bold tracking-tight text-slate-50">
-                PEATGUARD
-              </h1>
-              <p className="text-xs text-slate-400">
-                Monitoring Lahan Gambut · Kelompok 6 ITS
-              </p>
-            </div>
+    <div className="min-h-screen bg-ocean-deep pb-12 text-ink">
+      {/* Paper-cut sunset-to-ocean horizon header */}
+      <header className="relative overflow-hidden">
+        <PaperHorizonBanner />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 pb-12 pt-6 sm:px-6">
+          <div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-cream drop-shadow-[0_2px_4px_rgba(58,10,6,0.45)]">
+              PEATGUARD
+            </h1>
+            <p className="text-xs font-medium text-cream/90 drop-shadow-[0_1px_2px_rgba(58,10,6,0.45)]">
+              Monitoring Lahan Gambut · Kelompok 6 ITS
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-mist/25 bg-ocean-deep/85 px-4 py-2 text-xs text-cream shadow-lg backdrop-blur-xs">
+            <span
               title={`${mqttUrl} (${topicPrefix}/+/${topicGroup}/telemetry)`}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium ${
-                mqttStatus === "connected"
-                  ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-300"
-                  : mqttStatus === "connecting"
-                    ? "border-amber-500/35 bg-amber-500/10 text-amber-300"
-                    : "border-red-500/35 bg-red-500/10 text-red-300"
-              }`}
+              className="inline-flex items-center gap-2 font-semibold"
             >
-              {mqttStatus === "connected" ? (
-                <Wifi className="h-3.5 w-3.5" />
-              ) : (
-                <WifiOff className="h-3.5 w-3.5" />
-              )}
-              <span>
-                {mqttStatus === "connected"
-                  ? "EMQX Terhubung"
-                  : mqttStatus === "connecting"
-                    ? "Menghubungkan EMQX..."
-                    : "EMQX Terputus"}
-              </span>
-            </div>
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  mqttStatus === "connected"
+                    ? "bg-sky-cut"
+                    : mqttStatus === "connecting"
+                      ? "animate-pulse bg-marigold"
+                      : "bg-vermilion"
+                }`}
+              />
+              {mqttStatus === "connected"
+                ? "EMQX Terhubung"
+                : mqttStatus === "connecting"
+                  ? "Menghubungkan..."
+                  : "EMQX Terputus"}
+            </span>
 
-            <div className="hidden items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-1.5 text-xs text-slate-300 sm:inline-flex">
-              <UserCheck className="h-3.5 w-3.5 text-slate-400" />
-              <span>{username}</span>
-            </div>
+            <span className="h-3.5 w-px bg-mist/25" aria-hidden="true" />
+            <span className="hidden text-cream/85 sm:inline">{username}</span>
 
             <button
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-200 disabled:opacity-60"
+              className="paper-btn rounded-lg border-b-2 border-[#941A12] bg-vermilion px-3 py-1 font-bold text-cream hover:bg-crimson disabled:opacity-60"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              <span>Keluar</span>
+              Keluar
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+      <main className="relative z-10 mx-auto -mt-4 max-w-7xl space-y-6 px-4 sm:px-6">
         {topUrgent?.latest && (
           <div
             role="alert"
-            className={`flex flex-col gap-3 rounded-2xl border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between ${
+            className={`flex flex-col gap-3 rounded-2xl border-b-4 px-5 py-4 text-cream shadow-xl sm:flex-row sm:items-center sm:justify-between ${
               topUrgent.latest.level === 4
-                ? "border-red-500/50 bg-red-500/15 text-red-100"
-                : "border-orange-500/45 bg-orange-500/12 text-orange-100"
+                ? "border-crimson bg-vermilion"
+                : "border-[#B53A10] bg-tangerine"
             }`}
           >
-            <div className="flex items-start gap-3">
-              <AlertOctagon className="mt-0.5 h-5 w-5 shrink-0" />
-              <div>
-                <p className="text-sm font-semibold">
-                  PERINGATAN {RISK_META[topUrgent.latest.level].label.toUpperCase()}{" "}
-                  —{" "}
-                  {ZONES.find((z) => z.id === topUrgent.zoneId)?.name} menempati
-                  Prioritas #1 (Skor {topUrgent.priority?.score}/100)
-                </p>
-                <p className="text-xs opacity-90">
-                  Suhu tanah:{" "}
-                  {topUrgent.latest.soilC !== null
-                    ? `${topUrgent.latest.soilC.toFixed(1)} °C`
-                    : "Err"}{" "}
-                  · Gas MQ-2: {topUrgent.latest.gasAdc ?? "Err"} ADC · Muka air:{" "}
-                  {topUrgent.latest.waterCm !== null
-                    ? `${topUrgent.latest.waterCm.toFixed(1)} cm`
-                    : "Err"}
-                </p>
-              </div>
+            <div>
+              <p className="text-sm font-extrabold tracking-tight">
+                PERINGATAN {RISK_META[topUrgent.latest.level].label.toUpperCase()}{" "}
+                — {ZONES.find((z) => z.id === topUrgent.zoneId)?.name} menempati
+                Prioritas #1 (Skor {topUrgent.priority?.score}/100)
+              </p>
+              <p className="mt-0.5 text-xs text-cream/90">
+                Suhu tanah{" "}
+                {topUrgent.latest.soilC !== null
+                  ? `${topUrgent.latest.soilC.toFixed(1)} °C`
+                  : "Err"}{" "}
+                · Gas MQ-2 {topUrgent.latest.gasAdc ?? "Err"} ADC · Muka air{" "}
+                {topUrgent.latest.waterCm !== null
+                  ? `${topUrgent.latest.waterCm.toFixed(1)} cm`
+                  : "Err"}
+              </p>
             </div>
             {selectedZone !== topUrgent.zoneId && (
               <button
                 type="button"
                 onClick={() => setSelectedZone(topUrgent.zoneId)}
-                className="shrink-0 rounded-xl border border-current/30 bg-canvas/40 px-3 py-1.5 text-xs font-semibold hover:bg-canvas/70"
+                className="paper-btn shrink-0 rounded-xl border-b-2 border-edge bg-cream px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-sand"
               >
                 Lihat Zona
               </button>
@@ -353,33 +331,37 @@ export function DashboardClient({
           </div>
         )}
 
-        {/* Zone Selector */}
+        {/* Cut-paper folder tabs for zone switching */}
         <nav
           aria-label="Pilih Zona Pemantauan"
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center gap-2.5"
         >
           {ZONES.map((z) => {
             const latest = latestByZone[z.id];
             const isSelected = selectedZone === z.id;
             const dotClass = latest
-              ? RISK_STYLES[latest.level].dot
-              : "bg-slate-600";
+              ? RISK_PALETTE[latest.level].dot
+              : "bg-mist/50";
 
             return (
               <button
                 key={z.id}
                 type="button"
                 onClick={() => setSelectedZone(z.id)}
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`paper-btn inline-flex items-center gap-2.5 rounded-xl border-b-[3px] px-4 py-2 text-xs font-bold shadow-md ${
                   isSelected
-                    ? "border-emerald-500/50 bg-elevated text-slate-50 shadow-sm"
-                    : "border-line bg-surface text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                    ? "border-edge bg-cream text-ink"
+                    : "border-[#08293D] bg-ocean text-cream/90 hover:bg-cerulean"
                 }`}
               >
-                <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+                <span className={`h-2.5 w-2.5 rounded-full ${dotClass}`} />
                 <span>{z.shortName}</span>
                 {latest && (
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span
+                    className={`font-mono text-[11px] ${
+                      isSelected ? "text-ink-muted" : "text-mist"
+                    }`}
+                  >
                     L{latest.level}
                   </span>
                 )}

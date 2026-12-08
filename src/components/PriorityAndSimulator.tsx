@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Radio, Send, Sliders, Trophy } from "lucide-react";
 import {
   classifyRiskLevel,
   computePriorityScore,
@@ -13,7 +12,7 @@ import {
   type TelemetryPoint,
   type ZoneId,
 } from "@/lib/telemetry";
-import { formatRelativeAge, RISK_STYLES } from "@/components/SensorCards";
+import { formatRelativeAge, RISK_PALETTE } from "@/components/SensorCards";
 
 export interface RankedZone {
   zoneId: ZoneId;
@@ -53,7 +52,9 @@ export function PriorityAndSimulator({
     zona_b: { ...SIMULATOR_PRESETS[2].readings },
     zona_c: { ...SIMULATOR_PRESETS[1].readings },
   });
-  const [autoPublish, setAutoPublish] = useState<Record<VirtualZoneId, boolean>>({
+  const [autoPublish, setAutoPublish] = useState<
+    Record<VirtualZoneId, boolean>
+  >({
     zona_b: false,
     zona_c: false,
   });
@@ -61,7 +62,7 @@ export function PriorityAndSimulator({
   const activeDraft = drafts[targetZone];
   const previewLevel = classifyRiskLevel(activeDraft);
   const previewPriority = computePriorityScore(activeDraft, previewLevel);
-  const previewStyle = RISK_STYLES[previewLevel];
+  const previewPalette = RISK_PALETTE[previewLevel];
 
   useEffect(() => {
     if (!mqttConnected) return;
@@ -97,19 +98,16 @@ export function PriorityAndSimulator({
   return (
     <section
       aria-label="Peringkat Prioritas dan Simulator Virtual"
-      className="grid grid-cols-1 gap-4 lg:grid-cols-12"
+      className="grid grid-cols-1 gap-5 lg:grid-cols-12"
     >
       {/* Left: 3-Zone Priority Ranking */}
-      <div className="rounded-2xl border border-line bg-surface p-5 lg:col-span-7">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Trophy className="h-4 w-4 text-amber-400" />
-            <h2 className="text-base font-semibold text-slate-100">
-              Peringkat Prioritas Penanganan (0–100)
-            </h2>
-          </div>
-          <span className="text-[11px] text-slate-500">
-            Bobot: Air 40% · Tanah 30% · Udara 15% · Gas 15%
+      <div className="paper-sheet rounded-2xl p-5 sm:p-6 lg:col-span-7">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-base font-extrabold tracking-tight text-ink">
+            Peringkat Prioritas Penanganan
+          </h2>
+          <span className="text-xs text-ink-muted">
+            Air 40% · Tanah 30% · Udara 15% · Gas 15%
           </span>
         </div>
 
@@ -117,7 +115,7 @@ export function PriorityAndSimulator({
           {rankedZones.map((item, idx) => {
             const meta = ZONES.find((z) => z.id === item.zoneId)!;
             const isSelected = selectedZone === item.zoneId;
-            const style = item.latest ? RISK_STYLES[item.latest.level] : null;
+            const palette = item.latest ? RISK_PALETTE[item.latest.level] : null;
             const score = item.priority?.score ?? 0;
 
             return (
@@ -125,92 +123,77 @@ export function PriorityAndSimulator({
                 key={item.zoneId}
                 type="button"
                 onClick={() => onSelectZone(item.zoneId)}
-                className={`w-full rounded-xl border p-4 text-left transition ${
+                className={`w-full rounded-xl p-4 text-left transition ${
                   isSelected
-                    ? "border-emerald-500/50 bg-elevated"
-                    : "border-line bg-canvas/55 hover:border-slate-700 hover:bg-elevated/60"
+                    ? "border-2 border-ocean bg-cream shadow-md"
+                    : "paper-well hover:border-cerulean/50"
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-lg font-mono text-xs font-bold ${
-                        idx === 0 && item.latest
-                          ? "bg-red-500/20 text-red-300 border border-red-500/40"
-                          : "bg-elevated text-slate-300 border border-line"
+                      className={`flex h-8 w-8 items-center justify-center rounded-lg font-mono text-xs font-extrabold ${
+                        idx === 0 && item.latest && item.latest.level >= 3
+                          ? "bg-vermilion text-cream shadow-sm"
+                          : "bg-ocean text-cream"
                       }`}
                     >
                       #{idx + 1}
                     </span>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-100">
-                          {meta.name}
+                      <div className="text-sm font-bold text-ink">
+                        {meta.name}
+                        <span className="ml-1.5 font-normal text-ink-muted">
+                          · {meta.location}
                         </span>
-                        <span className="rounded bg-elevated px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
-                          {meta.kind}
-                        </span>
-                        {item.priority?.overridden && (
-                          <span className="rounded border border-red-500/40 bg-red-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-red-300">
-                            Override Api
-                          </span>
-                        )}
                       </div>
-                      <p className="text-xs text-slate-500">
-                        {meta.location} ·{" "}
+                      <p className="text-xs text-ink-muted">
                         {formatRelativeAge(item.latest?.timestamp ?? null, nowMs)}
+                        {item.priority?.overridden
+                          ? " · Prioritas darurat Api Aktif"
+                          : ""}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5">
-                    {item.latest && style ? (
-                      <span
-                        className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${style.badge}`}
-                      >
-                        L{item.latest.level} · {RISK_META[item.latest.level].label}
-                      </span>
-                    ) : (
-                      <span className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-slate-500">
-                        Menunggu
-                      </span>
-                    )}
-                    <span className="w-12 text-right font-mono text-base font-bold tabular-nums text-slate-100">
+                  <div className="flex items-baseline gap-3">
+                    <span
+                      className={`text-xs font-bold ${
+                        palette ? palette.text : "text-ink-muted"
+                      }`}
+                    >
+                      {item.latest
+                        ? `Level ${item.latest.level} · ${RISK_META[item.latest.level].label}`
+                        : "Menunggu"}
+                    </span>
+                    <span className="w-10 text-right font-mono text-lg font-extrabold tabular-nums text-ink">
                       {item.priority ? score : "—"}
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-edge/65">
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
-                      style ? style.bar : "bg-slate-700"
+                      palette ? palette.bar : "bg-edge"
                     }`}
                     style={{ width: `${item.priority ? score : 0}%` }}
                   />
                 </div>
 
-                {item.latest && item.priority && (
-                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                    <span className="font-mono tabular-nums">
-                      Air:{" "}
-                      {item.latest.waterCm !== null
-                        ? `${item.latest.waterCm.toFixed(1)} cm`
-                        : "Err"}{" "}
-                      · Tanah:{" "}
-                      {item.latest.soilC !== null
-                        ? `${item.latest.soilC.toFixed(1)} °C`
-                        : "Err"}{" "}
-                      · Gas: {item.latest.gasAdc ?? "Err"} · RH:{" "}
-                      {item.latest.rh !== null ? `${item.latest.rh}%` : "Err"}
-                    </span>
-                    <span className="font-mono text-slate-500">
-                      Komponen: {item.priority.breakdown.water}/
-                      {item.priority.breakdown.soil}/
-                      {item.priority.breakdown.air}/
-                      {item.priority.breakdown.gas}
-                    </span>
-                  </div>
+                {item.latest && (
+                  <p className="mt-2 font-mono text-[11px] tabular-nums text-ink-muted">
+                    Air{" "}
+                    {item.latest.waterCm !== null
+                      ? `${item.latest.waterCm.toFixed(1)} cm`
+                      : "Err"}{" "}
+                    · Tanah{" "}
+                    {item.latest.soilC !== null
+                      ? `${item.latest.soilC.toFixed(1)} °C`
+                      : "Err"}{" "}
+                    · Gas {item.latest.gasAdc ?? "Err"} · RH{" "}
+                    {item.latest.rh !== null ? `${item.latest.rh}%` : "Err"}
+                  </p>
                 )}
               </button>
             );
@@ -219,59 +202,47 @@ export function PriorityAndSimulator({
       </div>
 
       {/* Right: Virtual MQTT Simulator (Zona B & C) */}
-      <div className="rounded-2xl border border-line bg-surface p-5 lg:col-span-5">
-        <div className="mb-4 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Sliders className="h-4 w-4 text-emerald-400" />
-            <h2 className="text-base font-semibold text-slate-100">
-              Simulator Virtual (Zona B &amp; C)
-            </h2>
-          </div>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-              mqttConnected
-                ? "bg-emerald-500/15 text-emerald-300"
-                : "bg-slate-800 text-slate-400"
-            }`}
-          >
-            <Radio className="h-3 w-3" />
-            {mqttConnected ? "EMQX Siap" : "Menunggu EMQX"}
+      <div className="paper-sheet rounded-2xl p-5 sm:p-6 lg:col-span-5">
+        <div className="mb-4 flex items-baseline justify-between gap-2">
+          <h2 className="text-base font-extrabold tracking-tight text-ink">
+            Simulator Virtual
+          </h2>
+          <span className="text-xs text-ink-muted">
+            Publish MQTT · Zona B &amp; C
           </span>
         </div>
 
-        {/* Target selector */}
-        <div className="mb-4 grid grid-cols-2 gap-2 rounded-xl border border-line bg-canvas/70 p-1">
+        <div className="paper-well mb-4 grid grid-cols-2 gap-1.5 rounded-xl p-1">
           {(["zona_b", "zona_c"] as const).map((z) => (
             <button
               key={z}
               type="button"
               onClick={() => setTargetZone(z)}
-              className={`flex items-center justify-center gap-2 rounded-lg py-1.5 text-xs font-semibold transition ${
+              className={`flex items-center justify-center gap-2 rounded-lg py-1.5 text-xs font-bold transition ${
                 targetZone === z
-                  ? "bg-elevated text-slate-100 shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-ocean text-cream shadow-sm"
+                  : "text-ink-muted hover:text-ink"
               }`}
             >
               <span>{z === "zona_b" ? "Zona B" : "Zona C"}</span>
               {autoPublish[z] && (
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                <span className="h-2 w-2 animate-pulse rounded-full bg-marigold" />
               )}
             </button>
           ))}
         </div>
 
-        {/* Preset buttons */}
         <div className="mb-4">
-          <p className="mb-1.5 text-[11px] uppercase tracking-wider text-slate-500">
-            Preset Skenario Cepat (Langsung Kirim)
+          <p className="mb-2 text-xs font-semibold text-ink-muted">
+            Skenario Cepat
           </p>
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-4 gap-2">
             {([1, 2, 3, 4] as const).map((lvl) => (
               <button
                 key={lvl}
                 type="button"
                 onClick={() => applyPreset(lvl)}
-                className={`rounded-lg border px-2 py-1.5 text-xs font-semibold transition hover:brightness-110 ${RISK_STYLES[lvl].badge}`}
+                className={`paper-btn rounded-xl border-b-[3px] px-2 py-2 text-xs font-bold shadow-sm ${RISK_PALETTE[lvl].btn}`}
               >
                 {SIMULATOR_PRESETS[lvl].name}
               </button>
@@ -279,7 +250,6 @@ export function PriorityAndSimulator({
           </div>
         </div>
 
-        {/* Sliders */}
         <div className="space-y-3">
           {(
             [
@@ -327,10 +297,13 @@ export function PriorityAndSimulator({
           ).map((ctrl) => (
             <div key={ctrl.key}>
               <div className="mb-1 flex items-center justify-between text-xs">
-                <label htmlFor={`sim-${ctrl.key}`} className="text-slate-300">
+                <label
+                  htmlFor={`sim-${ctrl.key}`}
+                  className="font-medium text-ink"
+                >
                   {ctrl.label}
                 </label>
-                <span className="font-mono font-semibold tabular-nums text-slate-100">
+                <span className="font-mono font-bold tabular-nums text-ink">
                   {activeDraft[ctrl.key]} {ctrl.unit}
                 </span>
               </div>
@@ -342,41 +315,33 @@ export function PriorityAndSimulator({
                 step={ctrl.step}
                 value={activeDraft[ctrl.key]}
                 onChange={(e) => updateField(ctrl.key, Number(e.target.value))}
-                className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-emerald-400"
+                className="paper-range w-full"
               />
             </div>
           ))}
         </div>
 
-        {/* Live preview + Actions */}
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-line bg-canvas/70 px-3 py-2 text-xs">
-          <span className="text-slate-400">Prediksi firmware:</span>
-          <div className="flex items-center gap-2">
-            <span
-              className={`rounded-md border px-2 py-0.5 font-semibold ${previewStyle.badge}`}
-            >
-              L{previewLevel} · {RISK_META[previewLevel].label}
+        <div className="paper-well mt-4 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs">
+          <span className="text-ink-muted">Klasifikasi:</span>
+          <span className={`font-bold ${previewPalette.text}`}>
+            Level {previewLevel} · {RISK_META[previewLevel].label}{" "}
+            <span className="font-mono text-ink">
+              ({previewPriority.score}/100)
             </span>
-            <span className="font-mono font-bold tabular-nums text-slate-200">
-              {previewPriority.score}/100
-            </span>
-          </div>
+          </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             disabled={!mqttConnected}
             onClick={() => onPublishVirtual(targetZone, activeDraft)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="paper-btn flex-1 rounded-xl border-b-[3px] border-ocean-deep bg-ocean px-4 py-2.5 text-xs font-bold text-cream shadow-sm hover:bg-cerulean disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <Send className="h-3.5 w-3.5" />
-            <span>
-              Kirim ke {targetZone === "zona_b" ? "Zona B" : "Zona C"}
-            </span>
+            Kirim ke {targetZone === "zona_b" ? "Zona B" : "Zona C"}
           </button>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-canvas/70 px-3 py-2 text-xs text-slate-300">
+          <label className="paper-well inline-flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold text-ink">
             <input
               type="checkbox"
               checked={autoPublish[targetZone]}
@@ -386,7 +351,7 @@ export function PriorityAndSimulator({
                   [targetZone]: e.target.checked,
                 }))
               }
-              className="h-3.5 w-3.5 rounded accent-emerald-500"
+              className="h-3.5 w-3.5 rounded accent-vermilion"
             />
             <span>Auto 3 dtk</span>
           </label>
