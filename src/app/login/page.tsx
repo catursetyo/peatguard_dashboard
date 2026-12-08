@@ -65,9 +65,9 @@ export default function LoginPage() {
               <img
                 src="/images/login/logomark.svg"
                 alt="Logo PEATGUARD"
-                width={39}
-                height={52}
-                className="h-[52px] w-[39px] shrink-0 drop-shadow-[0_4px_6px_rgba(74,24,12,0.18)]"
+                width={456}
+                height={604}
+                className="h-[52px] w-auto shrink-0 drop-shadow-[0_4px_6px_rgba(74,24,12,0.18)]"
               />
               <h1 className="text-[32px] font-extrabold leading-none tracking-tight text-[#0B354E] sm:text-[34px]">
                 PEAT<span className="text-[#DE3522]">GUARD</span>

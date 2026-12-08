@@ -236,7 +236,7 @@ export function PriorityAndSimulator({
           <p className="mb-2 text-xs font-semibold text-ink-muted">
             Skenario Cepat
           </p>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {([1, 2, 3, 4] as const).map((lvl) => (
               <button
                 key={lvl}

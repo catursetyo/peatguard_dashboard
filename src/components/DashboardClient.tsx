@@ -242,7 +242,7 @@ export function DashboardClient({
     : null;
 
   return (
-    <div className="min-h-screen bg-ocean-deep pb-12 text-ink">
+    <div className="min-h-screen overflow-x-clip bg-ocean-deep pb-12 text-ink">
       {/* Paper-cut sunset-to-ocean horizon header */}
       <header className="relative overflow-hidden">
         <PaperHorizonBanner />

@@ -1,0 +1,1250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1820" width="1440" height="1820">
+  <title>PEATGUARD — Paper-Cut Monitoring Dashboard Design</title>
+  <desc>Cream-dominant textured cotton-paper cut-out IoT peatland fire monitoring dashboard with panoramic peatland fire diorama header, Level 4 emergency banner, 3-zone folder tabs, 5 real-time sensor cardstock tiles, dual telemetry charts, composite priority ranking, virtual MQTT simulator, and ocean-wave footer with perched Rangkong Badak mascot.</desc>
+
+  <defs>
+    <!-- Warm cream cardstock background gradients (matching peatguard-login-papercut.svg) -->
+    <linearGradient id="cream-sky" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#FCF4E4" />
+      <stop offset="55%" stop-color="#F6E7CC" />
+      <stop offset="100%" stop-color="#EED9B7" />
+    </linearGradient>
+
+    <linearGradient id="cream-canvas" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FCF4E4" />
+      <stop offset="52%" stop-color="#F8EBD4" />
+      <stop offset="100%" stop-color="#F2E0C0" />
+    </linearGradient>
+
+    <linearGradient id="cream-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBF2" />
+      <stop offset="100%" stop-color="#F8ECD5" />
+    </linearGradient>
+
+    <linearGradient id="cream-flap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5CA9F" />
+      <stop offset="50%" stop-color="#EED6AF" />
+      <stop offset="100%" stop-color="#E2C496" />
+    </linearGradient>
+
+    <!-- Sun, fire & peatland ridge gradients -->
+    <linearGradient id="sun-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE48A" />
+      <stop offset="65%" stop-color="#FFB33B" />
+      <stop offset="100%" stop-color="#F59328" />
+    </linearGradient>
+
+    <linearGradient id="flame-outer" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#E23A24" />
+      <stop offset="100%" stop-color="#B82019" />
+    </linearGradient>
+
+    <linearGradient id="flame-mid" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FF7F36" />
+      <stop offset="100%" stop-color="#DE3522" />
+    </linearGradient>
+
+    <linearGradient id="flame-core" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF2B2" />
+      <stop offset="55%" stop-color="#FFD166" />
+      <stop offset="100%" stop-color="#FFB33B" />
+    </linearGradient>
+
+    <linearGradient id="ridge-back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F46B34" />
+      <stop offset="100%" stop-color="#DE3522" />
+    </linearGradient>
+
+    <linearGradient id="ridge-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DE3522" />
+      <stop offset="100%" stop-color="#B82019" />
+    </linearGradient>
+
+    <linearGradient id="smoke-ribbon" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#D7BC96" stop-opacity="0.92" />
+      <stop offset="65%" stop-color="#E8D4B7" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#F6E7CC" stop-opacity="0.25" />
+    </linearGradient>
+
+    <!-- Ocean wave & tactile button gradients -->
+    <linearGradient id="wave-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2178A1" />
+      <stop offset="100%" stop-color="#155D83" />
+    </linearGradient>
+
+    <linearGradient id="wave-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12557A" />
+      <stop offset="100%" stop-color="#0D4261" />
+    </linearGradient>
+
+    <linearGradient id="wave-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C3B57" />
+      <stop offset="100%" stop-color="#07283D" />
+    </linearGradient>
+
+    <linearGradient id="btn-ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#176188" />
+      <stop offset="100%" stop-color="#104F73" />
+    </linearGradient>
+
+    <linearGradient id="btn-vermilion" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8402B" />
+      <stop offset="100%" stop-color="#CC291B" />
+    </linearGradient>
+
+    <linearGradient id="alert-vermilion" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#DF3723" />
+      <stop offset="60%" stop-color="#D12B1C" />
+      <stop offset="100%" stop-color="#BE2219" />
+    </linearGradient>
+
+    <!-- Chart translucent paper area fills -->
+    <linearGradient id="area-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#104F73" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#104F73" stop-opacity="0.01" />
+    </linearGradient>
+
+    <linearGradient id="area-soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DE3522" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#DE3522" stop-opacity="0.01" />
+    </linearGradient>
+
+    <linearGradient id="area-gas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B82019" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#B82019" stop-opacity="0.01" />
+    </linearGradient>
+
+    <!-- Rangkong Badak mascot gradients (exact parity with login page) -->
+    <linearGradient id="rk-body-grad" x1="0" y1="0" x2="153.182" y2="81.4054" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E4463" />
+      <stop offset="1" stop-color="#072538" />
+    </linearGradient>
+    <linearGradient id="rk-wing2-grad" x1="0" y1="0" x2="71.0431" y2="65.1827" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#155D83" />
+      <stop offset="1" stop-color="#0B354E" />
+    </linearGradient>
+    <linearGradient id="rk-wing3-grad" x1="0" y1="0" x2="59.0458" y2="65.8871" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2279A3" />
+      <stop offset="1" stop-color="#104F73" />
+    </linearGradient>
+    <linearGradient id="rk-beak-l" x1="109.302" y1="21.5061" x2="87.1542" y2="72.7742" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFC267" />
+      <stop offset="0.35" stop-color="#E7D2AE" />
+      <stop offset="1" stop-color="#D5BC93" />
+    </linearGradient>
+    <linearGradient id="rk-beak-u" x1="113.309" y1="6.68268" x2="72.818" y2="78.7698" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFCA62" />
+      <stop offset="0.28" stop-color="#FCF2DC" />
+      <stop offset="1" stop-color="#ECE0C6" />
+    </linearGradient>
+    <linearGradient id="rk-casque-1" x1="90.5784" y1="55.2941" x2="17.2904" y2="-11.9365" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B82019" />
+      <stop offset="0.55" stop-color="#DE3522" />
+      <stop offset="1" stop-color="#F25C2A" />
+    </linearGradient>
+    <linearGradient id="rk-casque-2" x1="74.2813" y1="56.3647" x2="14.9735" y2="-0.587751" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DE3522" />
+      <stop offset="0.48" stop-color="#F25C2A" />
+      <stop offset="0.85" stop-color="#FFB33B" />
+      <stop offset="1" stop-color="#FFE07D" />
+    </linearGradient>
+    <linearGradient id="rk-casque-3" x1="53.5196" y1="63.7754" x2="5.5742" y2="9.36605" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB33B" />
+      <stop offset="0.55" stop-color="#FFE07D" />
+      <stop offset="1" stop-color="#FFF5C8" />
+    </linearGradient>
+
+    <!-- Embossed matte cotton-paper texture for diorama header -->
+    <filter id="cotton-paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" seed="11" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#FFF9EE" surfaceScale="1.15" result="lit">
+        <feDistantLight azimuth="48" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="lit" mode="multiply" />
+    </filter>
+
+    <!-- Finer embossed cotton-paper texture for main cream dashboard backdrop -->
+    <filter id="cotton-paper-canvas" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="23" result="noise" />
+      <feDiffuseLighting in="noise" lighting-color="#FFFAF2" surfaceScale="0.75" result="lit">
+        <feDistantLight azimuth="45" elevation="70" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="lit" mode="multiply" />
+    </filter>
+
+    <!-- Directional paper-cut shadows -->
+    <filter id="cut-shadow-card" x="-8%" y="-10%" width="116%" height="126%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#4A2D14" flood-opacity="0.16" />
+    </filter>
+
+    <filter id="cut-shadow-soft" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#4A2714" flood-opacity="0.2" />
+    </filter>
+
+    <filter id="cut-shadow-deep" x="-15%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="2" dy="7" stdDeviation="7" flood-color="#2B140A" flood-opacity="0.26" />
+    </filter>
+
+    <filter id="cut-shadow-wave" x="-6%" y="-24%" width="112%" height="148%">
+      <feDropShadow dx="0" dy="-5" stdDeviation="6" flood-color="#061D2C" flood-opacity="0.3" />
+    </filter>
+
+    <filter id="cut-shadow-flame" x="-25%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#5C1008" flood-opacity="0.3" />
+    </filter>
+
+    <!-- Debossed inner shadow for recessed cream cardstock wells -->
+    <filter id="paper-deboss" x="-4%" y="-8%" width="108%" height="120%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="2" />
+      <feOffset dx="0" dy="1.8" result="offsetblur" />
+      <feFlood flood-color="#6B4C2C" flood-opacity="0.2" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+    <!-- Clip paths -->
+    <clipPath id="canvas-clip">
+      <rect x="0" y="0" width="1440" height="1820" />
+    </clipPath>
+    <clipPath id="header-clip">
+      <rect x="0" y="0" width="1440" height="232" />
+    </clipPath>
+    <clipPath id="summary-clip">
+      <rect x="80" y="390" width="1280" height="106" rx="18" />
+    </clipPath>
+    <clipPath id="sensor-clip-1"><rect x="80" y="514" width="244" height="144" rx="18" /></clipPath>
+    <clipPath id="sensor-clip-2"><rect x="339" y="514" width="244" height="144" rx="18" /></clipPath>
+    <clipPath id="sensor-clip-3"><rect x="598" y="514" width="244" height="144" rx="18" /></clipPath>
+    <clipPath id="sensor-clip-4"><rect x="857" y="514" width="244" height="144" rx="18" /></clipPath>
+    <clipPath id="sensor-clip-5"><rect x="1116" y="514" width="244" height="144" rx="18" /></clipPath>
+    <clipPath id="footer-clip">
+      <rect x="0" y="1584" width="1440" height="236" />
+    </clipPath>
+    <mask id="logo-shield-mask" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="296" width="456" height="308">
+      <path d="M228 604C108 543 0 444 0 296H456C456 444 348 543 228 604Z" fill="white" />
+    </mask>
+  </defs>
+
+  <g clip-path="url(#canvas-clip)">
+    <!-- =================================================================== -->
+    <!-- LAYER 1: TEXTURED WARM CREAM COTTON-PAPER BACKDROP                  -->
+    <!-- =================================================================== -->
+    <g id="layer-backdrop">
+      <rect x="0" y="0" width="1440" height="1820" fill="url(#cream-canvas)" filter="url(#cotton-paper-canvas)" />
+      <!-- Subtle warm corner paper vignette sheets -->
+      <circle cx="1400" cy="480" r="320" fill="#F2DFBE" opacity="0.32" />
+      <circle cx="40" cy="1120" r="340" fill="#EED8B4" opacity="0.28" />
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 2: PANORAMIC PAPER-CUT PEATLAND DIORAMA HEADER                -->
+    <!-- =================================================================== -->
+    <g id="layer-header-diorama" clip-path="url(#header-clip)">
+      <!-- Cream sky base with cotton-paper texture -->
+      <rect x="0" y="0" width="1440" height="228" fill="url(#cream-sky)" filter="url(#cotton-paper)" />
+
+      <!-- Concentric paper sky halos behind sun -->
+      <circle cx="716" cy="108" r="145" fill="#F8E7CA" opacity="0.72" />
+      <circle cx="716" cy="108" r="100" fill="#FBEBD0" opacity="0.85" />
+
+      <!-- Delicate paper starburst beside sun -->
+      <g id="header-starburst" transform="translate(566 56)" opacity="0.9">
+        <g stroke="#DE3522" stroke-width="1.6" stroke-linecap="round">
+          <line x1="0" y1="-22" x2="0" y2="-11" />
+          <line x1="0" y1="11" x2="0" y2="22" />
+          <line x1="-22" y1="0" x2="-11" y2="0" />
+          <line x1="11" y1="0" x2="22" y2="0" />
+          <line x1="-15.5" y1="-15.5" x2="-8" y2="-8" />
+          <line x1="8" y1="8" x2="15.5" y2="15.5" />
+          <line x1="15.5" y1="-15.5" x2="8" y2="-8" />
+          <line x1="-8" y1="8" x2="-15.5" y2="15.5" />
+        </g>
+        <g stroke="#FFB33B" stroke-width="1.3" stroke-linecap="round">
+          <line x1="-8" y1="-18" x2="-4.5" y2="-10" />
+          <line x1="8" y1="-18" x2="4.5" y2="-10" />
+          <line x1="-8" y1="18" x2="-4.5" y2="10" />
+          <line x1="8" y1="18" x2="4.5" y2="10" />
+          <line x1="-18" y1="-8" x2="-10" y2="-4.5" />
+          <line x1="18" y1="-8" x2="10" y2="-4.5" />
+          <line x1="-18" y1="8" x2="-10" y2="4.5" />
+          <line x1="18" y1="8" x2="10" y2="4.5" />
+        </g>
+        <circle cx="0" cy="0" r="6.5" fill="#F6E7CC" stroke="#F25C2A" stroke-width="2" />
+      </g>
+
+      <!-- Warm golden paper-cut sun + curling smoke cloud -->
+      <g id="header-sun-and-smoke">
+        <path d="M510 132 C500 100, 526 78, 520 52 C516 32, 536 16, 558 10 C542 32, 548 56, 544 82 C542 104, 530 124, 522 138 Z" fill="url(#smoke-ribbon)" opacity="0.65" />
+        <path d="M842 136 C856 102, 836 74, 846 46 C854 24, 832 10, 816 6 C828 28, 822 52, 828 78 C832 102, 822 122, 828 140 Z" fill="url(#smoke-ribbon)" opacity="0.62" />
+        <circle cx="716" cy="108" r="56" fill="url(#sun-gold)" filter="url(#cut-shadow-soft)" />
+        <path d="M636 122 C652 106, 682 110, 704 114 C724 100, 760 96, 788 108 C808 102, 836 106, 858 118 C838 128, 804 134, 774 130 C748 136, 712 138, 684 132 C662 136, 646 130, 636 122 Z" fill="#FFB33B" filter="url(#cut-shadow-soft)" />
+        <path d="M648 123 C666 112, 690 116, 708 118 C728 106, 756 104, 780 114 C798 110, 822 112, 840 118" fill="none" stroke="#FFE48A" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+      </g>
+
+      <!-- Top-left and top-right decorative sky-blue paper-cut clouds (kept clear of header text) -->
+      <g id="header-clouds" filter="url(#cut-shadow-soft)">
+        <path d="M-12 -8 H248 C222 12, 186 16, 152 12 C128 24, 92 26, 62 18 C36 28, 8 28, -12 20 Z" fill="#3895BA" />
+        <path d="M-12 -8 H188 C166 8, 134 12, 102 8 C78 18, 44 20, 18 12 C4 16, -4 14, -12 10 Z" fill="#1B6B93" />
+        <path d="M890 -8 H1176 C1154 10, 1120 18, 1084 12 C1058 24, 1018 24, 988 14 C956 22, 918 18, 890 -8 Z" fill="#3895BA" />
+        <path d="M936 -8 H1130 C1106 8, 1074 12, 1042 8 C1018 16, 984 14, 936 -8 Z" fill="#1B6B93" />
+        <path d="M1260 -8 H1456 V34 C1432 42, 1396 36, 1368 24 C1336 28, 1296 18, 1260 -8 Z" fill="#3895BA" />
+        <path d="M1318 -8 H1456 V20 C1436 24, 1408 20, 1384 10 C1360 12, 1338 6, 1318 -8 Z" fill="#104F73" />
+      </g>
+
+      <!-- Midground tangerine & vermilion peatland hills -->
+      <g id="header-hills-back" filter="url(#cut-shadow-soft)">
+        <path d="M-16 146 C120 112, 240 128, 376 116 C512 104, 624 134, 756 114 C892 94, 1020 132, 1172 114 C1280 100, 1372 116, 1456 128 V210 H-16 Z" fill="url(#ridge-back)" />
+        <path d="M-16 146 C120 112, 240 128, 376 116 C512 104, 624 134, 756 114 C892 94, 1020 132, 1172 114 C1280 100, 1372 116, 1456 128" fill="none" stroke="#FF9B5A" stroke-width="2" opacity="0.6" />
+      </g>
+
+      <!-- 3 Layered Paper-Cut Peatland Fire Clusters + Rising Embers -->
+      <g id="header-flames" filter="url(#cut-shadow-flame)">
+        <!-- Left fire cluster (behind ridge) -->
+        <g transform="translate(462 72) scale(0.76)">
+          <path d="M46 108 C12 96, 4 64, 16 38 C24 54, 34 56, 38 42 C42 18, 60 2, 72 0 C64 22, 74 36, 86 48 C96 36, 102 24, 102 12 C116 32, 120 66, 102 94 C90 108, 66 114, 46 108 Z" fill="url(#flame-outer)" />
+          <path d="M52 106 C28 94, 24 68, 36 46 C44 58, 52 56, 56 44 C60 26, 70 18, 76 14 C72 34, 82 48, 90 62 C98 78, 90 102, 52 106 Z" fill="url(#flame-mid)" />
+          <path d="M56 104 C42 94, 42 74, 54 58 C60 66, 66 56, 70 46 C78 62, 82 88, 56 104 Z" fill="url(#flame-core)" />
+        </g>
+
+        <!-- Center-right fire cluster -->
+        <g transform="translate(792 66) scale(0.84)">
+          <path d="M46 108 C12 96, 4 64, 16 38 C24 54, 34 56, 38 42 C42 18, 60 2, 72 0 C64 22, 74 36, 86 48 C96 36, 102 24, 102 12 C116 32, 120 66, 102 94 C90 108, 66 114, 46 108 Z" fill="url(#flame-outer)" />
+          <path d="M52 106 C28 94, 24 68, 36 46 C44 58, 52 56, 56 44 C60 26, 70 18, 76 14 C72 34, 82 48, 90 62 C98 78, 90 102, 52 106 Z" fill="url(#flame-mid)" />
+          <path d="M56 104 C42 94, 42 74, 54 58 C60 66, 66 56, 70 46 C78 62, 82 88, 56 104 Z" fill="url(#flame-core)" />
+        </g>
+
+        <!-- Far-right warm ember flicker -->
+        <g transform="translate(1078 86) scale(0.62)">
+          <path d="M46 108 C12 96, 4 64, 16 38 C24 54, 34 56, 38 42 C42 18, 60 2, 72 0 C64 22, 74 36, 86 48 C96 36, 102 24, 102 12 C116 32, 120 66, 102 94 C90 108, 66 114, 46 108 Z" fill="url(#flame-outer)" />
+          <path d="M52 106 C28 94, 24 68, 36 46 C44 58, 52 56, 56 44 C60 26, 70 18, 76 14 C72 34, 82 48, 90 62 C98 78, 90 102, 52 106 Z" fill="url(#flame-mid)" />
+          <path d="M56 104 C42 94, 42 74, 54 58 C60 66, 66 56, 70 46 C78 62, 82 88, 56 104 Z" fill="url(#flame-core)" />
+        </g>
+
+        <!-- Floating paper-cut embers & sparks -->
+        <circle cx="514" cy="54" r="3.4" fill="#FFB33B" />
+        <path d="M484 64 C480 56, 488 48, 488 44 C492 52, 492 60, 484 64 Z" fill="#DE3522" />
+        <circle cx="842" cy="48" r="3.6" fill="#FFE48A" />
+        <path d="M876 62 C873 54, 880 48, 880 44 C884 52, 882 58, 876 62 Z" fill="#F25C2A" />
+        <circle cx="1116" cy="70" r="2.8" fill="#FFB33B" />
+        <path d="M622 72 L625 65 L628 72 L635 75 L628 78 L625 85 L622 78 L615 75 Z" fill="#F25C2A" opacity="0.8" />
+      </g>
+
+      <!-- Foreground dark crimson peat ridge -->
+      <g id="header-ridge-front" filter="url(#cut-shadow-soft)">
+        <path d="M-16 154 C140 132, 290 156, 444 138 C596 122, 740 154, 912 134 C1074 116, 1260 148, 1456 136 V220 H-16 Z" fill="url(#ridge-mid)" />
+        <path d="M-16 154 C140 132, 290 156, 444 138 C596 122, 740 154, 912 134 C1074 116, 1260 148, 1456 136" fill="none" stroke="#F46B34" stroke-width="1.8" opacity="0.55" />
+      </g>
+
+      <!-- Botanical paper-cut pine silhouettes & peat shrub -->
+      <g id="header-trees" filter="url(#cut-shadow-soft)">
+        <!-- Left pine silhouette (cleanly cleared right of brand plaque) -->
+        <g transform="translate(414 88) scale(0.74)">
+          <path d="M36 0 L52 34 L43 34 L60 66 L48 66 L68 102 L4 102 L24 66 L12 66 L29 34 L20 34 Z" fill="#0D415E" />
+          <path d="M36 0 L52 34 L43 34 L60 66 L48 66 L68 102 L36 102 Z" fill="#14587C" opacity="0.72" />
+        </g>
+        <!-- Center-left red botanical peat tree -->
+        <g transform="translate(604 94) scale(0.78)" stroke="#DE3522" stroke-linecap="round" fill="none">
+          <path d="M26 78 V24" stroke-width="4.5" />
+          <path d="M26 56 L8 38 M26 46 L46 28 M26 36 L12 18 M26 28 L38 10 M26 62 L44 48" stroke-width="3.2" />
+        </g>
+        <!-- Center-right pine silhouette -->
+        <g transform="translate(914 78) scale(0.84)">
+          <path d="M36 0 L52 34 L43 34 L60 66 L48 66 L68 102 L4 102 L24 66 L12 66 L29 34 L20 34 Z" fill="#0D415E" />
+          <path d="M36 0 L52 34 L43 34 L60 66 L48 66 L68 102 L36 102 Z" fill="#18658C" opacity="0.72" />
+        </g>
+        <!-- Small pine near far-right -->
+        <g transform="translate(1206 102) scale(0.64)">
+          <path d="M36 0 L52 34 L43 34 L60 66 L48 66 L68 102 L4 102 L24 66 L12 66 L29 34 L20 34 Z" fill="#0C3B57" />
+          <path d="M36 0 L52 34 L43 34 L60 66 L48 66 L68 102 L36 102 Z" fill="#14587C" opacity="0.7" />
+        </g>
+      </g>
+
+      <!-- Layered undulating ocean-blue water waves across header horizon -->
+      <g id="header-waves">
+        <path d="M-16 164 C168 140, 354 182, 560 158 C760 136, 948 180, 1152 156 C1282 142, 1378 158, 1456 166 V232 H-16 Z" fill="url(#wave-top)" filter="url(#cut-shadow-wave)" />
+        <path d="M-16 164 C168 140, 354 182, 560 158 C760 136, 948 180, 1152 156 C1282 142, 1378 158, 1456 166" fill="none" stroke="#7EC4DC" stroke-width="1.8" opacity="0.72" />
+
+        <path d="M-16 184 C198 160, 412 198, 636 176 C846 154, 1054 196, 1264 172 C1352 162, 1410 172, 1456 180 V232 H-16 Z" fill="url(#wave-mid)" filter="url(#cut-shadow-wave)" />
+        <path d="M-16 184 C198 160, 412 198, 636 176 C846 154, 1054 196, 1264 172 C1352 162, 1410 172, 1456 180" fill="none" stroke="#5EA9C8" stroke-width="1.5" opacity="0.65" />
+      </g>
+
+      <!-- Organic double-layered cream cardstock seam transitioning smoothly into dashboard body -->
+      <g id="header-paper-seam">
+        <path d="M-16 206 C260 178, 520 220, 810 198 C1080 178, 1280 212, 1456 196 V234 H-16 Z" fill="url(#cream-flap)" filter="url(#cut-shadow-wave)" />
+        <path d="M-16 215 C268 188, 528 228, 816 207 C1084 188, 1284 220, 1456 205 V234 H-16 Z" fill="#FCF4E4" />
+        <path d="M-16 215 C268 188, 528 228, 816 207 C1084 188, 1284 220, 1456 205" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.82" />
+      </g>
+
+      <!-- HEADER BAR CONTENT: Brand Lockup (left) + EMQX & Operator Controls (right) -->
+      <g id="header-brand" transform="translate(80 40)">
+        <!-- Subtle bright cream paper backing pill for crisp readability over sky -->
+        <rect x="-12" y="-8" width="336" height="74" rx="20" fill="#FFFBF2" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1" />
+        <!-- Flat solid-color PEATGUARD shield-flame logomark (from public/images/login/logomark.svg) -->
+        <g id="brand-logomark" transform="translate(4 2) scale(0.092)" filter="url(#cut-shadow-soft)">
+          <path d="M228 582C114 524 2 438 2 296C2 208 16 134 46 84C54 140 82 170 114 182C116 108 160 42 230 0C222 62 250 104 282 140C300 160 322 172 342 180C374 168 402 140 410 84C440 134 454 208 454 296C454 438 342 524 228 582Z" fill="#B82019" />
+          <path d="M228 566C128 514 30 430 30 300C30 228 40 168 60 122C72 170 102 200 138 210C138 138 172 70 230 20C218 84 240 130 274 174C312 224 338 282 330 356C322 436 284 512 228 566Z" fill="#DE3522" />
+          <path d="M226 30C174 80 144 142 144 208" stroke-width="2.4" stroke-linecap="round" stroke="#FFB33B" stroke-opacity="0.72" fill="none" />
+          <path d="M228 562C322 510 422 426 424 302C426 232 416 174 396 128C384 178 354 210 314 228C276 246 242 284 232 342C220 406 220 484 228 562Z" fill="#F25C2A" />
+          <path d="M228 528C162 484 114 420 120 338C124 280 150 234 182 198C180 232 194 254 212 262C212 220 224 178 244 144C240 184 256 214 282 242C316 278 338 320 332 374C326 440 282 494 228 528Z" fill="#FFB33B" />
+          <path d="M228 494C188 462 166 418 174 366C180 326 202 290 232 254C232 290 250 314 266 342C284 374 284 420 264 454C254 472 242 484 228 494Z" fill="#FFF7D8" />
+          <g mask="url(#logo-shield-mask)">
+            <path d="M-8 402C70 418 148 458 228 508V610H-8V402Z" fill="#0E4463" />
+            <path d="M464 402C386 418 308 458 228 508V610H464V402Z" fill="#1B6B93" />
+            <path d="M2 406C76 422 150 460 228 510C306 460 380 422 454 406" stroke-width="2.8" stroke-linecap="round" stroke="#7EC4DC" stroke-opacity="0.82" fill="none" />
+            <path opacity="0.72" d="M78 504C132 518 180 540 228 564C276 540 324 518 378 504L228 610L78 504Z" fill="#07273B" />
+          </g>
+        </g>
+
+        <text x="58" y="34" font-family="'Inter Display', 'Inter', sans-serif" font-size="30" font-weight="800" letter-spacing="-0.6">
+          <tspan fill="#0B354E">PEAT</tspan><tspan fill="#DE3522">GUARD</tspan>
+        </text>
+        <text x="59" y="54" font-family="'Inter', sans-serif" font-size="12.5" font-weight="500" fill="#4B6475">
+          Monitoring Lahan Gambut · Kelompok 6 ITS
+        </text>
+      </g>
+
+      <!-- Right Deep-Ocean Paper Control Pill -->
+      <g id="header-controls" transform="translate(972 44)" filter="url(#cut-shadow-soft)">
+        <!-- Bottom tactile bevel -->
+        <rect x="0" y="4" width="388" height="52" rx="16" fill="#062132" />
+        <!-- Main ocean-blue panel -->
+        <rect x="0" y="0" width="388" height="52" rx="16" fill="#0C3B57" stroke="#7EC4DC" stroke-opacity="0.32" stroke-width="1.2" />
+        <!-- EMQX Live Indicator -->
+        <circle cx="24" cy="26" r="7" fill="#3895BA" opacity="0.28" />
+        <circle cx="24" cy="26" r="4" fill="#52C4E8" />
+        <text x="38" y="30.5" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#FDF6E9">
+          EMQX Terhubung
+        </text>
+        <!-- Divider -->
+        <line x1="168" y1="16" x2="168" y2="36" stroke="#7EC4DC" stroke-opacity="0.3" stroke-width="1.2" />
+        <!-- Operator username -->
+        <text x="184" y="30.5" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#CFE6F0">
+          operator
+        </text>
+        <!-- Tactile 3D Vermilion Logout Button -->
+        <g transform="translate(292 10)">
+          <rect x="0" y="2.5" width="84" height="32" rx="10" fill="#8E1710" />
+          <rect x="0" y="0" width="84" height="32" rx="10" fill="url(#btn-vermilion)" stroke="#FF8D75" stroke-opacity="0.45" stroke-width="1" />
+          <text x="42" y="20.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#FFF5E4">
+            Keluar
+          </text>
+        </g>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 3: LEVEL 4 EMERGENCY ALERT PAPER-CUT STRIP                    -->
+    <!-- =================================================================== -->
+    <g id="layer-alert-banner" transform="translate(80 232)" filter="url(#cut-shadow-deep)">
+      <!-- Bottom crimson cut-paper bevel -->
+      <rect x="0" y="5" width="1280" height="76" rx="18" fill="#8C1711" />
+      <!-- Vermilion cardstock sheet -->
+      <rect x="0" y="0" width="1280" height="76" rx="18" fill="url(#alert-vermilion)" stroke="#FF9B82" stroke-opacity="0.45" stroke-width="1.2" />
+      <!-- Subtle decorative paper-cut flame accent embedded on far-left -->
+      <g transform="translate(22 14) scale(0.45)">
+        <path d="M46 108 C12 96, 4 64, 16 38 C24 54, 34 56, 38 42 C42 18, 60 2, 72 0 C64 22, 74 36, 86 48 C96 36, 102 24, 102 12 C116 32, 120 66, 102 94 C90 108, 66 114, 46 108 Z" fill="#8E1710" opacity="0.55" />
+        <path d="M52 106 C28 94, 24 68, 36 46 C44 58, 52 56, 56 44 C60 26, 70 18, 76 14 C72 34, 82 48, 90 62 C98 78, 90 102, 52 106 Z" fill="#FFB33B" />
+        <path d="M56 104 C42 94, 42 74, 54 58 C60 66, 66 56, 70 46 C78 62, 82 88, 56 104 Z" fill="#FFF7D8" />
+      </g>
+
+      <text x="84" y="32" font-family="'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#FFF5E4" letter-spacing="-0.2">
+        PERINGATAN API AKTIF — Zona A menempati Prioritas #1 (Skor 96/100)
+      </text>
+      <text x="84" y="55" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#FFE0CF">
+        Suhu tanah 49.6 °C  ·  Gas MQ-2 340 ADC  ·  Muka air 48.0 cm  ·  LED Merah &amp; Buzzer menyala kontinu
+      </text>
+
+      <!-- Tactile Cream Emergency Stamp on Right -->
+      <g transform="translate(1098 18)">
+        <rect x="0" y="3" width="160" height="40" rx="12" fill="#D4B78B" />
+        <rect x="0" y="0" width="160" height="40" rx="12" fill="#FDF6E9" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" />
+        <circle cx="22" cy="20" r="4.5" fill="#DE3522" />
+        <text x="36" y="24.5" font-family="'Inter', sans-serif" font-size="12.5" font-weight="800" fill="#B82019">
+          LEVEL 4 · DARURAT
+        </text>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 4: CUT-PAPER ZONE FOLDER TABS + BROKER META                   -->
+    <!-- =================================================================== -->
+    <g id="layer-zone-tabs" transform="translate(80 328)">
+      <!-- Tab 1: Active Lifted Cream Cardstock Tab (Zona A) -->
+      <g id="tab-zona-a" filter="url(#cut-shadow-soft)">
+        <rect x="0" y="3.5" width="196" height="44" rx="13" fill="#D9BE94" />
+        <rect x="0" y="0" width="196" height="44" rx="13" fill="#FFFBF2" stroke="#FFFFFF" stroke-width="1.2" />
+        <circle cx="22" cy="22" r="5" fill="#DE3522" />
+        <text x="36" y="26.5" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#0B354E">
+          Zona A · Fisik
+        </text>
+        <text x="176" y="26.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#B82019">
+          L4
+        </text>
+      </g>
+
+      <!-- Tab 2: Inactive Ocean-Blue Cut Tab (Zona B) -->
+      <g id="tab-zona-b" transform="translate(210 0)" filter="url(#cut-shadow-soft)">
+        <rect x="0" y="3.5" width="212" height="44" rx="13" fill="#08283C" />
+        <rect x="0" y="0" width="212" height="44" rx="13" fill="#104F73" stroke="#7EC4DC" stroke-opacity="0.28" stroke-width="1" />
+        <circle cx="22" cy="22" r="5" fill="#FFB33B" />
+        <text x="36" y="26.5" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#FDF6E9">
+          Zona B · Virtual
+        </text>
+        <text x="192" y="26.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFE48A">
+          L2
+        </text>
+      </g>
+
+      <!-- Tab 3: Inactive Ocean-Blue Cut Tab (Zona C) -->
+      <g id="tab-zona-c" transform="translate(436 0)" filter="url(#cut-shadow-soft)">
+        <rect x="0" y="3.5" width="212" height="44" rx="13" fill="#08283C" />
+        <rect x="0" y="0" width="212" height="44" rx="13" fill="#104F73" stroke="#7EC4DC" stroke-opacity="0.28" stroke-width="1" />
+        <circle cx="22" cy="22" r="5" fill="#3895BA" />
+        <text x="36" y="26.5" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#FDF6E9">
+          Zona C · Virtual
+        </text>
+        <text x="192" y="26.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#7EC4DC">
+          L1
+        </text>
+      </g>
+
+      <!-- Right stream channel metadata -->
+      <text x="1280" y="27" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="500" fill="#556B7A">
+        EMQX: peatguard/+/k_6/telemetry  ·  ThingSpeak #3612059
+      </text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 5: ACTIVE ZONE SUMMARY CARDSTOCK                              -->
+    <!-- =================================================================== -->
+    <g id="layer-zone-summary" filter="url(#cut-shadow-card)">
+      <!-- Bottom cardstock bevel -->
+      <rect x="80" y="394.5" width="1280" height="106" rx="18" fill="#D9BE94" />
+      <!-- Cream sheet -->
+      <rect x="80" y="390" width="1280" height="106" rx="18" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+      <!-- Clipped top Level 4 vermilion accent ribbon -->
+      <g clip-path="url(#summary-clip)">
+        <rect x="80" y="390" width="1280" height="8" fill="#DE3522" />
+      </g>
+
+      <!-- Left Zone Identity -->
+      <text x="108" y="438" font-family="'Inter Display', 'Inter', sans-serif" font-size="22" font-weight="800" fill="#0B354E" letter-spacing="-0.3">
+        Zona A
+        <tspan dx="6" font-family="'Inter', sans-serif" font-size="14.5" font-weight="500" fill="#556B7A">·  Diorama Gambut (ESP32)</tspan>
+      </text>
+      <text x="108" y="466" font-family="'Inter', sans-serif" font-size="13.5" font-weight="500" fill="#556B7A">
+        Indikasi smoldering/asap terdeteksi — prioritas utama!
+      </text>
+
+      <!-- Right 3-Column Operational Metrics -->
+      <g transform="translate(828 418)">
+        <!-- Column 1: Status Risiko -->
+        <text x="0" y="13" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#637887" letter-spacing="0.8">
+          STATUS RISIKO
+        </text>
+        <circle cx="6" cy="36" r="5.5" fill="#DE3522" />
+        <text x="19" y="41" font-family="'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#B82019">
+          Level 4 · Api Aktif
+        </text>
+
+        <!-- Divider 1 -->
+        <line x1="186" y1="6" x2="186" y2="52" stroke="#DFC69D" stroke-width="1.4" />
+
+        <!-- Column 2: Prioritas -->
+        <text x="210" y="13" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#637887" letter-spacing="0.8">
+          PRIORITAS
+        </text>
+        <text x="210" y="43" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="23" font-weight="800" fill="#0B354E">
+          96<tspan font-size="13" font-weight="600" fill="#556B7A">/100</tspan>
+        </text>
+
+        <!-- Divider 2 -->
+        <line x1="336" y1="6" x2="336" y2="52" stroke="#DFC69D" stroke-width="1.4" />
+
+        <!-- Column 3: Pembaruan -->
+        <text x="360" y="13" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#637887" letter-spacing="0.8">
+          PEMBARUAN
+        </text>
+        <text x="360" y="41" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15.5" font-weight="700" fill="#0B354E">
+          Baru saja
+        </text>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 6: 5 REAL-TIME SENSOR CARDSTOCK TILES                         -->
+    <!-- =================================================================== -->
+    <g id="layer-sensor-cards">
+      <!-- Card 1: Tinggi Muka Air -->
+      <g id="sensor-card-water" filter="url(#cut-shadow-card)">
+        <rect x="80" y="518" width="244" height="144" rx="18" fill="#D9BE94" />
+        <rect x="80" y="514" width="244" height="144" rx="18" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+        <g clip-path="url(#sensor-clip-1)">
+          <rect x="80" y="514" width="244" height="7" fill="#DE3522" />
+        </g>
+        <text x="100" y="544" font-family="'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#556B7A">Tinggi Muka Air</text>
+        <text x="100" y="592" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="33" font-weight="800" fill="#0B354E">
+          48.0<tspan dx="6" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#556B7A">cm</tspan>
+        </text>
+        <!-- Subtle recessed paper progress meter -->
+        <rect x="100" y="612" width="204" height="6" rx="3" fill="#E6CFA9" />
+        <rect x="100" y="612" width="163" height="6" rx="3" fill="#DE3522" />
+        <text x="100" y="641" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#556B7A">&lt;25 Aman · &gt;40 Siaga</text>
+      </g>
+
+      <!-- Card 2: Suhu Bawah Tanah -->
+      <g id="sensor-card-soil" filter="url(#cut-shadow-card)">
+        <rect x="339" y="518" width="244" height="144" rx="18" fill="#D9BE94" />
+        <rect x="339" y="514" width="244" height="144" rx="18" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+        <g clip-path="url(#sensor-clip-2)">
+          <rect x="339" y="514" width="244" height="7" fill="#DE3522" />
+        </g>
+        <text x="359" y="544" font-family="'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#556B7A">Suhu Bawah Tanah</text>
+        <text x="359" y="592" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="33" font-weight="800" fill="#0B354E">
+          49.6<tspan dx="6" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#556B7A">°C</tspan>
+        </text>
+        <rect x="359" y="612" width="204" height="6" rx="3" fill="#E6CFA9" />
+        <rect x="359" y="612" width="172" height="6" rx="3" fill="#DE3522" />
+        <text x="359" y="641" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#556B7A">&lt;25 Aman · ≥45 Api Aktif</text>
+      </g>
+
+      <!-- Card 3: Gas & Asap -->
+      <g id="sensor-card-gas" filter="url(#cut-shadow-card)">
+        <rect x="598" y="518" width="244" height="144" rx="18" fill="#D9BE94" />
+        <rect x="598" y="514" width="244" height="144" rx="18" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+        <g clip-path="url(#sensor-clip-3)">
+          <rect x="598" y="514" width="244" height="7" fill="#B82019" />
+        </g>
+        <text x="618" y="544" font-family="'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#556B7A">Gas &amp; Asap</text>
+        <text x="618" y="592" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="33" font-weight="800" fill="#0B354E">
+          340<tspan dx="6" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#556B7A">ADC</tspan>
+        </text>
+        <rect x="618" y="612" width="204" height="6" rx="3" fill="#E6CFA9" />
+        <rect x="618" y="612" width="166" height="6" rx="3" fill="#B82019" />
+        <text x="618" y="641" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#556B7A">≥220 Api Aktif</text>
+      </g>
+
+      <!-- Card 4: Suhu Udara -->
+      <g id="sensor-card-air" filter="url(#cut-shadow-card)">
+        <rect x="857" y="518" width="244" height="144" rx="18" fill="#D9BE94" />
+        <rect x="857" y="514" width="244" height="144" rx="18" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+        <g clip-path="url(#sensor-clip-4)">
+          <rect x="857" y="514" width="244" height="7" fill="#F25C2A" />
+        </g>
+        <text x="877" y="544" font-family="'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#556B7A">Suhu Udara</text>
+        <text x="877" y="592" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="33" font-weight="800" fill="#0B354E">
+          38.5<tspan dx="6" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#556B7A">°C</tspan>
+        </text>
+        <rect x="877" y="612" width="204" height="6" rx="3" fill="#E6CFA9" />
+        <rect x="877" y="612" width="154" height="6" rx="3" fill="#F25C2A" />
+        <text x="877" y="641" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#556B7A">≥35°C Siaga</text>
+      </g>
+
+      <!-- Card 5: Kelembapan Udara -->
+      <g id="sensor-card-rh" filter="url(#cut-shadow-card)">
+        <rect x="1116" y="518" width="244" height="144" rx="18" fill="#D9BE94" />
+        <rect x="1116" y="514" width="244" height="144" rx="18" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+        <g clip-path="url(#sensor-clip-5)">
+          <rect x="1116" y="514" width="244" height="7" fill="#F25C2A" />
+        </g>
+        <text x="1136" y="544" font-family="'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#556B7A">Kelembapan Udara</text>
+        <text x="1136" y="592" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="33" font-weight="800" fill="#0B354E">
+          32<tspan dx="6" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#556B7A">%RH</tspan>
+        </text>
+        <rect x="1136" y="612" width="204" height="6" rx="3" fill="#E6CFA9" />
+        <rect x="1136" y="612" width="66" height="6" rx="3" fill="#F25C2A" />
+        <text x="1136" y="641" font-family="'Inter', sans-serif" font-size="11.5" font-weight="500" fill="#556B7A">≤50% Waspada · ≤40% Siaga</text>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 7: DUAL TELEMETRY CHARTS SECTION                              -->
+    <!-- =================================================================== -->
+    <g id="layer-telemetry-charts">
+      <!-- Charts Section Header Row -->
+      <g id="charts-header" transform="translate(80 688)">
+        <text x="0" y="22" font-family="'Inter Display', 'Inter', sans-serif" font-size="19" font-weight="800" fill="#0B354E" letter-spacing="-0.2">
+          Grafik Telemetri · Zona A
+        </text>
+        <text x="0" y="42" font-family="'Inter', sans-serif" font-size="12.5" font-weight="500" fill="#556B7A">
+          Stream real-time EMQX dan histori ThingSpeak Channel 3612059
+        </text>
+
+        <!-- Right Segmented Switcher (Ocean-Blue Well) -->
+        <g transform="translate(876 6)">
+          <rect x="0" y="0" width="272" height="38" rx="12" fill="#104F73" stroke="#08283C" stroke-opacity="0.45" stroke-width="1" />
+          <!-- Active Gabungan Cream Pill -->
+          <rect x="4" y="4" width="88" height="30" rx="9" fill="#FFFBF2" filter="url(#cut-shadow-soft)" />
+          <text x="48" y="23.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#0B354E">Gabungan</text>
+          <text x="137" y="23.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#D4EBF4">Live EMQX</text>
+          <text x="225" y="23.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#D4EBF4">ThingSpeak</text>
+        </g>
+
+        <!-- Refresh History Tactile Button -->
+        <g transform="translate(1160 6)" filter="url(#cut-shadow-soft)">
+          <rect x="0" y="3" width="120" height="38" rx="12" fill="#0A334B" />
+          <rect x="0" y="0" width="120" height="38" rx="12" fill="#1B6B93" stroke="#7EC4DC" stroke-opacity="0.4" stroke-width="1" />
+          <!-- Refresh icon vector -->
+          <g transform="translate(16 12)" fill="none" stroke="#FDF6E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.5 6.5 A5.5 5.5 0 1 1 10.6 2.3" />
+            <polyline points="11 0.5 11.4 3.4 8.5 3.4" />
+          </g>
+          <text x="38" y="23.5" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#FDF6E9">
+            Muat Ulang
+          </text>
+        </g>
+      </g>
+
+      <!-- LEFT CHART CARD: Muka Air & Suhu Bawah Tanah (628 x 334) -->
+      <g id="chart-water-soil" transform="translate(80 748)" filter="url(#cut-shadow-card)">
+        <rect x="0" y="4.5" width="628" height="334" rx="20" fill="#D9BE94" />
+        <rect x="0" y="0" width="628" height="334" rx="20" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+
+        <text x="24" y="32" font-family="'Inter', sans-serif" font-size="15" font-weight="800" fill="#0B354E">
+          Muka Air &amp; Suhu Bawah Tanah
+        </text>
+        <text x="24" y="51" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#556B7A">
+          Garis batas: Siaga 40 cm · Api Aktif 45 °C
+        </text>
+
+        <!-- Recessed Cream Plot Tray -->
+        <rect x="24" y="66" width="580" height="222" rx="14" fill="#F4E6CC" stroke="#E0C8A0" stroke-width="1" filter="url(#paper-deboss)" />
+
+        <!-- Horizontal Dashed Gridlines (y = 88, 128, 168, 208, 248) -->
+        <g stroke="#DEC59E" stroke-width="1" stroke-dasharray="4 4">
+          <line x1="72" y1="88" x2="554" y2="88" />
+          <line x1="72" y1="128" x2="554" y2="128" />
+          <line x1="72" y1="168" x2="554" y2="168" />
+          <line x1="72" y1="208" x2="554" y2="208" />
+          <line x1="72" y1="248" x2="554" y2="248" />
+        </g>
+
+        <!-- Left Y-Axis (Muka Air cm: 60..0) -->
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#104F73" text-anchor="end">
+          <text x="64" y="92">60cm</text>
+          <text x="64" y="132">45cm</text>
+          <text x="64" y="172">30cm</text>
+          <text x="64" y="212">15cm</text>
+          <text x="64" y="252">0cm</text>
+        </g>
+
+        <!-- Right Y-Axis (Suhu Tanah °C: 60..15) -->
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#DE3522" text-anchor="start">
+          <text x="562" y="92">60°C</text>
+          <text x="562" y="132">48°C</text>
+          <text x="562" y="172">36°C</text>
+          <text x="562" y="212">24°C</text>
+          <text x="562" y="252">12°C</text>
+        </g>
+
+        <!-- X-Axis Time Labels -->
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#556B7A" text-anchor="middle">
+          <text x="92" y="274">01:42</text>
+          <text x="202" y="274">01:45</text>
+          <text x="312" y="274">01:48</text>
+          <text x="422" y="274">01:51</text>
+          <text x="532" y="274">01:54</text>
+        </g>
+
+        <!-- Threshold Reference Lines: Siaga 40 cm (y=141) & Api Aktif 45 °C (y=138) — labels placed in clear top-left pocket -->
+        <line x1="72" y1="141" x2="554" y2="141" stroke="#1B6B93" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.72" />
+        <line x1="72" y1="138" x2="554" y2="138" stroke="#DE3522" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.75" />
+        <rect x="78" y="117" width="76" height="16" rx="5" fill="#1B6B93" opacity="0.92" />
+        <text x="116" y="128.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#FFF5E4">Siaga 40 cm</text>
+        <rect x="160" y="117" width="94" height="16" rx="5" fill="#DE3522" opacity="0.92" />
+        <text x="207" y="128.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#FFF5E4">Api Aktif 45 °C</text>
+
+        <!-- Subtle translucent paper ribbon fills under curves -->
+        <path d="M84 196 C140 190, 180 176, 232 164 C284 152, 336 144, 392 135 C446 126, 492 122, 540 120 L540 248 L84 248 Z" fill="url(#area-water)" />
+        <path d="M84 210 C142 204, 186 196, 236 184 C290 170, 342 152, 398 136 C452 124, 498 122, 540 116 L540 248 L84 248 Z" fill="url(#area-soil)" />
+
+        <!-- Muka Air Line (#104F73) -->
+        <path d="M84 196 C140 190, 180 176, 232 164 C284 152, 336 144, 392 135 C446 126, 492 122, 540 120" fill="none" stroke="#104F73" stroke-width="3" stroke-linecap="round" />
+        <!-- Suhu Tanah Line (#DE3522) -->
+        <path d="M84 210 C142 204, 186 196, 236 184 C290 170, 342 152, 398 136 C452 124, 498 122, 540 116" fill="none" stroke="#DE3522" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Highlight points at latest reading -->
+        <line x1="540" y1="88" x2="540" y2="248" stroke="#0B354E" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="3 3" />
+        <circle cx="540" cy="120" r="5" fill="#104F73" stroke="#FFFBF2" stroke-width="2" />
+        <circle cx="540" cy="116" r="5" fill="#DE3522" stroke="#FFFBF2" stroke-width="2" />
+
+        <!-- Floating Paper-Cut Hover Tooltip Card -->
+        <g transform="translate(338 156)" filter="url(#cut-shadow-soft)">
+          <rect x="0" y="2.5" width="188" height="78" rx="12" fill="#D8BD92" />
+          <rect x="0" y="0" width="188" height="78" rx="12" fill="#FFFBF2" stroke="#FFFFFF" stroke-width="1" />
+          <text x="12" y="19" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#0B354E">01:54:12</text>
+          <text x="176" y="19" text-anchor="end" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#556B7A">EMQX Live</text>
+          <line x1="12" y1="27" x2="176" y2="27" stroke="#E5D1B0" stroke-width="1" />
+          <circle cx="16" cy="44" r="3.5" fill="#104F73" />
+          <text x="26" y="47.5" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#556B7A">Muka Air</text>
+          <text x="176" y="47.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0B354E">48.0 cm</text>
+          <circle cx="16" cy="64" r="3.5" fill="#DE3522" />
+          <text x="26" y="67.5" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#556B7A">Suhu Tanah</text>
+          <text x="176" y="67.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#B82019">49.6 °C</text>
+        </g>
+
+        <!-- Bottom Legend -->
+        <g transform="translate(186 312)" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#0B354E">
+          <circle cx="0" cy="-4" r="4.5" fill="#104F73" />
+          <text x="12" y="0">Muka Air (cm)</text>
+          <circle cx="136" cy="-4" r="4.5" fill="#DE3522" />
+          <text x="148" y="0">Suhu Tanah (°C)</text>
+        </g>
+      </g>
+
+      <!-- RIGHT CHART CARD: Gas/Asap & Kondisi Atmosfer (628 x 334) -->
+      <g id="chart-gas-atmo" transform="translate(732 748)" filter="url(#cut-shadow-card)">
+        <rect x="0" y="4.5" width="628" height="334" rx="20" fill="#D9BE94" />
+        <rect x="0" y="0" width="628" height="334" rx="20" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+
+        <text x="24" y="32" font-family="'Inter', sans-serif" font-size="15" font-weight="800" fill="#0B354E">
+          Gas/Asap &amp; Kondisi Atmosfer
+        </text>
+        <text x="24" y="51" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#556B7A">
+          Garis batas: Api Aktif 220 ADC
+        </text>
+
+        <!-- Recessed Cream Plot Tray -->
+        <rect x="24" y="66" width="580" height="222" rx="14" fill="#F4E6CC" stroke="#E0C8A0" stroke-width="1" filter="url(#paper-deboss)" />
+
+        <!-- Horizontal Dashed Gridlines -->
+        <g stroke="#DEC59E" stroke-width="1" stroke-dasharray="4 4">
+          <line x1="72" y1="88" x2="554" y2="88" />
+          <line x1="72" y1="128" x2="554" y2="128" />
+          <line x1="72" y1="168" x2="554" y2="168" />
+          <line x1="72" y1="208" x2="554" y2="208" />
+          <line x1="72" y1="248" x2="554" y2="248" />
+        </g>
+
+        <!-- Left Y-Axis (Gas MQ-2 ADC: 400..0) -->
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#B82019" text-anchor="end">
+          <text x="64" y="92">400</text>
+          <text x="64" y="132">300</text>
+          <text x="64" y="172">200</text>
+          <text x="64" y="212">100</text>
+          <text x="64" y="252">0</text>
+        </g>
+
+        <!-- Right Y-Axis (%RH / °C: 100..0) -->
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#1B6B93" text-anchor="start">
+          <text x="562" y="92">100</text>
+          <text x="562" y="132">75</text>
+          <text x="562" y="172">50</text>
+          <text x="562" y="212">25</text>
+          <text x="562" y="252">0</text>
+        </g>
+
+        <!-- X-Axis Time Labels -->
+        <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#556B7A" text-anchor="middle">
+          <text x="92" y="274">01:42</text>
+          <text x="202" y="274">01:45</text>
+          <text x="312" y="274">01:48</text>
+          <text x="422" y="274">01:51</text>
+          <text x="532" y="274">01:54</text>
+        </g>
+
+        <!-- Threshold Reference Line: 220 ADC (y=160) — pill placed in clear right pocket below line -->
+        <line x1="72" y1="160" x2="554" y2="160" stroke="#B82019" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.72" />
+        <rect x="434" y="164" width="110" height="16" rx="5" fill="#B82019" opacity="0.92" />
+        <text x="489" y="175.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#FFF5E4">Api Aktif 220 ADC</text>
+
+        <!-- Gas Area Ribbon -->
+        <path d="M84 220 C140 214, 192 204, 246 190 C306 174, 360 156, 424 134 C472 118, 506 114, 540 112 L540 248 L84 248 Z" fill="url(#area-gas)" />
+
+        <!-- Gas MQ-2 Line (#B82019: 70 -> 340 ADC) -->
+        <path d="M84 220 C140 214, 192 204, 246 190 C306 174, 360 156, 424 134 C472 118, 506 114, 540 112" fill="none" stroke="#B82019" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Kelembapan %RH Line (#1B6B93: 68% -> 32%) -->
+        <path d="M84 138 C142 146, 194 156, 250 168 C312 180, 368 188, 430 194 C478 197, 512 197, 540 197" fill="none" stroke="#1B6B93" stroke-width="2.8" stroke-linecap="round" />
+
+        <!-- Suhu Udara °C Line (#F25C2A: 29°C -> 38.5°C) -->
+        <path d="M84 202 C142 200, 198 196, 256 193 C318 190, 376 188, 436 187 C482 186, 512 186, 540 186" fill="none" stroke="#F25C2A" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- End markers -->
+        <circle cx="540" cy="112" r="5" fill="#B82019" stroke="#FFFBF2" stroke-width="2" />
+        <circle cx="540" cy="197" r="4.5" fill="#1B6B93" stroke="#FFFBF2" stroke-width="2" />
+        <circle cx="540" cy="186" r="4.5" fill="#F25C2A" stroke="#FFFBF2" stroke-width="2" />
+
+        <!-- Bottom Legend -->
+        <g transform="translate(106 312)" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#0B354E">
+          <circle cx="0" cy="-4" r="4.5" fill="#B82019" />
+          <text x="12" y="0">Gas MQ-2 (ADC)</text>
+          <circle cx="146" cy="-4" r="4.5" fill="#1B6B93" />
+          <text x="158" y="0">Kelembapan (%RH)</text>
+          <circle cx="304" cy="-4" r="4.5" fill="#F25C2A" />
+          <text x="316" y="0">Suhu Udara (°C)</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 8: 3-ZONE PRIORITY RANKING + VIRTUAL MQTT SIMULATOR           -->
+    <!-- =================================================================== -->
+    <g id="layer-priority-and-simulator">
+      <!-- LEFT CARD: Peringkat Prioritas Penanganan (736 x 472) -->
+      <g id="card-priority-ranking" transform="translate(80 1108)" filter="url(#cut-shadow-card)">
+        <rect x="0" y="4.5" width="736" height="472" rx="20" fill="#D9BE94" />
+        <rect x="0" y="0" width="736" height="472" rx="20" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+
+        <!-- Card Header -->
+        <text x="26" y="38" font-family="'Inter Display', 'Inter', sans-serif" font-size="17" font-weight="800" fill="#0B354E">
+          Peringkat Prioritas Penanganan
+        </text>
+        <text x="710" y="37" text-anchor="end" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#556B7A">
+          Air 40% · Tanah 30% · Udara 15% · Gas 15%
+        </text>
+
+        <!-- RANK #1 (Selected — Zona A, Level 4 Api Aktif, Score 96) -->
+        <g id="rank-row-1" transform="translate(26 60)">
+          <rect x="0" y="0" width="684" height="122" rx="15" fill="#FFFDF7" stroke="#104F73" stroke-width="2.2" filter="url(#cut-shadow-soft)" />
+          <!-- Rank Badge #1 (Vermilion) -->
+          <rect x="16" y="16" width="38" height="38" rx="10" fill="#DE3522" />
+          <text x="35" y="40" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#FFF5E4">#1</text>
+
+          <text x="68" y="32" font-family="'Inter', sans-serif" font-size="14.5" font-weight="800" fill="#0B354E">
+            Zona A <tspan font-weight="500" fill="#556B7A">· Diorama Gambut (ESP32)</tspan>
+          </text>
+          <text x="68" y="51" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#B82019">
+            Baru saja · Prioritas darurat Api Aktif
+          </text>
+
+          <text x="614" y="40" text-anchor="end" font-family="'Inter', sans-serif" font-size="13" font-weight="800" fill="#B82019">
+            Level 4 · Api Aktif
+          </text>
+          <text x="668" y="42" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" font-weight="800" fill="#0B354E">
+            96
+          </text>
+
+          <!-- Priority Score Progress Bar -->
+          <rect x="16" y="70" width="652" height="11" rx="5.5" fill="#E6CFA9" />
+          <rect x="16" y="70" width="626" height="11" rx="5.5" fill="#DE3522" />
+
+          <!-- Telemetry Summary Line -->
+          <text x="16" y="104" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#556B7A">
+            Air 48.0 cm  ·  Tanah 49.6 °C  ·  Gas 340  ·  RH 32%
+          </text>
+        </g>
+
+        <!-- RANK #2 (Zona B, Level 2 Waspada, Score 40) -->
+        <g id="rank-row-2" transform="translate(26 196)">
+          <rect x="0" y="0" width="684" height="120" rx="15" fill="#F2E2C5" stroke="#DEC59E" stroke-width="1.2" filter="url(#paper-deboss)" />
+          <rect x="16" y="16" width="38" height="38" rx="10" fill="#104F73" />
+          <text x="35" y="40" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#FFF5E4">#2</text>
+
+          <text x="68" y="32" font-family="'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#0B354E">
+            Zona B <tspan font-weight="500" fill="#556B7A">· Sektor Kanal Utara (Simulasi)</tspan>
+          </text>
+          <text x="68" y="51" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#556B7A">
+            2 dtk lalu
+          </text>
+
+          <text x="614" y="40" text-anchor="end" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#9A5D00">
+            Level 2 · Waspada
+          </text>
+          <text x="668" y="42" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" font-weight="800" fill="#0B354E">
+            40
+          </text>
+
+          <rect x="16" y="70" width="652" height="11" rx="5.5" fill="#DFC69D" />
+          <rect x="16" y="70" width="261" height="11" rx="5.5" fill="#FFB33B" />
+
+          <text x="16" y="102" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#556B7A">
+            Air 31.0 cm  ·  Tanah 29.8 °C  ·  Gas 115  ·  RH 48%
+          </text>
+        </g>
+
+        <!-- RANK #3 (Zona C, Level 1 Aman, Score 6) -->
+        <g id="rank-row-3" transform="translate(26 330)">
+          <rect x="0" y="0" width="684" height="120" rx="15" fill="#F2E2C5" stroke="#DEC59E" stroke-width="1.2" filter="url(#paper-deboss)" />
+          <rect x="16" y="16" width="38" height="38" rx="10" fill="#104F73" />
+          <text x="35" y="40" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13.5" font-weight="800" fill="#FFF5E4">#3</text>
+
+          <text x="68" y="32" font-family="'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#0B354E">
+            Zona C <tspan font-weight="500" fill="#556B7A">· Sektor Lahan Selatan (Simulasi)</tspan>
+          </text>
+          <text x="68" y="51" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#556B7A">
+            4 dtk lalu
+          </text>
+
+          <text x="614" y="40" text-anchor="end" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#104F73">
+            Level 1 · Aman
+          </text>
+          <text x="668" y="42" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" font-weight="800" fill="#0B354E">
+            6
+          </text>
+
+          <rect x="16" y="70" width="652" height="11" rx="5.5" fill="#DFC69D" />
+          <rect x="16" y="70" width="39" height="11" rx="5.5" fill="#1B6B93" />
+
+          <text x="16" y="102" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="500" fill="#556B7A">
+            Air 14.5 cm  ·  Tanah 23.2 °C  ·  Gas 65  ·  RH 72%
+          </text>
+        </g>
+      </g>
+
+      <!-- RIGHT CARD: Simulator Virtual MQTT (520 x 472) -->
+      <g id="card-virtual-simulator" transform="translate(840 1108)" filter="url(#cut-shadow-card)">
+        <rect x="0" y="4.5" width="520" height="472" rx="20" fill="#D9BE94" />
+        <rect x="0" y="0" width="520" height="472" rx="20" fill="url(#cream-card)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2" />
+
+        <!-- Header -->
+        <text x="24" y="38" font-family="'Inter Display', 'Inter', sans-serif" font-size="17" font-weight="800" fill="#0B354E">
+          Simulator Virtual
+        </text>
+        <text x="496" y="37" text-anchor="end" font-family="'Inter', sans-serif" font-size="12" font-weight="500" fill="#556B7A">
+          Publish MQTT · Zona B &amp; C
+        </text>
+
+        <!-- Zone B / Zona C Segmented Paper Well -->
+        <g transform="translate(24 54)">
+          <rect x="0" y="0" width="472" height="38" rx="12" fill="#EFE0C4" stroke="#D7BC93" stroke-width="1" filter="url(#paper-deboss)" />
+          <rect x="4" y="4" width="230" height="30" rx="9" fill="#104F73" />
+          <text x="111" y="23.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#FDF6E9">Zona B</text>
+          <circle cx="144" cy="19" r="3.8" fill="#FFB33B" />
+          <text x="353" y="23.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#556B7A">Zona C</text>
+        </g>
+
+        <!-- Quick Presets (4 Tactile 3D Paper Buttons) -->
+        <g transform="translate(24 106)">
+          <text x="0" y="10" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#556B7A">Skenario Cepat</text>
+
+          <!-- Aman -->
+          <g transform="translate(0 20)">
+            <rect x="0" y="3" width="112" height="32" rx="10" fill="#0B354E" />
+            <rect x="0" y="0" width="112" height="32" rx="10" fill="#1B6B93" />
+            <text x="56" y="20.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#FDF6E9">Aman</text>
+          </g>
+          <!-- Waspada -->
+          <g transform="translate(120 20)">
+            <rect x="0" y="3" width="112" height="32" rx="10" fill="#C27A0E" />
+            <rect x="0" y="0" width="112" height="32" rx="10" fill="#FFB33B" />
+            <text x="56" y="20.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="800" fill="#0B354E">Waspada</text>
+          </g>
+          <!-- Siaga -->
+          <g transform="translate(240 20)">
+            <rect x="0" y="3" width="112" height="32" rx="10" fill="#B2380E" />
+            <rect x="0" y="0" width="112" height="32" rx="10" fill="#F25C2A" />
+            <text x="56" y="20.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#FDF6E9">Siaga</text>
+          </g>
+          <!-- Api Aktif -->
+          <g transform="translate(360 20)">
+            <rect x="0" y="3" width="112" height="32" rx="10" fill="#8C1711" />
+            <rect x="0" y="0" width="112" height="32" rx="10" fill="#DE3522" />
+            <text x="56" y="20.5" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#FDF6E9">Api Aktif</text>
+          </g>
+        </g>
+
+        <!-- 5 Tactile Warm Paper Range Sliders (Zona B Waspada preset) -->
+        <g id="sim-sliders" transform="translate(24 178)">
+          <!-- Slider 1: Muka Air 31.0 cm (31/60 = 51.7% -> 244px) -->
+          <g transform="translate(0 0)">
+            <text x="0" y="10" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#0B354E">Muka Air</text>
+            <text x="472" y="10" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#0B354E">31.0 cm</text>
+            <rect x="0" y="19" width="472" height="8" rx="4" fill="#E2CCA8" />
+            <rect x="0" y="19" width="244" height="8" rx="4" fill="#1B6B93" opacity="0.55" />
+            <circle cx="244" cy="23" r="8.5" fill="#DE3522" stroke="#FFF5E4" stroke-width="2.5" filter="url(#cut-shadow-soft)" />
+          </g>
+
+          <!-- Slider 2: Suhu Tanah 29.8 °C ((29.8-18)/47 = 25.1% -> 118px) -->
+          <g transform="translate(0 38)">
+            <text x="0" y="10" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#0B354E">Suhu Tanah</text>
+            <text x="472" y="10" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#0B354E">29.8 °C</text>
+            <rect x="0" y="19" width="472" height="8" rx="4" fill="#E2CCA8" />
+            <rect x="0" y="19" width="118" height="8" rx="4" fill="#FFB33B" opacity="0.85" />
+            <circle cx="118" cy="23" r="8.5" fill="#DE3522" stroke="#FFF5E4" stroke-width="2.5" filter="url(#cut-shadow-soft)" />
+          </g>
+
+          <!-- Slider 3: Gas MQ-2 115 ADC ((115-20)/580 = 16.4% -> 77px) -->
+          <g transform="translate(0 76)">
+            <text x="0" y="10" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#0B354E">Gas MQ-2</text>
+            <text x="472" y="10" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#0B354E">115 ADC</text>
+            <rect x="0" y="19" width="472" height="8" rx="4" fill="#E2CCA8" />
+            <rect x="0" y="19" width="77" height="8" rx="4" fill="#1B6B93" opacity="0.55" />
+            <circle cx="77" cy="23" r="8.5" fill="#DE3522" stroke="#FFF5E4" stroke-width="2.5" filter="url(#cut-shadow-soft)" />
+          </g>
+
+          <!-- Slider 4: Suhu Udara 31.6 °C ((31.6-22)/23 = 41.7% -> 197px) -->
+          <g transform="translate(0 114)">
+            <text x="0" y="10" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#0B354E">Suhu Udara</text>
+            <text x="472" y="10" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#0B354E">31.6 °C</text>
+            <rect x="0" y="19" width="472" height="8" rx="4" fill="#E2CCA8" />
+            <rect x="0" y="19" width="197" height="8" rx="4" fill="#F25C2A" opacity="0.65" />
+            <circle cx="197" cy="23" r="8.5" fill="#DE3522" stroke="#FFF5E4" stroke-width="2.5" filter="url(#cut-shadow-soft)" />
+          </g>
+
+          <!-- Slider 5: Kelembapan 48 % ((48-15)/80 = 41.2% -> 195px) -->
+          <g transform="translate(0 152)">
+            <text x="0" y="10" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#0B354E">Kelembapan</text>
+            <text x="472" y="10" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#0B354E">48 %</text>
+            <rect x="0" y="19" width="472" height="8" rx="4" fill="#E2CCA8" />
+            <rect x="0" y="19" width="195" height="8" rx="4" fill="#1B6B93" opacity="0.65" />
+            <circle cx="195" cy="23" r="8.5" fill="#DE3522" stroke="#FFF5E4" stroke-width="2.5" filter="url(#cut-shadow-soft)" />
+          </g>
+        </g>
+
+        <!-- Classification Preview Well -->
+        <g transform="translate(24 370)">
+          <rect x="0" y="0" width="472" height="36" rx="11" fill="#EFE0C4" stroke="#D7BC93" stroke-width="1" filter="url(#paper-deboss)" />
+          <text x="14" y="22.5" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#556B7A">Klasifikasi:</text>
+          <text x="458" y="22.5" text-anchor="end" font-family="'Inter', sans-serif" font-size="12.5" font-weight="800" fill="#9A5D00">
+            Level 2 · Waspada <tspan font-family="'JetBrains Mono', ui-monospace, monospace" fill="#0B354E">(40/100)</tspan>
+          </text>
+        </g>
+
+        <!-- Publish Button + Auto 3 dtk Checkbox -->
+        <g transform="translate(24 418)">
+          <g filter="url(#cut-shadow-soft)">
+            <rect x="0" y="4" width="342" height="40" rx="12" fill="#07273B" />
+            <rect x="0" y="0" width="342" height="40" rx="12" fill="url(#btn-ocean)" stroke="#7EC4DC" stroke-opacity="0.45" stroke-width="1" />
+            <text x="171" y="25" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#FDF6E9">
+              Kirim ke Zona B
+            </text>
+          </g>
+
+          <g transform="translate(354 0)">
+            <rect x="0" y="0" width="118" height="40" rx="12" fill="#EFE0C4" stroke="#D7BC93" stroke-width="1" filter="url(#paper-deboss)" />
+            <rect x="14" y="12.5" width="15" height="15" rx="4" fill="#DE3522" />
+            <polyline points="17.5 20 20.5 23 25.5 16.5" fill="none" stroke="#FFF5E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="38" y="24.5" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#0B354E">Auto 3 dtk</text>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- LAYER 9: OCEAN-WAVE FOOTER DIORAMA + PERCHED RANGKONG BADAK MASCOT  -->
+    <!-- =================================================================== -->
+    <g id="layer-footer-diorama" clip-path="url(#footer-clip)">
+      <!-- Wave Layer 1 (Top Cerulean Ocean Wave) -->
+      <path d="M-16 1684 C208 1644, 424 1704, 676 1672 C904 1644, 1110 1696, 1318 1666 C1382 1656, 1424 1662, 1456 1672 V1826 H-16 Z" fill="url(#wave-top)" filter="url(#cut-shadow-wave)" />
+      <path d="M-16 1684 C208 1644, 424 1704, 676 1672 C904 1644, 1110 1696, 1318 1666 C1382 1656, 1424 1662, 1456 1672" fill="none" stroke="#7EC4DC" stroke-width="2" opacity="0.78" />
+
+      <!-- Cream paper sedge grass tufts tucked along waves -->
+      <g stroke="#F8E7CA" stroke-width="2" stroke-linecap="round" opacity="0.82">
+        <path d="M294 1722 L280 1696 M294 1722 L292 1690 M294 1722 L306 1694 M294 1722 L316 1704" />
+        <path d="M774 1714 L760 1690 M774 1714 L772 1684 M774 1714 L786 1688 M774 1714 L796 1698" />
+      </g>
+
+      <!-- Wave Layer 2 (Mid Ocean Wave) -->
+      <path d="M-16 1724 C248 1688, 496 1746, 760 1712 C994 1682, 1218 1736, 1456 1704 V1826 H-16 Z" fill="url(#wave-mid)" filter="url(#cut-shadow-wave)" />
+      <path d="M-16 1724 C248 1688, 496 1746, 760 1712 C994 1682, 1218 1736, 1456 1704" fill="none" stroke="#5EA9C8" stroke-width="1.6" opacity="0.68" />
+
+      <!-- Wave Layer 3 (Deep Ocean Base Wave) -->
+      <path d="M-16 1766 C268 1734, 540 1784, 842 1756 C1094 1732, 1298 1774, 1456 1752 V1826 H-16 Z" fill="url(#wave-deep)" filter="url(#cut-shadow-wave)" />
+      <path d="M-16 1766 C268 1734, 540 1784, 842 1756 C1094 1732, 1298 1774, 1456 1752" fill="none" stroke="#3895BA" stroke-width="1.4" opacity="0.55" />
+
+      <!-- Signature Paper-Cut Crimson Bottom Trim (matches login diorama) -->
+      <path d="M-16 1810 C320 1796, 680 1820, 1080 1806 C1256 1800, 1372 1810, 1456 1804 V1826 H-16 Z" fill="#DE3522" />
+
+      <!-- Footer Caption over Deep Wave -->
+      <text x="80" y="1788" font-family="'Inter', sans-serif" font-size="12.5" font-weight="600" fill="#D8ECF4" opacity="0.92">
+        PEATGUARD · Sistem Peringatan Dini Kebakaran Lahan Gambut · Kelompok 6 Teknologi Informasi ITS
+      </text>
+
+      <!-- PERCHED RANGKONG BADAK MASCOT ON RIGHT BRANCH (exact vector parity with login page) -->
+      <g id="footer-rangkong-mascot" transform="translate(1086 1592) scale(0.59)" filter="url(#cut-shadow-deep)">
+        <!-- Tail behind branch -->
+        <g transform="translate(184.60 221.07)">
+          <path d="M5.74357 0L20.8049 1.6124L19.2195 85.4574C19.2195 91.907 12.0852 95.1318 5.74357 93.5194C0.987353 91.907 -0.598052 86.2636 0.194651 79.814L5.74357 0Z" fill="#EFD9B5" />
+          <path d="M22.3903 2.41861L35.0736 4.83721L52.513 79.814C54.0984 87.0698 50.1349 92.7132 43.7933 93.5194C37.4517 94.3256 32.6954 90.2946 31.9027 83.845L22.3903 2.41861Z" fill="#EBD2A8" />
+          <path d="M13.6706 0.806206L28.7319 3.22481L38.2444 86.2636C39.0371 92.7132 33.4881 95.938 26.3538 95.938C19.2195 95.938 14.4633 91.907 14.4633 85.4574L13.6706 0.806206Z" fill="#FCF4E4" />
+          <path d="M3.36546 30.6357C17.6341 33.8605 31.9028 33.8605 42.2079 30.6357L47.7568 57.2403C35.0736 61.2713 17.6341 61.2713 1.78005 58.0465L3.36546 30.6357Z" fill="#0B354E" />
+          <path d="M3.7618 31.4419C17.6341 34.6667 31.9027 34.6667 41.8115 31.4419" stroke-width="2" stroke="#3895BA" stroke-opacity="0.55" fill="none" />
+        </g>
+
+        <!-- Body & Neck -->
+        <g transform="translate(145.31 50.34)">
+          <path d="M15.7803 7.84596C31.6344 -5.05327 57.7936 -1.82846 68.8914 15.908C76.0258 28.001 72.8549 43.3188 68.0987 55.4119C85.5382 67.5049 98.2214 88.4661 98.2214 115.877C98.2214 143.288 85.5382 165.055 69.6841 181.179C52.2447 188.435 30.8417 184.404 18.9512 173.117C3.09709 157.799 -4.03723 133.613 2.30439 107.009C7.06061 87.6599 18.1584 75.5669 22.9147 60.2491C18.1584 51.3808 11.0241 43.3188 8.64601 31.2258C7.06061 21.5514 9.43872 13.4894 15.7803 7.84596Z" fill="url(#rk-body-grad)" />
+          <path opacity="0.9" d="M23.7074 61.8614C14.195 79.5979 3.88982 97.3343 3.09712 120.714C2.30441 143.288 12.6096 163.443 29.2563 173.923C18.1585 156.993 15.7804 136.032 19.7439 115.877C23.7074 94.9157 32.4271 80.4041 37.976 66.6987L23.7074 61.8614Z" fill="#14567B" />
+          <path d="M22.9147 63.4739C13.4023 81.2103 4.68253 98.9467 3.88982 120.714C3.09712 140.869 11.8169 160.218 26.0855 171.505" stroke-width="2.2" stroke-linecap="round" stroke="#7EC4DC" stroke-opacity="0.58" fill="none" />
+          <path opacity="0.8" d="M22.122 55.4118C30.8417 59.4428 42.7322 60.249 53.0374 56.218C46.6958 65.0863 34.0125 67.5049 24.5001 62.6676L22.122 55.4118Z" fill="#1B6B93" />
+        </g>
+
+        <!-- 4 Layered Wing Feathers -->
+        <g transform="translate(189.38 159.86)">
+          <path d="M2.55015 1.49915C19.9896 -4.14426 41.3926 6.33636 50.905 29.7162C58.0393 47.4526 58.832 69.2201 52.4904 87.7627C45.3561 82.1193 40.5999 73.2511 36.6364 62.7705C35.051 72.4449 35.8437 81.3131 39.0145 89.3751C31.0874 82.9255 25.5385 72.4449 22.3677 61.1581C17.6115 69.2201 11.2699 64.3829 5.72096 54.7084C0.172039 44.2278 -2.20607 15.2046 2.55015 1.49915Z" fill="#07273B" />
+        </g>
+        <g transform="translate(180.87 136.65)">
+          <path d="M1.61606 3.00876C20.6409 -5.85946 47.5928 5.42737 59.4834 29.6134C65.0323 41.7064 66.6177 57.8305 63.4469 71.5359C56.3126 68.3111 51.5563 61.0553 48.3855 52.9933C46.8001 61.8615 46.8001 69.9235 49.1782 77.1793C40.4585 73.9545 34.1169 65.8925 30.9461 56.2181C28.568 65.0863 28.568 72.3421 30.9461 78.7917C20.6409 74.7607 11.1285 64.2801 5.57958 49.7684C0.0306554 34.4506 -1.55475 16.7142 1.61606 3.00876Z" fill="url(#rk-wing2-grad)" />
+        </g>
+        <g transform="translate(176.13 120.55)">
+          <path d="M2.37811 4.57925C21.403 -5.90137 48.3549 2.16065 60.2454 23.1219C65.0016 31.9901 67.3797 43.2769 65.7943 53.7576C58.66 52.1451 53.1111 47.3079 49.1476 40.8583C47.5622 48.1141 45.1841 54.5638 41.2205 59.401C33.2935 56.9824 27.7446 50.5327 24.5738 43.2769C22.1957 49.7265 18.2322 55.37 12.6832 58.5948C4.75622 51.3389 0 37.6335 0 23.1219C0 15.8661 0.792703 9.41646 2.37811 4.57925Z" fill="url(#rk-wing3-grad)" />
+          <path d="M3.96349 6.19167C22.1957 -3.48275 46.7694 3.77306 58.66 23.9281" stroke-width="2" stroke-linecap="round" stroke="#7EC4DC" stroke-opacity="0.65" fill="none" />
+        </g>
+        <g transform="translate(182.44 117.75)">
+          <path d="M0 4.12539C14.2687 -3.93663 33.2935 0.0943814 43.5987 13.7998C46.7695 18.637 48.3549 24.2804 47.5622 29.9238C40.4278 29.1176 34.0862 25.0866 30.1227 20.2494C26.9519 25.8928 21.403 29.9238 14.2687 31.5362C6.34162 27.5052 0.792703 19.4432 0 9.7688V4.12539Z" fill="#2D87B0" />
+          <path d="M1.5854 4.9316C15.0613 -2.32422 32.5008 1.70679 42.0132 13.7998" stroke-width="1.8" stroke-linecap="round" stroke="#A6DCF0" stroke-opacity="0.68" fill="none" />
+        </g>
+
+        <!-- Ivory Beak -->
+        <g transform="translate(54.00 62.84)">
+          <path d="M106.222 16.3341C80.063 13.9155 44.3913 22.7837 10.3051 43.745C45.184 32.4582 76.0994 30.0396 107.015 30.8458C110.186 26.0085 110.186 20.3651 106.222 16.3341Z" fill="url(#rk-beak-l)" />
+          <path d="M110.186 1.01631C80.8557 -3.8209 39.6351 8.27212 0 44.5512C38.0497 23.59 73.7214 16.3341 108.6 18.7527C114.149 13.1093 114.942 5.85352 110.186 1.01631Z" fill="url(#rk-beak-u)" />
+          <path d="M106.222 3.0318C79.2703 -1.40231 42.0132 10.6907 6.34161 40.5202" stroke-width="2.4" stroke-linecap="round" stroke="white" stroke-opacity="0.75" fill="none" />
+          <path d="M107.015 17.9465C80.8557 15.5279 50.733 21.9775 15.0613 40.5202" stroke-width="3" stroke-linecap="round" stroke="#0B354E" fill="none" />
+          <path d="M102.259 1.0163C107.015 9.07832 107.808 20.3651 102.259 30.8458C107.015 30.8458 111.771 26.0085 113.356 17.1403C114.149 8.27212 110.186 1.8225 102.259 1.0163Z" fill="#07273B" />
+        </g>
+
+        <!-- Flame Casque -->
+        <g transform="translate(90.30 4.98)">
+          <path d="M85.8222 49.9845C76.3098 33.0543 57.2849 30.6357 39.8455 32.2481C22.406 33.8605 10.5155 21.7674 12.1009 0C-1.37509 12.8992 -3.7532 33.8605 5.75924 50.7907C15.2717 66.1085 36.6746 70.9457 65.2119 68.5271C77.1025 66.9147 87.4076 62.0775 90.5784 56.4341C90.5784 53.2093 88.993 50.7907 85.8222 49.9845Z" fill="url(#rk-casque-1)" />
+          <path d="M73.9317 55.6279C62.0411 43.5349 46.1871 39.5039 31.1257 36.2791C17.6498 33.0543 10.5155 20.9612 11.3082 4.03101C1.79573 16.124 1.79573 33.8605 10.5155 48.3721C19.2352 62.0775 38.2601 66.9147 65.212 65.3023C71.5536 64.4961 75.5171 60.4651 73.9317 55.6279Z" fill="url(#rk-casque-2)" />
+          <path d="M39.0528 56.4341C25.5768 52.4031 15.2717 44.3411 10.5155 32.2481C7.34464 23.3798 8.13734 14.5116 11.3082 4.83721C3.38112 16.124 3.38112 33.0543 11.3082 46.7597C19.2352 59.6589 35.0892 64.4961 58.8703 63.6899C51.736 61.2713 44.6017 58.8527 39.0528 56.4341Z" fill="url(#rk-casque-3)" />
+          <path d="M11.3082 4.83721C3.38113 17.7364 4.17384 34.6667 12.8936 48.3721C20.8206 59.6589 35.0893 63.6899 54.1141 62.8837" stroke-width="2.6" stroke-linecap="round" stroke="#FFF8D8" stroke-opacity="0.88" fill="none" />
+        </g>
+
+        <!-- Head & Eye -->
+        <g transform="translate(160.26 50.62)">
+          <path d="M8.70778 4.35992C23.7691 -4.5083 45.1721 0.328909 53.8918 17.2591C59.4408 28.546 55.4772 42.2514 45.9648 50.3134C38.0378 43.0576 30.9035 42.2514 20.5983 44.67C11.0859 46.2824 3.15886 41.4452 0.780755 31.7708C-1.59735 21.2901 1.57346 10.0033 8.70778 4.35992Z" fill="#104F73" />
+          <path d="M15.8421 3.55373C30.1107 -0.47728 45.1721 5.16613 51.5137 18.8716" stroke-width="2" stroke-linecap="round" stroke="#7EC4DC" stroke-opacity="0.58" fill="none" />
+          <circle cx="19.81" cy="22.90" r="8.72" fill="#DE3522" />
+          <circle cx="19.81" cy="22.90" r="6.74" fill="#FCF4E4" />
+          <circle cx="18.62" cy="22.90" r="4.36" fill="#07273B" />
+          <circle cx="18.22" cy="22.50" r="2.38" fill="#104F73" />
+          <circle cx="17.03" cy="20.89" r="1.51" fill="white" />
+          <circle cx="20.40" cy="24.52" r="0.72" fill="#FFE48A" />
+          <path d="M11.0858 19.6778C15.0494 14.0343 23.7691 13.2281 28.5253 18.8716C24.5618 16.8561 15.8421 16.8561 11.0858 19.6778Z" fill="#0B354E" />
+        </g>
+
+        <!-- Curved Peatland Perch Branch & Leaves -->
+        <g transform="translate(6.07 181.03)">
+          <path d="M4.57698 46.8683C85.1318 30.7573 170.081 45.4037 250.635 77.6256C297.504 96.6658 341.443 108.383 385.382 105.454C389.776 114.241 386.846 123.029 376.594 125.959C328.261 128.888 276.999 115.706 225.737 95.2012C156.899 67.3732 83.6672 60.05 8.97088 71.7671C-1.28155 67.3732 -2.74619 54.1915 4.57698 46.8683Z" fill="#6A3B26" />
+          <path d="M8.97088 49.7975C86.5965 33.6866 170.081 48.3329 250.635 80.5548C296.039 98.1304 339.978 109.848 382.452 108.383C335.584 102.524 288.716 89.3426 247.706 71.767C170.081 41.0097 86.5965 27.828 7.50625 45.4036L8.97088 49.7975Z" fill="#915639" />
+          <path d="M313.615 98.1305C342.907 79.0902 366.341 57.1207 383.917 27.828C389.776 30.7573 392.705 36.6158 388.311 42.4744C370.735 70.3024 347.301 92.2719 322.402 106.918L313.615 98.1305Z" fill="#6A3B26" />
+          <path d="M380.988 33.6866C389.776 10.2524 411.745 -2.92926 432.25 1.46464C424.927 21.9695 405.887 36.6158 380.988 33.6866Z" fill="#1B6B93" />
+          <path d="M380.988 33.6866C398.563 20.5049 414.674 10.2524 429.321 2.92926" stroke-width="1.5" stroke="#7EC4DC" stroke-opacity="0.7" fill="none" />
+          <path d="M364.877 54.1914C360.483 30.7573 370.735 10.2524 386.846 0C391.24 20.5049 383.917 42.4744 364.877 54.1914Z" fill="#3895BA" />
+          <path d="M378.059 49.7976C397.099 42.4744 417.604 46.8683 429.321 60.05C410.281 68.8378 389.776 64.4439 378.059 49.7976Z" fill="#FFB33B" />
+        </g>
+
+        <!-- Feet gripping branch -->
+        <g transform="translate(161.69 207.59)">
+          <path d="M0.94419 1.36047C4.9077 -1.05814 12.8347 -0.251938 16.0055 3.77907C13.6274 7.81008 4.9077 8.61628 0.94419 4.58527V1.36047Z" fill="#0B354E" />
+          <path d="M1.73692 6.19768C-0.641189 10.2287 -0.641189 15.8721 2.13327 19.0969C4.11503 19.0969 5.30408 16.6783 4.90773 12.6473C4.90773 9.42249 4.11503 7.00388 1.73692 6.19768Z" fill="#C9AD7F" />
+          <path d="M6.49312 5.39147C4.90772 10.2287 4.90772 16.6783 8.07853 20.3062C10.4566 19.9031 11.2493 16.6783 10.4566 11.8411C10.0603 8.61628 8.87123 6.19768 6.49312 5.39147Z" fill="#E8D2AC" />
+          <path d="M11.2494 6.19768C10.4566 11.0349 11.2494 16.2752 14.0238 19.0969C16.0056 18.6938 16.7983 15.8721 15.2129 11.438C14.4202 8.61629 13.2311 7.00388 11.2494 6.19768Z" fill="#D5BA8F" />
+          <path d="M2.13326 18.2907C1.73691 20.7093 3.32231 22.3217 5.30407 22.3217" stroke-width="2.8" stroke-linecap="round" stroke="#07273B" fill="none" />
+          <path d="M8.07853 19.5C8.07853 21.9186 9.66394 23.531 11.6457 23.1279" stroke-width="3" stroke-linecap="round" stroke="#07273B" fill="none" />
+          <path d="M14.0238 18.2907C14.4201 20.7093 16.0055 21.9186 17.591 21.5155" stroke-width="2.6" stroke-linecap="round" stroke="#07273B" fill="none" />
+        </g>
+        <g transform="translate(189.66 217.04)">
+          <path d="M0.647461 0.778589C4.61098 -0.833814 11.7453 -0.0276126 14.1234 4.0034C11.7453 7.2282 4.61098 8.0344 0.647461 4.0034V0.778589Z" fill="#0B354E" />
+          <path d="M1.44016 5.6158C-0.541601 9.64681 -0.541601 14.484 1.83651 17.7088C3.81826 17.7088 4.61097 15.2902 4.21462 11.6623C4.21462 8.84061 3.42191 6.422 1.44016 5.6158Z" fill="#C9AD7F" />
+          <path d="M6.19639 4.80959C4.61098 9.6468 4.61098 15.2902 7.38544 18.9181C9.76355 18.515 10.5563 15.2902 9.76355 10.8561C9.3672 8.0344 8.17814 5.6158 6.19639 4.80959Z" fill="#E8D2AC" />
+          <path d="M10.5563 5.6158C9.76356 10.0499 10.5563 14.8871 12.9344 17.7088C14.9161 17.3057 15.3125 14.484 14.1234 10.453C13.3307 8.03441 12.1417 6.422 10.5563 5.6158Z" fill="#D5BA8F" />
+          <path d="M1.83655 16.9026C1.4402 19.3212 3.02561 20.5305 4.61101 20.5305" stroke-width="2.6" stroke-linecap="round" stroke="#07273B" fill="none" />
+          <path d="M7.38545 18.1119C7.38545 20.5305 8.97086 21.7398 10.9526 21.3367" stroke-width="2.8" stroke-linecap="round" stroke="#07273B" fill="none" />
+          <path d="M12.9344 16.9026C13.3307 19.3212 14.5198 20.1274 16.1052 19.7243" stroke-width="2.5" stroke-linecap="round" stroke="#07273B" fill="none" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

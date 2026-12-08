@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PEATGUARD — Monitoring Lahan Gambut",
+  title: "PEATGUARD",
   description:
     "Sistem Peringatan Dini dan Pemantauan Kebakaran Lahan Gambut Berbasis IoT — Kelompok 6 ITS",
 };

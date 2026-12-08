@@ -6,7 +6,7 @@ export function PaperHorizonBanner() {
     <svg
       aria-hidden="true"
       viewBox="0 0 1440 160"
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMax slice"
       className="pointer-events-none absolute inset-0 h-full w-full"
     >
       <defs>
