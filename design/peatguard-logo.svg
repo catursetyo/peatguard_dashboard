@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>PEATGUARD — Paper-Cut Ribbon Flame-Shield Logo</title>
+  <desc>Transparent-background paper-cut logomark crafted from interlocking sweeping flame ribbons separated by clean negative-space channels forming a balanced pointed shield silhouette.</desc>
+
+  <defs>
+    <!-- PEATGUARD Paper-Cut Palette Gradients -->
+    <linearGradient id="ribbon-vermilion" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FF622D" />
+      <stop offset="48%" stop-color="#DE3522" />
+      <stop offset="100%" stop-color="#A61A13" />
+    </linearGradient>
+
+    <linearGradient id="ribbon-tangerine" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#FFB33B" />
+      <stop offset="52%" stop-color="#F25C2A" />
+      <stop offset="100%" stop-color="#DE3522" />
+    </linearGradient>
+
+    <linearGradient id="core-gold" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF2B3" />
+      <stop offset="52%" stop-color="#FFD166" />
+      <stop offset="100%" stop-color="#FFB33B" />
+    </linearGradient>
+
+    <linearGradient id="ribbon-ocean" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2279A3" />
+      <stop offset="52%" stop-color="#104F73" />
+      <stop offset="100%" stop-color="#07273B" />
+    </linearGradient>
+
+    <!-- Directional paper-cut shadows -->
+    <filter id="cut-main" x="-20%" y="-18%" width="145%" height="145%">
+      <feDropShadow dx="3" dy="10" stdDeviation="8" flood-color="#1C100A" flood-opacity="0.28" />
+    </filter>
+
+    <filter id="cut-layer" x="-22%" y="-20%" width="148%" height="148%">
+      <feDropShadow dx="2" dy="7" stdDeviation="6" flood-color="#2B1209" flood-opacity="0.25" />
+    </filter>
+
+    <filter id="cut-ocean" x="-22%" y="-20%" width="148%" height="148%">
+      <feDropShadow dx="3" dy="9" stdDeviation="7.5" flood-color="#061D2C" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 1: INTERLOCKING PAPER-CUT RIBBON FLAME-SHIELD       -->
+  <!-- Transparent background · Clean uniform negative space     -->
+  <!-- ========================================================= -->
+  <g id="layer-logomark">
+    <!-- RIBBON 1 (Left Shield-Flame Wing + Tall Hero Peak): Vermilion -> Crimson -->
+    <!-- Fluid organic teardrop-flame sweep curving smoothly down the left shield flank to bottom point -->
+    <g id="ribbon-flame-left" filter="url(#cut-main)">
+      <path
+        d="M524 114
+           C436 168, 344 228, 304 316
+           C276 378, 280 454, 308 524
+           C342 610, 412 670, 502 714
+           C434 652, 382 574, 376 476
+           C370 376, 416 292, 496 226
+           C520 198, 532 158, 524 114 Z"
+        fill="url(#ribbon-vermilion)"
+      />
+      <!-- Sunlit paper-cut rim highlight along outer left flame-crest -->
+      <path
+        d="M518 124 C434 176, 348 234, 310 318"
+        fill="none"
+        stroke="#FF9C57"
+        stroke-width="2.6"
+        stroke-opacity="0.72"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- RIBBON 2 (Center-Right Slicing Flame Tongue): Burnt Tangerine -> Marigold -->
+    <!-- Sweeps up cleanly from the lower shield point in an aerodynamic S-ribbon (Row 2 Center / Row 3 Right) -->
+    <g id="ribbon-flame-mid" filter="url(#cut-layer)">
+      <path
+        d="M614 178
+           C590 236, 550 278, 514 318
+           C558 364, 588 424, 586 492
+           C584 568, 548 634, 506 688
+           C580 632, 642 546, 648 434
+           C654 338, 640 248, 614 178 Z"
+        fill="url(#ribbon-tangerine)"
+      />
+      <path
+        d="M610 190 C588 242, 552 282, 520 318"
+        fill="none"
+        stroke="#FFE48A"
+        stroke-width="2.4"
+        stroke-opacity="0.78"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- RIBBON 3 (Right Protective Ocean-Blue Shield Wall): Cerulean -> Midnight Ocean -->
+    <!-- Full balanced right shield curve mirroring left flank (x=290 vs x=734 around cx=512) -->
+    <g id="ribbon-shield-right" filter="url(#cut-ocean)">
+      <path
+        d="M708 244
+           C686 296, 678 352, 672 414
+           C664 510, 618 606, 520 714
+           C612 670, 682 610, 716 524
+           C744 454, 748 374, 728 302
+           C722 280, 716 260, 708 244 Z"
+        fill="url(#ribbon-ocean)"
+      />
+      <!-- Crisp sunlit mist-blue cut-paper edge highlight -->
+      <path
+        d="M706 254 C686 302, 678 356, 672 416 C664 508, 620 600, 528 704"
+        fill="none"
+        stroke="#7EC4DC"
+        stroke-width="2.6"
+        stroke-opacity="0.8"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- CORE (Inner Floating Teardrop Flame Heart): Marigold -> Sunlit Cream -->
+    <!-- Cradled evenly inside the negative-space cavity with pointed flame top & shield-echo base -->
+    <g id="ribbon-flame-core" filter="url(#cut-layer)">
+      <path
+        d="M484 294
+           C438 350, 404 416, 408 492
+           C412 562, 446 620, 492 664
+           C536 616, 562 556, 560 486
+           C558 424, 530 374, 498 336
+           C486 322, 482 308, 484 294 Z"
+        fill="url(#core-gold)"
+      />
+      <!-- Sunlit warm cream inner paper flame highlight -->
+      <path
+        d="M484 388
+           C458 426, 444 468, 448 518
+           C452 560, 470 598, 492 624
+           C516 592, 528 552, 524 510
+           C520 464, 504 424, 484 388 Z"
+        fill="#FFF7D8"
+      />
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 2: EDITORIAL WORDMARK LOCKUP                        -->
+  <!-- (Hide this group to use the Flame-Shield icon standalone) -->
+  <!-- ========================================================= -->
+  <g id="layer-wordmark">
+    <text
+      x="512"
+      y="834"
+      text-anchor="middle"
+      font-family="'Inter Display', 'Inter', sans-serif"
+      font-size="84"
+      font-weight="800"
+      letter-spacing="4"
+      fill="#0B354E"
+    >
+      PEAT<tspan fill="#DE3522">GUARD</tspan>
+    </text>
+
+    <rect x="372" y="854" width="140" height="4" rx="2" fill="#104F73" />
+    <rect x="512" y="854" width="140" height="4" rx="2" fill="#FFB33B" />
+
+    <text
+      x="512"
+      y="892"
+      text-anchor="middle"
+      font-family="'Inter', sans-serif"
+      font-size="18.5"
+      font-weight="600"
+      letter-spacing="4.5"
+      fill="#556B7A"
+    >
+      PERINGATAN DINI LAHAN GAMBUT
+    </text>
+  </g>
+</svg>

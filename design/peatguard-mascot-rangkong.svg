@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>PEATGUARD Mascot — Rangkong Badak (Paper-Cut Vector)</title>
+  <desc>Hand-crafted layered paper-cut Rhinoceros Hornbill (Buceros rhinoceros) mascot for PEATGUARD using the textured cream, vermilion-gold, and ocean-teal diorama palette.</desc>
+
+  <defs>
+    <!-- Textured cream paper gradients (matching login page palette) -->
+    <linearGradient id="bg-cream" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FCF4E4" />
+      <stop offset="60%" stop-color="#F6E7CC" />
+      <stop offset="100%" stop-color="#EED9B7" />
+    </linearGradient>
+
+    <linearGradient id="sun-disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE48A" />
+      <stop offset="65%" stop-color="#FFB33B" />
+      <stop offset="100%" stop-color="#F28F27" />
+    </linearGradient>
+
+    <!-- Hornbill Casque (Cula) fire-toned directional gradients -->
+    <linearGradient id="casque-base" x1="1" y1="0.8" x2="0" y2="0.1">
+      <stop offset="0%" stop-color="#B82019" />
+      <stop offset="55%" stop-color="#DE3522" />
+      <stop offset="100%" stop-color="#F25C2A" />
+    </linearGradient>
+
+    <linearGradient id="casque-mid" x1="1" y1="0.85" x2="0.05" y2="0.05">
+      <stop offset="0%" stop-color="#DE3522" />
+      <stop offset="48%" stop-color="#F25C2A" />
+      <stop offset="85%" stop-color="#FFB33B" />
+      <stop offset="100%" stop-color="#FFE07D" />
+    </linearGradient>
+
+    <linearGradient id="casque-crest" x1="0.9" y1="1" x2="0.1" y2="0">
+      <stop offset="0%" stop-color="#FFB33B" />
+      <stop offset="55%" stop-color="#FFE07D" />
+      <stop offset="100%" stop-color="#FFF5C8" />
+    </linearGradient>
+
+    <!-- Hornbill Curved Ivory Beak gradients -->
+    <linearGradient id="beak-upper" x1="1" y1="0.15" x2="0" y2="0.85">
+      <stop offset="0%" stop-color="#FFCA62" />
+      <stop offset="28%" stop-color="#FCF2DC" />
+      <stop offset="100%" stop-color="#ECE0C6" />
+    </linearGradient>
+
+    <linearGradient id="beak-lower" x1="1" y1="0.2" x2="0" y2="0.85">
+      <stop offset="0%" stop-color="#EFC267" />
+      <stop offset="35%" stop-color="#E7D2AE" />
+      <stop offset="100%" stop-color="#D5BC93" />
+    </linearGradient>
+
+    <!-- Hornbill Deep Ocean-Midnight Plumage gradients -->
+    <linearGradient id="plumage-deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E4463" />
+      <stop offset="100%" stop-color="#072538" />
+    </linearGradient>
+
+    <linearGradient id="plumage-mid" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#155D83" />
+      <stop offset="100%" stop-color="#0B354E" />
+    </linearGradient>
+
+    <linearGradient id="plumage-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2279A3" />
+      <stop offset="100%" stop-color="#104F73" />
+    </linearGradient>
+
+    <!-- Water waves -->
+    <linearGradient id="wave-upper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2279A3" />
+      <stop offset="100%" stop-color="#145A7F" />
+    </linearGradient>
+    <linearGradient id="wave-lower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#104F73" />
+      <stop offset="100%" stop-color="#0A344D" />
+    </linearGradient>
+
+    <!-- Embossed matte cotton-paper texture (consistent with login page) -->
+    <filter id="cotton-paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.78"
+        numOctaves="4"
+        seed="19"
+        result="noise"
+      />
+      <feDiffuseLighting
+        in="noise"
+        lighting-color="#FFF9EE"
+        surfaceScale="1.1"
+        result="lit"
+      >
+        <feDistantLight azimuth="46" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="lit" mode="multiply" />
+    </filter>
+
+    <!-- Directional paper-cut shadows -->
+    <filter id="cut-soft" x="-18%" y="-18%" width="140%" height="145%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4.5" flood-color="#3B2112" flood-opacity="0.22" />
+    </filter>
+
+    <filter id="cut-medium" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="3" dy="7" stdDeviation="6.5" flood-color="#1C140E" flood-opacity="0.28" />
+    </filter>
+
+    <filter id="cut-deep" x="-22%" y="-22%" width="150%" height="150%">
+      <feDropShadow dx="4" dy="10" stdDeviation="9" flood-color="#071E2E" flood-opacity="0.34" />
+    </filter>
+
+    <filter id="cut-feather" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="-2" dy="4" stdDeviation="3.5" flood-color="#041521" flood-opacity="0.36" />
+    </filter>
+
+    <filter id="cut-casque" x="-25%" y="-25%" width="155%" height="155%">
+      <feDropShadow dx="2" dy="5" stdDeviation="4.5" flood-color="#5E1008" flood-opacity="0.28" />
+    </filter>
+
+    <clipPath id="medallion-clip">
+      <circle cx="512" cy="512" r="416" />
+    </clipPath>
+  </defs>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 1: OPTIONAL PAPER-CUT MEDALLION BACKDROP            -->
+  <!-- (Hide this group in Figma/Inkscape for transparent mascot)-->
+  <!-- ========================================================= -->
+  <g id="layer-backdrop">
+    <!-- Outer cream cardstock square canvas with cotton paper texture -->
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#bg-cream)" filter="url(#cotton-paper)" />
+
+    <!-- Recessed circular paper-cut diorama frame -->
+    <circle cx="512" cy="512" r="434" fill="#E8CFA6" filter="url(#cut-soft)" />
+    <circle cx="512" cy="512" r="416" fill="#FBF2E1" />
+
+    <!-- Scene inside circular paper-cut window -->
+    <g clip-path="url(#medallion-clip)">
+      <rect x="96" y="96" width="832" height="832" fill="url(#bg-cream)" filter="url(#cotton-paper)" />
+
+      <!-- Warm cream halo + golden sun disc behind hornbill's crown -->
+      <circle cx="496" cy="368" r="244" fill="#F4DFBF" opacity="0.7" filter="url(#cut-soft)" />
+      <circle cx="496" cy="368" r="168" fill="url(#sun-disc)" filter="url(#cut-medium)" />
+
+      <!-- Top-right layered sky-blue clouds -->
+      <g filter="url(#cut-medium)">
+        <path
+          d="M552 86 L946 86 L946 244 C888 256, 830 242, 794 212 C742 234, 678 224, 640 190 C596 184, 566 146, 552 86 Z"
+          fill="#1B6B93"
+        />
+        <path
+          d="M642 86 L946 86 L946 204 C898 216, 846 204, 814 176 C770 198, 700 182, 642 86 Z"
+          fill="#3895BA"
+        />
+        <path
+          d="M642 86 C700 182, 770 198, 814 176 C846 204, 898 216, 946 204"
+          fill="none"
+          stroke="#A6DCF0"
+          stroke-width="2"
+          stroke-opacity="0.72"
+        />
+      </g>
+
+      <!-- Back tangerine peat hill -->
+      <path
+        d="M84 652 C210 564, 345 588, 488 638 C632 572, 774 568, 942 632 L942 940 L84 940 Z"
+        fill="#F25C2A"
+        filter="url(#cut-medium)"
+      />
+
+      <!-- Stylized miniature peatland flame tucked cleanly behind front crimson hill -->
+      <g transform="translate(238 688)" filter="url(#cut-casque)">
+        <path
+          d="M-32 40 C-36 -10, -22 -42, -6 -58 C-8 -38, 0 -30, 8 -46 C14 -74, 26 -92, 36 -102 C32 -74, 42 -60, 46 -68 C54 -46, 54 -10, 42 40 Z"
+          fill="#B82019"
+        />
+        <path
+          d="M-18 40 C-22 2, -10 -24, 4 -38 C6 -22, 14 -28, 22 -50 C28 -28, 36 -4, 26 40 Z"
+          fill="#FFB33B"
+        />
+      </g>
+
+      <!-- Front vivid vermilion peat hill (tucks flame base cleanly!) -->
+      <path
+        d="M84 700 C228 624, 376 664, 526 694 C672 628, 810 638, 942 686 L942 940 L84 940 Z"
+        fill="#DE3522"
+        filter="url(#cut-medium)"
+      />
+
+      <!-- Distant dark-blue pine silhouettes -->
+      <g transform="translate(806 694)" filter="url(#cut-soft)">
+        <path
+          d="M0 -174 L16 -132 L7 -136 L26 -96 L12 -100 L38 -58 L18 -64 L46 -18 L-46 -18 L-18 -64 L-38 -58 L-12 -100 L-26 -96 L-7 -136 L-16 -132 Z"
+          fill="#104F73"
+        />
+      </g>
+      <g transform="translate(174 726)" filter="url(#cut-soft)">
+        <path
+          d="M0 -132 L12 -100 L5 -103 L20 -72 L9 -75 L29 -42 L14 -46 L35 -12 L-35 -12 L-14 -46 L-29 -42 L-9 -75 L-20 -72 L-5 -103 L-12 -100 Z"
+          fill="#0B354E"
+        />
+      </g>
+
+      <!-- Undulating deep ocean-blue peat water waves at lower arc -->
+      <g filter="url(#cut-medium)">
+        <path
+          d="M84 748 C236 696, 396 782, 566 742 C706 710, 828 696, 942 738 L942 940 L84 940 Z"
+          fill="url(#wave-upper)"
+        />
+        <path
+          d="M84 750 C236 698, 396 784, 566 744 C706 712, 828 698, 942 740"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="2.2"
+          stroke-opacity="0.72"
+        />
+      </g>
+
+      <g filter="url(#cut-medium)">
+        <path
+          d="M84 824 C252 782, 434 868, 636 822 C768 792, 864 794, 942 820 L942 940 L84 940 Z"
+          fill="url(#wave-lower)"
+        />
+        <path
+          d="M84 826 C252 784, 434 870, 636 824 C768 794, 864 796, 942 822"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="1.8"
+          stroke-opacity="0.48"
+        />
+      </g>
+
+      <!-- Floating golden ember sparks -->
+      <g filter="url(#cut-soft)">
+        <circle cx="246" cy="554" r="5" fill="#FFE07D" />
+        <circle cx="216" cy="588" r="3.8" fill="#F25C2A" />
+        <path d="M276 516 L279 524 L287 527 L279 530 L276 538 L273 530 L265 527 L273 524 Z" fill="#FFB33B" />
+        <path d="M750 338 L753 346 L761 349 L753 352 L750 360 L747 352 L739 349 L747 346 Z" fill="#FFB33B" />
+      </g>
+    </g>
+
+    <!-- Crisp cut-paper outer ring lip -->
+    <circle
+      cx="512"
+      cy="512"
+      r="416"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="3"
+      stroke-opacity="0.75"
+    />
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 2: PERCH BRANCH & PEATLAND LEAVES                   -->
+  <!-- ========================================================= -->
+  <g id="layer-perch" filter="url(#cut-medium)">
+    <!-- Tapered organic peatland branch -->
+    <path
+      d="M262 674 C372 652, 488 672, 598 716 C662 742, 722 758, 782 754 C788 766, 784 778, 770 782 C704 786, 634 768, 564 740 C470 702, 370 692, 268 708 C254 702, 252 684, 262 674 Z"
+      fill="#6A3B26"
+    />
+    <!-- Sunlit upper wood highlight bevel -->
+    <path
+      d="M268 678 C374 656, 488 676, 598 720 C660 744, 720 760, 778 758 C714 750, 650 732, 594 708 C488 666, 374 648, 266 672 Z"
+      fill="#915639"
+    />
+    <!-- Side twig sprouting right -->
+    <path
+      d="M684 744 C724 718, 756 688, 780 648 C788 652, 792 660, 786 668 C762 706, 730 736, 696 756 Z"
+      fill="#6A3B26"
+    />
+    <!-- Paper-cut leaves sprouting from twig -->
+    <g filter="url(#cut-soft)">
+      <path d="M776 656 C788 624, 818 606, 846 612 C836 640, 810 660, 776 656 Z" fill="#1B6B93" />
+      <path d="M776 656 C800 638, 822 624, 842 614" fill="none" stroke="#7EC4DC" stroke-width="1.5" stroke-opacity="0.7" />
+      <path d="M754 684 C748 652, 762 624, 784 610 C790 638, 780 668, 754 684 Z" fill="#3895BA" />
+      <path d="M772 678 C798 668, 826 674, 842 692 C816 704, 788 698, 772 678 Z" fill="#FFB33B" />
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 3: MASCOT — BURUNG RANGKONG BADAK (PAPER-CUT)       -->
+  <!-- ========================================================= -->
+  <g id="layer-mascot-rangkong">
+    <!-- 3A. ICONIC CREAM-BLACK-CREAM SCALLOPED TAIL FEATHERS -->
+    <g id="rangkong-tail" filter="url(#cut-deep)">
+      <!-- Left scalloped cream tail feather -->
+      <path
+        d="M520 680 L558 684 L554 892 C554 908, 536 916, 520 912 C508 908, 504 894, 506 878 Z"
+        fill="#EFD9B5"
+      />
+      <!-- Right scalloped cream tail feather -->
+      <path
+        d="M562 686 L594 692 L638 878 C642 896, 632 910, 616 912 C600 914, 588 904, 586 888 Z"
+        fill="#EBD2A8"
+      />
+      <!-- Center overlapping cream tail feather (prominent top vane) -->
+      <path
+        d="M540 682 L578 688 L602 894 C604 910, 590 918, 572 918 C554 918, 542 908, 542 892 Z"
+        fill="#FCF4E4"
+        filter="url(#cut-soft)"
+      />
+      <!-- Iconic bold horizontal midnight-blue/black band cleanly spanning all tail vanes -->
+      <path
+        d="M514 756 C550 764, 586 764, 612 756 L626 822 C594 832, 550 832, 510 824 Z"
+        fill="#0B354E"
+        filter="url(#cut-soft)"
+      />
+      <!-- Subtle feather-vane splits across the dark band (never a white wire) -->
+      <line x1="544" y1="762" x2="544" y2="828" stroke="#072538" stroke-width="1.6" opacity="0.7" />
+      <line x1="584" y1="762" x2="594" y2="827" stroke="#072538" stroke-width="1.6" opacity="0.7" />
+      <!-- Subtle sunlit cerulean top rim on tail band -->
+      <path
+        d="M515 758 C550 766, 586 766, 611 758"
+        fill="none"
+        stroke="#3895BA"
+        stroke-width="2"
+        stroke-opacity="0.55"
+      />
+    </g>
+
+    <!-- 3B. BODY & PROUD ARCHED NECK (layered deep ocean-blue cardstock) -->
+    <g id="rangkong-body" filter="url(#cut-deep)">
+      <path
+        d="M446 276 C486 244, 552 252, 580 296 C598 326, 590 364, 578 394 C622 424, 654 476, 654 544 C654 612, 622 666, 582 706 C538 724, 484 714, 454 686 C414 648, 396 588, 412 522 C424 474, 452 444, 464 406 C452 384, 434 364, 428 334 C424 310, 430 290, 446 276 Z"
+        fill="url(#plumage-deep)"
+      />
+      <!-- Sunlit chest paper cut-out layer -->
+      <path
+        d="M466 410 C442 454, 416 498, 414 556 C412 612, 438 662, 480 688 C452 646, 446 594, 456 544 C466 492, 488 456, 502 422 Z"
+        fill="#14567B"
+        opacity="0.9"
+        filter="url(#cut-feather)"
+      />
+      <!-- Crisp sunlit mist-blue paper edge along the proud chest curve -->
+      <path
+        d="M464 414 C440 458, 418 502, 416 556 C414 606, 436 654, 472 682"
+        fill="none"
+        stroke="#7EC4DC"
+        stroke-width="2.2"
+        stroke-opacity="0.58"
+        stroke-linecap="round"
+      />
+      <path
+        d="M462 394 C484 404, 514 406, 540 396 C524 418, 492 424, 468 412 Z"
+        fill="#1B6B93"
+        opacity="0.8"
+      />
+    </g>
+
+    <!-- 3C. LAYERED PAPER-CUT FOLDED WING (4 sculpted overlapping feather sheets) -->
+    <g id="rangkong-wing">
+      <!-- Layer 1 (lowest): Sleek primary flight feathers tapering cleanly past the branch -->
+      <g filter="url(#cut-feather)">
+        <path
+          d="M524 532 C568 518, 622 544, 646 602 C664 646, 666 700, 650 746 C632 732, 620 710, 610 684 C606 708, 608 730, 616 750 C596 734, 582 708, 574 680 C562 700, 546 688, 532 664 C518 638, 512 566, 524 532 Z"
+          fill="#07273B"
+        />
+      </g>
+
+      <!-- Layer 2: Secondary mid-wing scalloped feathers -->
+      <g filter="url(#cut-feather)">
+        <path
+          d="M500 478 C548 456, 616 484, 646 544 C660 574, 664 614, 656 648 C638 640, 626 622, 618 602 C614 624, 614 644, 620 662 C598 654, 582 634, 574 610 C568 632, 568 650, 574 666 C548 656, 524 630, 510 594 C496 556, 492 512, 500 478 Z"
+          fill="url(#plumage-mid)"
+        />
+      </g>
+
+      <!-- Layer 3: Upper wing coverts -->
+      <g filter="url(#cut-feather)">
+        <path
+          d="M490 442 C538 416, 606 436, 636 488 C648 510, 654 538, 650 564 C632 560, 618 548, 608 532 C604 550, 598 566, 588 578 C568 572, 554 556, 546 538 C540 554, 530 568, 516 576 C496 558, 484 524, 484 488 C484 470, 486 454, 490 442 Z"
+          fill="url(#plumage-accent)"
+        />
+        <path
+          d="M494 446 C540 422, 602 440, 632 490"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="2"
+          stroke-opacity="0.65"
+          stroke-linecap="round"
+        />
+      </g>
+
+      <!-- Layer 4 (topmost): Shoulder covert crest -->
+      <g filter="url(#cut-feather)">
+        <path
+          d="M500 434 C536 414, 584 424, 610 458 C618 470, 622 484, 620 498 C602 496, 586 486, 576 474 C568 488, 554 498, 536 502 C516 492, 502 472, 500 448 Z"
+          fill="#2D87B0"
+        />
+        <path
+          d="M504 436 C538 418, 582 428, 606 458"
+          fill="none"
+          stroke="#A6DCF0"
+          stroke-width="1.8"
+          stroke-opacity="0.68"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
+
+    <!-- 3D. NATURAL CURVED AVIAN TALONS GRIPPING BRANCH -->
+    <g id="rangkong-feet" filter="url(#cut-soft)">
+      <!-- Left foot: subtle feathered ankle + 3 curved tapered toes wrapping branch -->
+      <g transform="translate(466 664)">
+        <path d="M-16 -14 C-6 -20, 14 -18, 22 -8 C16 2, -6 4, -16 -6 Z" fill="#0B354E" />
+        <path d="M-14 -2 C-20 8, -20 22, -13 30 C-8 30, -5 24, -6 14 C-6 6, -8 0, -14 -2 Z" fill="#C9AD7F" />
+        <path d="M-2 -4 C-6 8, -6 24, 2 33 C8 32, 10 24, 8 12 C7 4, 4 -2, -2 -4 Z" fill="#E8D2AC" />
+        <path d="M10 -2 C8 10, 10 23, 17 30 C22 29, 24 22, 20 11 C18 4, 15 0, 10 -2 Z" fill="#D5BA8F" />
+        <!-- Curved dark claws hugging underside of branch -->
+        <path d="M-13 28 C-14 34, -10 38, -5 38" fill="none" stroke="#07273B" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M2 31 C2 37, 6 41, 11 40" fill="none" stroke="#07273B" stroke-width="3" stroke-linecap="round" />
+        <path d="M17 28 C18 34, 22 37, 26 36" fill="none" stroke="#07273B" stroke-width="2.6" stroke-linecap="round" />
+      </g>
+
+      <!-- Right foot -->
+      <g transform="translate(534 686)">
+        <path d="M-14 -14 C-4 -18, 14 -16, 20 -6 C14 2, -4 4, -14 -6 Z" fill="#0B354E" />
+        <path d="M-12 -2 C-17 8, -17 20, -11 28 C-6 28, -4 22, -5 13 C-5 6, -7 0, -12 -2 Z" fill="#C9AD7F" />
+        <path d="M0 -4 C-4 8, -4 22, 3 31 C9 30, 11 22, 9 11 C8 4, 5 -2, 0 -4 Z" fill="#E8D2AC" />
+        <path d="M11 -2 C9 9, 11 21, 17 28 C22 27, 23 20, 20 10 C18 4, 15 0, 11 -2 Z" fill="#D5BA8F" />
+        <path d="M-11 26 C-12 32, -8 35, -4 35" fill="none" stroke="#07273B" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M3 29 C3 35, 7 38, 12 37" fill="none" stroke="#07273B" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M17 26 C18 32, 21 34, 25 33" fill="none" stroke="#07273B" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- 3E. LONG GRACEFULLY CURVED SCIMITAR IVORY BEAK -->
+    <g id="rangkong-beak" filter="url(#cut-medium)">
+      <!-- Lower mandible with gentle organic downward arch -->
+      <path
+        d="M444 328 C378 322, 288 344, 202 396 C290 368, 368 362, 446 364 C454 352, 454 338, 444 328 Z"
+        fill="url(#beak-lower)"
+      />
+      <!-- Upper curved scimitar beak -->
+      <path
+        d="M454 290 C380 278, 276 308, 176 398 C272 346, 362 328, 450 334 C464 320, 466 302, 454 290 Z"
+        fill="url(#beak-upper)"
+        filter="url(#cut-soft)"
+      />
+      <!-- Sunlit cream highlight along upper curved ridge -->
+      <path
+        d="M444 295 C376 284, 282 314, 192 388"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="2.4"
+        stroke-opacity="0.75"
+        stroke-linecap="round"
+      />
+      <!-- Clean curved mouth seam -->
+      <path
+        d="M446 332 C380 326, 304 342, 214 388"
+        fill="none"
+        stroke="#0B354E"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+      <!-- Authentic dark midnight base rim where beak meets face -->
+      <path
+        d="M434 290 C446 310, 448 338, 434 364 C446 364, 458 352, 462 330 C464 308, 454 292, 434 290 Z"
+        fill="#07273B"
+      />
+    </g>
+
+    <!-- 3F. SCULPTED DIMENSIONAL UPWARD-CURVING CASQUE (CULA RANGKONG BADAK) -->
+    <!-- Layered back-to-front like real paper-cut shading planes: crimson -> vermilion-orange -> golden tip -->
+    <g id="rangkong-casque">
+      <!-- Plane 1: Full crimson-vermilion horn body anchored over forehead -->
+      <path
+        d="M484 268 C460 226, 412 220, 368 224 C324 228, 294 198, 298 144 C264 176, 258 228, 282 270 C306 308, 360 320, 432 314 C462 310, 488 298, 496 284 C496 276, 492 270, 484 268 Z"
+        fill="url(#casque-base)"
+        filter="url(#cut-casque)"
+      />
+
+      <!-- Plane 2: Sweeping fiery orange-to-gold curved side facet (carves real 3D paper depth!) -->
+      <path
+        d="M454 282 C424 252, 384 242, 346 234 C312 226, 294 196, 296 154 C272 184, 272 228, 294 264 C316 298, 364 310, 432 306 C448 304, 458 294, 454 282 Z"
+        fill="url(#casque-mid)"
+        filter="url(#cut-soft)"
+      />
+
+      <!-- Plane 3: Luminous golden-yellow upturned horn crest & sunlit front edge -->
+      <path
+        d="M366 284 C332 274, 306 254, 294 224 C286 202, 288 180, 296 156 C276 184, 276 226, 296 260 C316 292, 356 304, 416 302 C398 296, 380 290, 366 284 Z"
+        fill="url(#casque-crest)"
+      />
+
+      <!-- Crisp sunlit cream rim along upturned horn tip -->
+      <path
+        d="M296 156 C276 188, 278 230, 300 264 C320 292, 356 302, 404 300"
+        fill="none"
+        stroke="#FFF8D8"
+        stroke-width="2.6"
+        stroke-opacity="0.88"
+        stroke-linecap="round"
+      />
+
+      <!-- Authentic dark forehead crease where casque meets crown -->
+      <path
+        d="M446 296 C462 288, 476 278, 488 266"
+        fill="none"
+        stroke="#07273B"
+        stroke-width="4"
+        stroke-linecap="round"
+        opacity="0.7"
+      />
+    </g>
+
+    <!-- 3G. CROWN, FACE & EXPRESSIVE GUARDIAN EYE -->
+    <g id="rangkong-head">
+      <path
+        d="M466 268 C504 246, 558 258, 580 300 C594 328, 584 362, 560 382 C540 364, 522 362, 496 368 C472 372, 452 360, 446 336 C440 310, 448 282, 466 268 Z"
+        fill="#104F73"
+        filter="url(#cut-feather)"
+      />
+      <path
+        d="M484 266 C520 256, 558 270, 574 304"
+        fill="none"
+        stroke="#7EC4DC"
+        stroke-width="2"
+        stroke-opacity="0.58"
+        stroke-linecap="round"
+      />
+
+      <!-- Expressive Guardian Eye -->
+      <g id="rangkong-eye" transform="translate(494 314)" filter="url(#cut-soft)">
+        <circle cx="0" cy="0" r="22" fill="#DE3522" />
+        <circle cx="0" cy="0" r="17" fill="#FCF4E4" />
+        <circle cx="-3" cy="0" r="11" fill="#07273B" />
+        <circle cx="-4" cy="-1" r="6" fill="#104F73" />
+        <circle cx="-7" cy="-5" r="3.8" fill="#FFFFFF" />
+        <circle cx="1.5" cy="4" r="1.8" fill="#FFE48A" />
+        <path
+          d="M-22 -8 C-12 -22, 10 -24, 22 -10 C12 -15, -10 -15, -22 -8 Z"
+          fill="#0B354E"
+        />
+      </g>
+    </g>
+  </g>
+</svg>

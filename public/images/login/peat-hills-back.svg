@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="900" height="349.753" viewBox="0 0 900 349.753" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="layer-peat-hills-back">
+<path id="Vector" d="M0 73.7526C115 -12.2474 225 -2.24743 346 57.7526C452 -20.2474 578 -16.2474 698 51.7526C772 15.7526 835 7.75257 900 31.7526V309.753H0V73.7526Z" fill="url(#paint0_linear_0_127)"/>
+<g id="Group">
+<path id="Vector_2" d="M0 127.753C102 49.7525 198 57.7526 306 111.753C418 35.7526 532 43.7526 642 117.753C734 61.7526 818 53.7526 900 91.7526V349.753H0V127.753Z" fill="url(#paint1_linear_0_127)"/>
+<g id="Group_2">
+<path id="Vector_3" d="M42 133.753C115 81.7526 185 85.7526 262 125.753" stroke-width="1.3" stroke="#FF8D4F" stroke-opacity="0.45"/>
+<path id="Vector_4" d="M64 151.753C130 105.753 195 109.753 268 145.753" stroke-width="1.3" stroke="#FF8D4F" stroke-opacity="0.45"/>
+<path id="Vector_5" d="M345 127.753C428 65.7526 516 71.7526 598 129.753" stroke-width="1.3" stroke="#FF8D4F" stroke-opacity="0.45"/>
+<path id="Vector_6" d="M368 147.753C442 93.7526 518 99.7526 592 149.753" stroke-width="1.3" stroke="#FF8D4F" stroke-opacity="0.45"/>
+<path id="Vector_7" d="M660 135.753C736 87.7526 804 83.7526 865 113.753" stroke-width="1.3" stroke="#FF8D4F" stroke-opacity="0.45"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_127" x1="0" y1="0" x2="0" y2="309.753" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F46B34"/>
+<stop offset="1" stop-color="#DE3522"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_127" x1="0" y1="58.3803" x2="0" y2="349.753" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DE3522"/>
+<stop offset="1" stop-color="#B82019"/>
+</linearGradient>
+</defs>
+</svg>

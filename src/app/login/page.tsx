@@ -1,9 +1,14 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- static vector SVG logomark */
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
-import { PaperCutBackdrop } from "@/components/PaperDiorama";
+import {
+  DesktopPaperScene,
+  MobilePaperBanner,
+  RangkongPerchMascot,
+} from "@/components/LoginScene";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,6 +16,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorTick, setErrorTick] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -28,6 +34,7 @@ export default function LoginPage() {
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
         setError(data.error ?? "Gagal masuk. Periksa kembali kredensial Anda.");
+        setErrorTick((n) => n + 1);
         setSubmitting(false);
         return;
       }
@@ -36,32 +43,46 @@ export default function LoginPage() {
       router.refresh();
     } catch {
       setError("Tidak dapat terhubung ke server autentikasi.");
+      setErrorTick((n) => n + 1);
       setSubmitting(false);
     }
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ocean-deep px-4 py-12">
-      <PaperCutBackdrop />
+    <main className="paper-grain relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#FBF2E1] text-[#0B354E] lg:flex-row lg:overflow-hidden">
+      {/* Desktop full-bleed layered paper-cut diorama + curved right cream sheet */}
+      <DesktopPaperScene />
 
-      <section className="paper-sheet relative z-10 w-full max-w-md overflow-hidden rounded-3xl">
-        <div className="h-2.5 w-full bg-ocean" />
+      {/* Mobile & tablet compact paper-cut peatland banner */}
+      <MobilePaperBanner />
 
-        <div className="p-8 sm:p-9">
-          <div className="mb-7">
-            <h1 className="text-3xl font-extrabold tracking-tight text-ink">
-              PEATGUARD
-            </h1>
-            <p className="mt-1.5 text-sm text-ink-muted">
-              Pemantauan Dini Kebakaran Lahan Gambut · Kelompok 6 ITS
+      {/* Interactive Login Column (aligned to Figma right cream sheet on desktop) */}
+      <div className="relative z-10 flex flex-1 flex-col justify-between px-6 pb-4 pt-6 sm:px-10 lg:ml-[58%] lg:w-[42%] lg:justify-center lg:px-8 lg:pb-44 lg:pt-8 xl:ml-[61%] xl:w-[39%] xl:px-10 xl:pb-52">
+        <section className="mx-auto w-full max-w-[424px]">
+          {/* Brand Header (Logomark + PEATGUARD wordmark) */}
+          <div className="anim-enter mb-7">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/images/login/logomark.svg"
+                alt="Logo PEATGUARD"
+                width={39}
+                height={52}
+                className="h-[52px] w-[39px] shrink-0 drop-shadow-[0_4px_6px_rgba(74,24,12,0.18)]"
+              />
+              <h1 className="text-[32px] font-extrabold leading-none tracking-tight text-[#0B354E] sm:text-[34px]">
+                PEAT<span className="text-[#DE3522]">GUARD</span>
+              </h1>
+            </div>
+            <p className="mt-3 text-[13.5px] leading-snug text-[#556B7A] sm:text-[14px]">
+              Masuk untuk memantau kondisi lahan gambut secara real-time.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
+            <div className="anim-enter-delay-1">
               <label
                 htmlFor="username"
-                className="mb-1.5 block text-xs font-semibold tracking-wide text-ink"
+                className="mb-2 block text-[13px] font-bold text-[#0B354E]"
               >
                 Username Operator
               </label>
@@ -74,14 +95,14 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="operator"
-                className="paper-well w-full rounded-xl px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-cerulean focus:outline-none focus:ring-2 focus:ring-sky-cut/35"
+                className="h-[52px] w-full rounded-[12px] border border-[#D7BC93] bg-[#EFE0C4] px-[18px] text-[15px] font-medium text-[#0B354E] shadow-[inset_0_2px_4px_rgba(107,76,44,0.18)] transition placeholder:text-[#556B7A]/60 focus:border-[#1B6B93] focus:bg-[#F5E8CE] focus:outline-none focus:ring-2 focus:ring-[#3895BA]/35"
               />
             </div>
 
-            <div>
+            <div className="anim-enter-delay-2">
               <label
                 htmlFor="password"
-                className="mb-1.5 block text-xs font-semibold tracking-wide text-ink"
+                className="mb-2 block text-[13px] font-bold text-[#0B354E]"
               >
                 Password
               </label>
@@ -95,7 +116,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="paper-well w-full rounded-xl py-3 pl-4 pr-11 text-sm text-ink placeholder:text-ink-muted/60 focus:border-cerulean focus:outline-none focus:ring-2 focus:ring-sky-cut/35"
+                  className="h-[52px] w-full rounded-[12px] border border-[#D7BC93] bg-[#EFE0C4] pl-[18px] pr-12 text-[15px] font-medium text-[#0B354E] shadow-[inset_0_2px_4px_rgba(107,76,44,0.18)] transition placeholder:text-[#556B7A]/60 focus:border-[#1B6B93] focus:bg-[#F5E8CE] focus:outline-none focus:ring-2 focus:ring-[#3895BA]/35"
                 />
                 <button
                   type="button"
@@ -103,12 +124,12 @@ export default function LoginPage() {
                   aria-label={
                     showPassword ? "Sembunyikan password" : "Tampilkan password"
                   }
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-ink-muted hover:text-ink focus:outline-none focus:ring-2 focus:ring-sky-cut/40"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#5E7382] transition hover:text-[#0B354E] focus:outline-none focus:ring-2 focus:ring-[#3895BA]/40"
                 >
                   {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
+                    <EyeOff className="h-[18px] w-[18px]" />
                   ) : (
-                    <Eye className="h-4 w-4" />
+                    <Eye className="h-[18px] w-[18px]" />
                   )}
                 </button>
               </div>
@@ -116,23 +137,36 @@ export default function LoginPage() {
 
             {error && (
               <div
+                key={errorTick}
                 role="alert"
-                className="rounded-xl border-l-4 border-crimson bg-vermilion/12 px-4 py-3 text-sm font-medium text-crimson"
+                className="anim-shake rounded-xl border-l-4 border-[#B82019] bg-[#DE3522]/12 px-4 py-3 text-sm font-semibold text-[#B82019]"
               >
                 {error}
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="paper-btn mt-1 w-full rounded-xl border-b-4 border-ocean-deep bg-ocean px-4 py-3 text-sm font-bold text-cream shadow-md hover:bg-cerulean focus:outline-none focus:ring-2 focus:ring-marigold disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {submitting ? "Memverifikasi..." : "Masuk ke Dashboard"}
-            </button>
+            <div className="anim-enter-delay-3 pt-1">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="paper-btn h-[54px] w-full rounded-[13px] border-b-[5px] border-[#07273B] bg-gradient-to-b from-[#176188] to-[#104F73] px-4 text-[15.5px] font-bold tracking-[0.2px] text-[#FDF6E9] shadow-[0_6px_14px_rgba(7,39,59,0.22),inset_0_1px_0_rgba(126,196,220,0.55)] hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-[#FFB33B] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {submitting ? "Memverifikasi..." : "Masuk ke Dashboard"}
+              </button>
+            </div>
           </form>
+        </section>
+
+        {/* Mobile/tablet bottom-right perched mascot */}
+        <div className="anim-enter-delay-3 mt-4 self-end lg:hidden">
+          <RangkongPerchMascot className="w-[230px] sm:w-[270px]" />
         </div>
-      </section>
+      </div>
+
+      {/* Desktop bottom-right perched Rangkong Badak mascot matching Figma 1:275 + 1:266 */}
+      <div className="anim-enter-delay-3 pointer-events-none absolute -bottom-2.5 right-[4.5%] z-10 hidden lg:block">
+        <RangkongPerchMascot className="w-[clamp(270px,31.5vw,455px)]" />
+      </div>
     </main>
   );
 }

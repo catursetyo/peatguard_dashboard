@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="113.456" height="44.5512" viewBox="0 0 113.456 44.5512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="rangkong-beak">
+<path id="Vector" d="M106.222 16.3341C80.063 13.9155 44.3913 22.7837 10.3051 43.745C45.184 32.4582 76.0994 30.0396 107.015 30.8458C110.186 26.0085 110.186 20.3651 106.222 16.3341Z" fill="url(#paint0_linear_0_279)"/>
+<path id="Vector_2" d="M110.186 1.01631C80.8557 -3.8209 39.6351 8.27212 0 44.5512C38.0497 23.59 73.7214 16.3341 108.6 18.7527C114.149 13.1093 114.942 5.85352 110.186 1.01631Z" fill="url(#paint1_linear_0_279)"/>
+<path id="Vector_3" d="M106.222 3.0318C79.2703 -1.40231 42.0132 10.6907 6.34161 40.5202" stroke-width="2.4" stroke-linecap="round" stroke="white" stroke-opacity="0.75"/>
+<path id="Vector_4" d="M107.015 17.9465C80.8557 15.5279 50.733 21.9775 15.0613 40.5202" stroke-width="3" stroke-linecap="round" stroke="#0B354E"/>
+<path id="Vector_5" d="M102.259 1.0163C107.015 9.07832 107.808 20.3651 102.259 30.8458C107.015 30.8458 111.771 26.0085 113.356 17.1403C114.149 8.27212 110.186 1.8225 102.259 1.0163Z" fill="#07273B"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_279" x1="109.302" y1="21.5061" x2="87.1542" y2="72.7742" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFC267"/>
+<stop offset="0.35" stop-color="#E7D2AE"/>
+<stop offset="1" stop-color="#D5BC93"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_279" x1="113.309" y1="6.68268" x2="72.818" y2="78.7698" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCA62"/>
+<stop offset="0.28" stop-color="#FCF2DC"/>
+<stop offset="1" stop-color="#ECE0C6"/>
+</linearGradient>
+</defs>
+</svg>

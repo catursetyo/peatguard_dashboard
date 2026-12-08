@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="127.977" height="207" viewBox="0 0 127.977 207" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fire-cluster-secondary">
+<path id="Vector" d="M1.7916 207C-6.2084 150 13.7916 100 37.7916 74C33.7916 100 45.7916 110 53.7916 90C61.7916 50 81.7916 18 99.7916 0C93.7916 42 107.792 64 113.792 48C129.792 80 133.792 132 117.792 207H1.7916Z" fill="#B82019"/>
+<path id="Vector_2" d="M17.7916 207C11.7916 158 27.7916 118 47.7916 96C45.7916 118 55.7916 124 63.7916 106C69.7916 74 83.7916 48 95.7916 34C91.7916 68 103.792 86 107.792 74C117.792 102 117.792 148 103.792 207H17.7916Z" fill="url(#paint0_linear_0_177)"/>
+<path id="Vector_3" d="M35.7916 207C31.7916 166 43.7916 136 59.7916 118C61.7916 134 69.7916 138 77.7916 120C83.7916 96 93.7916 80 97.7916 74C97.7916 100 105.792 130 93.7916 207H35.7916Z" fill="url(#paint1_linear_0_177)"/>
+<path id="Vector_4" d="M51.7916 207C49.7916 176 57.7916 148 71.7916 134C73.7916 148 81.7916 140 85.7916 122C91.7916 142 93.7916 166 83.7916 207H51.7916Z" fill="url(#paint2_linear_0_177)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_177" x1="65.6844" y1="34" x2="65.6844" y2="207" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E23A24"/>
+<stop offset="1" stop-color="#B82019"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_177" x1="67.7101" y1="74" x2="67.7101" y2="207" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF7F36"/>
+<stop offset="1" stop-color="#DE3522"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_177" x1="71.1395" y1="122" x2="71.1395" y2="207" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF2B2"/>
+<stop offset="0.55" stop-color="#FFD166"/>
+<stop offset="1" stop-color="#FFB33B"/>
+</linearGradient>
+</defs>
+</svg>

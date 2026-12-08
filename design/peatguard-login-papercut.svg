@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <title>PEATGUARD — Paper-Cut Login Page Design</title>
+  <desc>Split-screen organic paper-cut login design with textured cream cardstock background, layered peatland fire flames, embers, pine trees, and deep ocean-blue water waves.</desc>
+
+  <defs>
+    <!-- Warm cream cardstock background gradients -->
+    <linearGradient id="cream-sky" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#FCF4E4" />
+      <stop offset="55%" stop-color="#F6E7CC" />
+      <stop offset="100%" stop-color="#EED9B7" />
+    </linearGradient>
+
+    <linearGradient id="cream-panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF6E9" />
+      <stop offset="100%" stop-color="#F5E6CB" />
+    </linearGradient>
+
+    <linearGradient id="cream-flap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5CA9F" />
+      <stop offset="100%" stop-color="#F1DCBA" />
+    </linearGradient>
+
+    <!-- Sun & fire gradients from reference palette -->
+    <linearGradient id="sun-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE48A" />
+      <stop offset="65%" stop-color="#FFB33B" />
+      <stop offset="100%" stop-color="#F59328" />
+    </linearGradient>
+
+    <linearGradient id="flame-outer" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#E23A24" />
+      <stop offset="100%" stop-color="#B82019" />
+    </linearGradient>
+
+    <linearGradient id="flame-mid" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FF7F36" />
+      <stop offset="100%" stop-color="#DE3522" />
+    </linearGradient>
+
+    <linearGradient id="flame-core" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF2B2" />
+      <stop offset="55%" stop-color="#FFD166" />
+      <stop offset="100%" stop-color="#FFB33B" />
+    </linearGradient>
+
+    <linearGradient id="ridge-back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F46B34" />
+      <stop offset="100%" stop-color="#DE3522" />
+    </linearGradient>
+
+    <linearGradient id="ridge-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DE3522" />
+      <stop offset="100%" stop-color="#B82019" />
+    </linearGradient>
+
+    <linearGradient id="smoke-ribbon" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#D7BC96" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#E8D4B7" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#F6E7CC" stop-opacity="0.4" />
+    </linearGradient>
+
+    <linearGradient id="wave-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2178A1" />
+      <stop offset="100%" stop-color="#155D83" />
+    </linearGradient>
+
+    <linearGradient id="wave-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12557A" />
+      <stop offset="100%" stop-color="#0D4261" />
+    </linearGradient>
+
+    <linearGradient id="wave-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C3B57" />
+      <stop offset="100%" stop-color="#07283D" />
+    </linearGradient>
+
+    <linearGradient id="btn-ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#176188" />
+      <stop offset="100%" stop-color="#104F73" />
+    </linearGradient>
+
+    <!-- Embossed matte cotton-paper texture for diorama backdrop -->
+    <filter id="cotton-paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.72"
+        numOctaves="4"
+        seed="11"
+        result="noise"
+      />
+      <feDiffuseLighting
+        in="noise"
+        lighting-color="#FFF9EE"
+        surfaceScale="1.25"
+        result="lit"
+      >
+        <feDistantLight azimuth="48" elevation="65" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="lit" mode="multiply" />
+    </filter>
+
+    <!-- Finer embossed cotton-paper texture for the right cream cardstock panel -->
+    <filter id="cotton-paper-panel" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.82"
+        numOctaves="4"
+        seed="23"
+        result="noise"
+      />
+      <feDiffuseLighting
+        in="noise"
+        lighting-color="#FFFAF2"
+        surfaceScale="0.9"
+        result="lit"
+      >
+        <feDistantLight azimuth="45" elevation="68" />
+      </feDiffuseLighting>
+      <feBlend in="SourceGraphic" in2="lit" mode="multiply" />
+    </filter>
+
+    <!-- Directional paper-cut shadows -->
+    <filter id="cut-shadow-soft" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="2" dy="6" stdDeviation="5.5" flood-color="#4A2714" flood-opacity="0.22" />
+    </filter>
+
+    <filter id="cut-shadow-deep" x="-15%" y="-15%" width="140%" height="145%">
+      <feDropShadow dx="3" dy="8" stdDeviation="7.5" flood-color="#2B140A" flood-opacity="0.3" />
+    </filter>
+
+    <filter id="cut-shadow-left" x="-20%" y="-10%" width="135%" height="120%">
+      <feDropShadow dx="-10" dy="4" stdDeviation="11" flood-color="#1E1812" flood-opacity="0.26" />
+    </filter>
+
+    <filter id="cut-shadow-wave" x="-10%" y="-20%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="-5" stdDeviation="6.5" flood-color="#061D2C" flood-opacity="0.34" />
+    </filter>
+
+    <filter id="cut-shadow-flame" x="-25%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5C1008" flood-opacity="0.32" />
+    </filter>
+
+    <!-- Debossed inner shadow for recessed cream cardstock form inputs -->
+    <filter id="paper-deboss" x="-5%" y="-10%" width="110%" height="125%">
+      <feComponentTransfer in="SourceAlpha">
+        <feFuncA type="table" tableValues="1 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="2.2" />
+      <feOffset dx="0" dy="2" result="offsetblur" />
+      <feFlood flood-color="#6B4C2C" flood-opacity="0.24" result="color" />
+      <feComposite in2="offsetblur" operator="in" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode />
+      </feMerge>
+    </filter>
+
+    <clipPath id="canvas-clip">
+      <rect x="0" y="0" width="1440" height="900" />
+    </clipPath>
+
+    <clipPath id="right-panel-clip">
+      <path d="M828 -10 L1450 -10 L1450 910 L794 910 C772 792, 848 698, 818 558 C792 438, 748 338, 792 198 C822 104, 842 42, 828 -10 Z" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#canvas-clip)">
+    <!-- ========================================================= -->
+    <!-- LAYER 1: DOMINANT CREAM TEXTURED PAPER BASE               -->
+    <!-- ========================================================= -->
+    <g id="layer-cream-base">
+      <rect x="0" y="0" width="1440" height="900" fill="url(#cream-sky)" filter="url(#cotton-paper)" />
+      <!-- Subtle warm cream layered arch halo behind the sun -->
+      <circle cx="395" cy="260" r="232" fill="#F2DEC0" opacity="0.62" filter="url(#cut-shadow-soft)" />
+      <circle cx="395" cy="260" r="164" fill="#F6D7AF" opacity="0.72" filter="url(#cut-shadow-soft)" />
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 2: GOLDEN SUN, SUNBURST ORNAMENT & PAPER SMOKE      -->
+    <!-- ========================================================= -->
+    <g id="layer-sun-and-smoke">
+      <!-- Radial paper-cut sunburst medallion (referencing the artwork's upper-left ornament) -->
+      <g transform="translate(178 224)" filter="url(#cut-shadow-soft)">
+        <g stroke="#F25C2A" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+          <line x1="0" y1="-56" x2="0" y2="-22" />
+          <line x1="0" y1="22" x2="0" y2="56" />
+          <line x1="-56" y1="0" x2="-22" y2="0" />
+          <line x1="22" y1="0" x2="56" y2="0" />
+          <line x1="-40" y1="-40" x2="-16" y2="-16" />
+          <line x1="16" y1="16" x2="40" y2="40" />
+          <line x1="40" y1="-40" x2="16" y2="-16" />
+          <line x1="-16" y1="16" x2="-40" y2="40" />
+          <line x1="-21" y1="-51" x2="-8" y2="-20" />
+          <line x1="8" y1="20" x2="21" y2="51" />
+          <line x1="21" y1="-51" x2="8" y2="-20" />
+          <line x1="-8" y1="20" x2="-21" y2="51" />
+          <line x1="-51" y1="-21" x2="-20" y2="-8" />
+          <line x1="20" y1="8" x2="51" y2="21" />
+          <line x1="51" y1="-21" x2="20" y2="-8" />
+          <line x1="-20" y1="8" x2="-51" y2="21" />
+        </g>
+        <g stroke="#FFB33B" stroke-width="1.6" stroke-linecap="round" opacity="0.92">
+          <line x1="-11" y1="-46" x2="-5" y2="-21" />
+          <line x1="11" y1="-46" x2="5" y2="-21" />
+          <line x1="-46" y1="-11" x2="-21" y2="-5" />
+          <line x1="46" y1="-11" x2="21" y2="-5" />
+          <line x1="-46" y1="11" x2="-21" y2="5" />
+          <line x1="46" y1="11" x2="21" y2="5" />
+          <line x1="-11" y1="46" x2="-5" y2="21" />
+          <line x1="11" y1="46" x2="5" y2="21" />
+        </g>
+        <circle cx="0" cy="0" r="14" fill="#FFB33B" />
+        <circle cx="0" cy="0" r="7" fill="#FCF4E4" />
+      </g>
+
+      <!-- Sculpted paper-cut peat smoke plumes rising behind hills -->
+      <g filter="url(#cut-shadow-soft)">
+        <path
+          d="M222 500 C198 446, 240 404, 218 352 C198 308, 232 272, 268 248 C246 292, 260 326, 286 362 C308 394, 288 446, 294 500 Z"
+          fill="url(#smoke-ribbon)"
+        />
+        <path
+          d="M532 515 C512 456, 560 412, 540 356 C524 312, 558 268, 602 238 C578 286, 594 328, 616 372 C636 412, 604 468, 614 522 Z"
+          fill="url(#smoke-ribbon)"
+        />
+      </g>
+
+      <!-- Main Golden Cut-Paper Sun -->
+      <circle cx="395" cy="248" r="106" fill="url(#sun-gold)" filter="url(#cut-shadow-deep)" />
+
+      <!-- Warm marigold & pale-gold paper clouds crossing the sun base -->
+      <path
+        d="M254 328 C276 301, 316 300, 338 320 C368 288, 428 288, 456 316 C488 284, 548 282, 586 308 C618 294, 658 298, 682 318 C636 334, 586 342, 536 338 C490 358, 434 354, 394 341 C346 358, 292 352, 254 328 Z"
+        fill="#FFB33B"
+        filter="url(#cut-shadow-soft)"
+      />
+      <path
+        d="M298 344 C320 324, 355 322, 382 336 C414 312, 466 314, 496 336 C526 318, 574 320, 606 338 C562 354, 504 360, 456 352 C410 366, 344 362, 298 344 Z"
+        fill="#FFE280"
+        opacity="0.94"
+        filter="url(#cut-shadow-soft)"
+      />
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 3: TOP LAYERED BLUE PAPER CLOUDS                    -->
+    <!-- ========================================================= -->
+    <g id="layer-blue-clouds">
+      <g filter="url(#cut-shadow-deep)">
+        <path
+          d="M-20 -10 L355 -10 C332 32, 286 52, 238 45 C208 82, 146 92, 98 72 C58 106, 12 108, -20 92 Z"
+          fill="#1B6B93"
+        />
+        <path
+          d="M-20 92 C12 108, 58 106, 98 72 C146 92, 208 82, 238 45 C286 52, 332 32, 355 -10"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="1.8"
+          stroke-opacity="0.72"
+        />
+        <path
+          d="M-20 -10 L262 -10 C242 36, 188 54, 142 42 C110 82, 46 94, -20 74 Z"
+          fill="#104F73"
+        />
+        <path
+          d="M-20 74 C46 94, 110 82, 142 42 C188 54, 242 36, 262 -10"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="1.5"
+          stroke-opacity="0.55"
+        />
+      </g>
+
+      <g filter="url(#cut-shadow-deep)">
+        <path
+          d="M525 -10 L865 -10 L865 104 C812 114, 756 102, 718 76 C666 98, 602 88, 566 56 C538 48, 522 22, 525 -10 Z"
+          fill="#1B6B93"
+        />
+        <path
+          d="M598 -10 L865 -10 L865 76 C822 88, 772 78, 738 52 C694 72, 632 62, 598 -10 Z"
+          fill="#3895BA"
+        />
+        <path
+          d="M598 -10 C632 62, 694 72, 738 52 C772 78, 822 88, 865 76"
+          fill="none"
+          stroke="#A6DCF0"
+          stroke-width="1.6"
+          stroke-opacity="0.72"
+        />
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 4: BACK & MID PEATLAND RIDGES                       -->
+    <!-- ========================================================= -->
+    <g id="layer-peat-hills-back">
+      <!-- Distant tangerine hill -->
+      <path
+        d="M-20 484 C95 398, 205 408, 326 468 C432 390, 558 394, 678 462 C752 426, 815 418, 880 442 L880 720 L-20 720 Z"
+        fill="url(#ridge-back)"
+        filter="url(#cut-shadow-deep)"
+      />
+
+      <!-- Mid vivid vermilion peatland ridge with delicate contour lines -->
+      <g filter="url(#cut-shadow-deep)">
+        <path
+          d="M-20 538 C82 460, 178 468, 286 522 C398 446, 512 454, 622 528 C714 472, 798 464, 880 502 L880 760 L-20 760 Z"
+          fill="url(#ridge-mid)"
+        />
+        <g fill="none" stroke="#FF8D4F" stroke-opacity="0.45" stroke-width="1.3">
+          <path d="M22 544 C95 492, 165 496, 242 536" />
+          <path d="M44 562 C110 516, 175 520, 248 556" />
+          <path d="M325 538 C408 476, 496 482, 578 540" />
+          <path d="M348 558 C422 504, 498 510, 572 560" />
+          <path d="M640 546 C716 498, 784 494, 845 524" />
+        </g>
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 5: PEATLAND FIRE CLUSTERS (TUCKED BEHIND FOREGROUND)-->
+    <!-- ========================================================= -->
+    <g id="layer-peat-fires">
+      <!-- FIRE CLUSTER 1: Primary layered paper-cut blaze erupting behind foreground peat ridge -->
+      <g id="fire-cluster-main" transform="translate(248 588)">
+        <path
+          d="M-72 45 C-84 -16, -60 -78, -32 -106 C-38 -74, -22 -60, -14 -80 C-6 -128, 20 -170, 44 -192 C36 -144, 54 -116, 62 -136 C82 -100, 94 -46, 76 45 Z"
+          fill="#B82019"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-54 45 C-62 -8, -42 -58, -18 -84 C-22 -58, -10 -48, -2 -68 C4 -108, 24 -140, 40 -158 C34 -116, 50 -94, 56 -108 C70 -76, 74 -26, 60 45 Z"
+          fill="url(#flame-outer)"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-36 45 C-42 0, -26 -38, -6 -58 C-8 -38, 2 -32, 8 -48 C14 -82, 28 -104, 38 -118 C34 -86, 46 -68, 50 -78 C60 -52, 58 -10, 44 45 Z"
+          fill="url(#flame-mid)"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-16 45 C-20 12, -8 -20, 8 -38 C10 -20, 18 -26, 26 -54 C32 -28, 42 -6, 32 45 Z"
+          fill="url(#flame-core)"
+          filter="url(#cut-shadow-flame)"
+        />
+      </g>
+
+      <!-- FIRE CLUSTER 2: Secondary layered blaze (mid-right burning slope) -->
+      <g id="fire-cluster-secondary" transform="translate(556 594)">
+        <path
+          d="M-58 45 C-66 -12, -46 -62, -22 -88 C-26 -62, -14 -52, -6 -72 C2 -112, 22 -144, 40 -162 C34 -120, 48 -98, 54 -114 C70 -82, 74 -30, 58 45 Z"
+          fill="#B82019"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-42 45 C-48 -4, -32 -44, -12 -66 C-14 -44, -4 -38, 4 -56 C10 -88, 24 -114, 36 -128 C32 -94, 44 -76, 48 -88 C58 -60, 58 -14, 44 45 Z"
+          fill="url(#flame-outer)"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-24 45 C-28 4, -16 -26, 0 -44 C2 -28, 10 -24, 18 -42 C24 -66, 34 -82, 38 -88 C38 -62, 46 -32, 34 45 Z"
+          fill="url(#flame-mid)"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-8 45 C-10 14, -2 -14, 12 -28 C14 -14, 22 -22, 26 -40 C32 -20, 34 4, 24 45 Z"
+          fill="url(#flame-core)"
+        />
+      </g>
+
+      <!-- FIRE CLUSTER 3: Low smoldering ground blaze (left canal edge) -->
+      <g id="fire-cluster-left" transform="translate(88 624)">
+        <path
+          d="M-40 40 C-46 -10, -30 -48, -12 -68 C-14 -48, -4 -40, 4 -56 C10 -86, 24 -108, 36 -120 C32 -88, 42 -72, 46 -82 C56 -56, 56 -16, 44 40 Z"
+          fill="#DE3522"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-24 40 C-28 -2, -16 -30, -2 -46 C0 -30, 8 -26, 14 -42 C20 -64, 28 -78, 34 -84 C34 -60, 40 -34, 28 40 Z"
+          fill="#F25C2A"
+          filter="url(#cut-shadow-flame)"
+        />
+        <path
+          d="M-10 40 C-12 10, -2 -14, 10 -26 C12 -14, 18 -20, 22 -34 C26 -16, 28 2, 18 40 Z"
+          fill="url(#flame-core)"
+        />
+      </g>
+
+      <!-- Floating paper-cut embers & sparks drifting upward into cream sky -->
+      <g id="floating-embers" filter="url(#cut-shadow-soft)">
+        <path d="M276 376 C272 368, 276 358, 280 352 C284 358, 288 368, 284 376 Z" fill="#FFB33B" />
+        <path d="M224 416 C220 409, 224 401, 228 396 C232 401, 235 409, 231 416 Z" fill="#F25C2A" />
+        <path d="M314 422 C311 416, 314 408, 317 404 C320 408, 323 416, 320 422 Z" fill="#FFE07D" />
+        <path d="M582 402 C578 394, 582 385, 586 379 C590 385, 594 394, 590 402 Z" fill="#FFB33B" />
+        <path d="M530 434 C527 428, 530 420, 533 416 C536 420, 539 428, 536 434 Z" fill="#DE3522" />
+        <path d="M118 486 C115 480, 118 473, 121 469 C124 473, 127 480, 124 486 Z" fill="#FFB33B" />
+        <circle cx="256" cy="394" r="4.5" fill="#FFE07D" />
+        <circle cx="298" cy="366" r="3.5" fill="#DE3522" />
+        <circle cx="212" cy="376" r="3.2" fill="#FFB33B" />
+        <circle cx="556" cy="380" r="4.2" fill="#FFE07D" />
+        <circle cx="612" cy="420" r="3.6" fill="#F25C2A" />
+        <circle cx="496" cy="408" r="3" fill="#FFB33B" />
+        <circle cx="138" cy="456" r="3.4" fill="#F25C2A" />
+        <!-- Tiny 4-point paper stars echoing reference sky -->
+        <path d="M314 166 L317 174 L325 177 L317 180 L314 188 L311 180 L303 177 L311 174 Z" fill="#FFB33B" />
+        <path d="M506 202 L508.5 208.5 L515 211 L508.5 213.5 L506 220 L503.5 213.5 L497 211 L503.5 208.5 Z" fill="#F25C2A" />
+        <path d="M108 326 L110 331.5 L115.5 333.5 L110 335.5 L108 341 L106 335.5 L100.5 333.5 L106 331.5 Z" fill="#FFB33B" />
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 6: FOREGROUND SMOLDERING PEAT RIDGE (TUCKS FLAMES)  -->
+    <!-- ========================================================= -->
+    <g id="layer-peat-ridge-front" filter="url(#cut-shadow-deep)">
+      <path
+        d="M-20 606 C110 546, 224 580, 344 612 C464 548, 584 568, 704 610 C776 582, 832 576, 880 590 L880 800 L-20 800 Z"
+        fill="#9E1A14"
+      />
+      <!-- Sunlit vermilion edge accent along front peat crest -->
+      <path
+        d="M-20 608 C110 548, 224 582, 344 614 C464 550, 584 570, 704 612 C776 584, 832 578, 880 592"
+        fill="none"
+        stroke="#F25C2A"
+        stroke-width="1.6"
+        stroke-opacity="0.55"
+      />
+      <!-- Underground smoldering peat glow cracks -->
+      <path
+        d="M214 606 C244 596, 276 602, 304 616"
+        fill="none"
+        stroke="#FFB33B"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        opacity="0.88"
+      />
+      <path
+        d="M506 596 C536 586, 568 592, 596 606"
+        fill="none"
+        stroke="#FFD166"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        opacity="0.88"
+      />
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 7: PAPER-CUT BOTANICAL TREES & PEAT FOLIAGE         -->
+    <!-- ========================================================= -->
+    <g id="layer-trees">
+      <!-- Organic branching crimson peatland tree (matching reference artwork's delicate red tree) -->
+      <g transform="translate(458 606)" filter="url(#cut-shadow-deep)">
+        <!-- Back burnt-vermilion branching silhouette -->
+        <path
+          d="M-4 14 L-3 -66 C-18 -82, -38 -96, -54 -116 C-38 -108, -24 -100, -14 -92 C-24 -112, -36 -132, -44 -154 C-28 -140, -16 -124, -8 -110 C-12 -136, -12 -164, -8 -188 C0 -168, 4 -146, 4 -124 C14 -148, 28 -166, 42 -180 C34 -156, 24 -134, 14 -114 C28 -126, 44 -134, 58 -142 C42 -120, 26 -102, 10 -86 C22 -90, 36 -90, 48 -88 C32 -76, 16 -68, 5 -58 L6 14 Z"
+          fill="#DE3522"
+        />
+        <!-- Foreground deep crimson trunk & fine forked boughs -->
+        <path
+          d="M-3 14 L-2 -60 C-14 -74, -28 -86, -42 -102 C-28 -94, -16 -86, -8 -78 C-16 -98, -24 -118, -30 -140 C-18 -124, -8 -108, -3 -94 C-5 -120, -4 -148, 0 -174 C5 -150, 7 -126, 6 -104 C16 -126, 26 -144, 36 -158 C28 -134, 18 -114, 10 -96 C22 -106, 36 -114, 48 -120 C34 -100, 20 -86, 6 -72 L4 14 Z"
+          fill="#B82019"
+        />
+        <!-- Warm tangerine paper-cut leaf tips -->
+        <path
+          d="M-36 -146 C-28 -136, -20 -122, -14 -110 M0 -184 C2 -166, 3 -146, 2 -128 M36 -170 C28 -152, 20 -134, 14 -118 M50 -132 C38 -118, 24 -104, 14 -94"
+          fill="none"
+          stroke="#FF8A3D"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.82"
+        />
+      </g>
+
+      <!-- Tall Deep Ocean-Blue Paper-Cut Pine Tree (left foreground) -->
+      <g transform="translate(158 688)" filter="url(#cut-shadow-deep)">
+        <rect x="-5" y="-50" width="10" height="68" fill="#07273B" />
+        <path
+          d="M0 -308 L22 -254 L10 -258 L36 -208 L18 -214 L50 -158 L26 -166 L64 -106 L34 -116 L76 -52 L-76 -52 L-34 -116 L-64 -106 L-26 -166 L-50 -158 L-18 -214 L-36 -208 L-10 -258 L-22 -254 Z"
+          fill="#0B354E"
+        />
+        <path
+          d="M0 -308 L22 -254 L10 -258 L36 -208 L18 -214 L50 -158 L26 -166 L64 -106 L34 -116 L76 -52 L0 -52 Z"
+          fill="#104F73"
+        />
+        <path
+          d="M0 -308 L22 -254 M10 -258 L36 -208 M18 -214 L50 -158 M26 -166 L64 -106 M34 -116 L76 -52"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="1.2"
+          stroke-opacity="0.58"
+        />
+      </g>
+
+      <!-- Medium Ocean-Blue Pine Tree (mid-right behind waves) -->
+      <g transform="translate(656 668)" filter="url(#cut-shadow-deep)">
+        <rect x="-4" y="-38" width="8" height="54" fill="#07273B" />
+        <path
+          d="M0 -248 L18 -204 L8 -208 L30 -164 L14 -170 L42 -124 L22 -130 L54 -82 L28 -90 L64 -38 L-64 -38 L-28 -90 L-54 -82 L-22 -130 L-42 -124 L-14 -170 L-30 -164 L-8 -208 L-18 -204 Z"
+          fill="#0B354E"
+        />
+        <path
+          d="M0 -248 L18 -204 L8 -208 L30 -164 L14 -170 L42 -124 L22 -130 L54 -82 L28 -90 L64 -38 L0 -38 Z"
+          fill="#155D83"
+        />
+      </g>
+
+      <!-- Small Blue Pine Tree (center distance) -->
+      <g transform="translate(376 626)" filter="url(#cut-shadow-soft)">
+        <path
+          d="M0 -138 L13 -104 L6 -106 L22 -74 L10 -78 L32 -44 L16 -48 L40 -14 L-40 -14 L-16 -48 L-32 -44 L-10 -78 L-22 -74 L-6 -106 L-13 -104 Z"
+          fill="#104F73"
+        />
+      </g>
+
+      <!-- Stylized vermilion/tangerine paper-cut burst shrub (left edge, echoing reference flora) -->
+      <g transform="translate(56 630)" filter="url(#cut-shadow-soft)">
+        <circle cx="0" cy="0" r="34" fill="#B82019" />
+        <g stroke="#FF7833" stroke-width="2.2" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-33" />
+          <line x1="0" y1="0" x2="23" y2="-23" />
+          <line x1="0" y1="0" x2="33" y2="0" />
+          <line x1="0" y1="0" x2="23" y2="23" />
+          <line x1="0" y1="0" x2="0" y2="33" />
+          <line x1="0" y1="0" x2="-23" y2="23" />
+          <line x1="0" y1="0" x2="-33" y2="0" />
+          <line x1="0" y1="0" x2="-23" y2="-23" />
+          <line x1="0" y1="0" x2="12" y2="-31" />
+          <line x1="0" y1="0" x2="31" y2="-12" />
+          <line x1="0" y1="0" x2="31" y2="12" />
+          <line x1="0" y1="0" x2="12" y2="31" />
+          <line x1="0" y1="0" x2="-12" y2="31" />
+          <line x1="0" y1="0" x2="-31" y2="12" />
+          <line x1="0" y1="0" x2="-31" y2="-12" />
+          <line x1="0" y1="0" x2="-12" y2="-31" />
+        </g>
+        <circle cx="0" cy="0" r="7" fill="#FFB33B" />
+      </g>
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 8: UNDULATING DEEP OCEAN-BLUE PEAT WATER WAVES      -->
+    <!-- ========================================================= -->
+    <g id="layer-peat-water-waves">
+      <!-- Wave 1 (upper cerulean) -->
+      <g filter="url(#cut-shadow-wave)">
+        <path
+          d="M-20 660 C125 604, 265 692, 422 666 C568 642, 692 590, 880 634 L880 920 L-20 920 Z"
+          fill="url(#wave-top)"
+        />
+        <path
+          d="M-20 662 C125 606, 265 694, 422 668 C568 644, 692 592, 880 636"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="2"
+          stroke-opacity="0.72"
+        />
+      </g>
+
+      <!-- Organic fanned cream sedge tuft between Wave 1 and Wave 2 -->
+      <g transform="translate(520 712)" fill="none" stroke-linecap="round">
+        <g stroke="#E5CA9F" stroke-width="1.6" opacity="0.85">
+          <path d="M-2 0 C-18 -14, -34 -24, -46 -26" />
+          <path d="M-1 0 C-12 -22, -24 -36, -34 -44" />
+          <path d="M0 0 C-6 -26, -12 -42, -16 -54" />
+          <path d="M1 0 C2 -28, 4 -44, 4 -58" />
+          <path d="M2 0 C12 -24, 22 -38, 30 -46" />
+          <path d="M3 0 C20 -16, 36 -24, 48 -28" />
+        </g>
+        <g stroke="#FCF4E4" stroke-width="1.35" opacity="0.92">
+          <path d="M0 0 C-14 -18, -26 -30, -38 -36" />
+          <path d="M0 0 C-4 -24, -6 -40, -6 -52" />
+          <path d="M1 0 C8 -26, 14 -40, 20 -50" />
+          <path d="M2 0 C16 -20, 28 -28, 40 -34" />
+        </g>
+      </g>
+
+      <!-- Wave 2 (mid Prussian ocean blue) -->
+      <g filter="url(#cut-shadow-wave)">
+        <path
+          d="M-20 734 C155 688, 305 780, 495 744 C642 716, 756 672, 880 718 L880 920 L-20 920 Z"
+          fill="url(#wave-mid)"
+        />
+        <path
+          d="M-20 736 C155 690, 305 782, 495 746 C642 718, 756 674, 880 720"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="1.8"
+          stroke-opacity="0.55"
+        />
+      </g>
+
+      <!-- Organic fanned cream sedge tuft on Wave 2 -->
+      <g transform="translate(212 806)" fill="none" stroke-linecap="round">
+        <g stroke="#E5CA9F" stroke-width="1.6" opacity="0.85">
+          <path d="M-2 0 C-20 -14, -36 -22, -50 -24" />
+          <path d="M-1 0 C-14 -22, -26 -34, -36 -42" />
+          <path d="M0 0 C-6 -26, -10 -40, -14 -52" />
+          <path d="M1 0 C2 -28, 4 -42, 6 -54" />
+          <path d="M2 0 C14 -24, 24 -36, 34 -42" />
+          <path d="M3 0 C22 -14, 38 -20, 50 -22" />
+        </g>
+        <g stroke="#FCF4E4" stroke-width="1.35" opacity="0.92">
+          <path d="M0 0 C-16 -18, -28 -28, -40 -32" />
+          <path d="M0 0 C-2 -24, -4 -38, -4 -48" />
+          <path d="M1 0 C10 -24, 16 -38, 22 -46" />
+          <path d="M2 0 C18 -18, 30 -26, 42 -30" />
+        </g>
+      </g>
+
+      <!-- Wave 3 (deepest ocean blue foreground) -->
+      <g filter="url(#cut-shadow-wave)">
+        <path
+          d="M-20 818 C170 778, 355 866, 565 824 C695 798, 795 780, 880 812 L880 920 L-20 920 Z"
+          fill="url(#wave-deep)"
+        />
+        <path
+          d="M-20 820 C170 780, 355 868, 565 826 C695 800, 795 782, 880 814"
+          fill="none"
+          stroke="#7EC4DC"
+          stroke-width="1.6"
+          stroke-opacity="0.42"
+        />
+        <path d="M90 854 C140 842, 195 852, 245 860" fill="none" stroke="#3895BA" stroke-width="1.5" stroke-opacity="0.5" stroke-linecap="round" />
+        <path d="M445 862 C505 850, 560 842, 622 850" fill="none" stroke="#3895BA" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" />
+      </g>
+
+      <!-- Warm vermilion bottom cut-paper trim peeking below final wave -->
+      <path
+        d="M-20 878 C165 854, 340 906, 535 884 C670 868, 780 866, 880 882 L880 910 L-20 910 Z"
+        fill="#DE3522"
+        filter="url(#cut-shadow-wave)"
+      />
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 9: ORGANIC SPLIT-SCREEN TEXTURED CREAM FORM SHEET   -->
+    <!-- ========================================================= -->
+    <g id="layer-right-paper-sheet">
+      <!-- Under-layer warm sand cut-paper flap creating realistic stacked paper thickness -->
+      <path
+        d="M802 -10 L1450 -10 L1450 910 L768 910 C742 790, 822 695, 792 555 C766 435, 718 335, 764 195 C794 102, 816 42, 802 -10 Z"
+        fill="url(#cream-flap)"
+        filter="url(#cut-shadow-left)"
+      />
+
+      <!-- Main dominant warm cream paper panel with left drop shadow -->
+      <path
+        d="M828 -10 L1450 -10 L1450 910 L794 910 C772 792, 848 698, 818 558 C792 438, 748 338, 792 198 C822 104, 842 42, 828 -10 Z"
+        fill="url(#cream-panel)"
+        filter="url(#cut-shadow-left)"
+      />
+      <!-- Embossed matte cotton-paper texture clipped cleanly to the right cream panel -->
+      <rect
+        x="740"
+        y="0"
+        width="700"
+        height="900"
+        fill="url(#cream-panel)"
+        filter="url(#cotton-paper-panel)"
+        clip-path="url(#right-panel-clip)"
+      />
+
+      <!-- Crisp sunlit cut-paper highlight rim along the organic curved seam -->
+      <path
+        d="M828 -10 C842 42, 822 104, 792 198 C748 338, 792 438, 818 558 C848 698, 772 792, 794 910"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="2.2"
+        stroke-opacity="0.78"
+      />
+
+      <!-- Subtle top-right paper-cut corner cloud curl -->
+      <g filter="url(#cut-shadow-soft)">
+        <path
+          d="M1238 -10 L1450 -10 L1450 94 C1408 102, 1364 90, 1336 62 C1292 74, 1252 42, 1238 -10 Z"
+          fill="#1B6B93"
+        />
+        <path
+          d="M1308 -10 L1450 -10 L1450 62 C1412 68, 1378 56, 1354 32 C1328 40, 1314 18, 1308 -10 Z"
+          fill="#3895BA"
+        />
+        <path
+          d="M1308 -10 C1314 18, 1328 40, 1354 32 C1378 56, 1412 68, 1450 62"
+          fill="none"
+          stroke="#A6DCF0"
+          stroke-width="1.5"
+          stroke-opacity="0.72"
+        />
+      </g>
+
+      <!-- Subtle bottom-right layered wave corner accent -->
+      <path
+        d="M1195 910 C1255 868, 1355 848, 1450 864 L1450 910 Z"
+        fill="#E9D2AD"
+        filter="url(#cut-shadow-wave)"
+      />
+      <path
+        d="M1278 910 C1330 882, 1396 876, 1450 886 L1450 910 Z"
+        fill="#104F73"
+        opacity="0.92"
+      />
+    </g>
+
+    <!-- ========================================================= -->
+    <!-- LAYER 10: CLEAN EDITORIAL LOGIN FORM (ZERO AI SLOP)       -->
+    <!-- ========================================================= -->
+    <g id="layer-login-form" transform="translate(918 228)">
+      <!-- Bespoke paper-cut emblem: layered vermilion flame + gold core + ocean wave -->
+      <g id="brand-header">
+        <g transform="translate(0 0)" filter="url(#cut-shadow-soft)">
+          <path
+            d="M22 2 C30 14, 38 22, 38 33 C38 42, 31 48, 22 48 C13 48, 6 42, 6 33 C6 25, 11 19, 14 14 C14 20, 18 22, 19 18 C20 12, 20 7, 22 2 Z"
+            fill="#DE3522"
+          />
+          <path
+            d="M23 19 C28 26, 31 30, 31 36 C31 41, 27 45, 22 45 C17 45, 14 41, 14 36 C14 31, 18 27, 23 19 Z"
+            fill="#FFB33B"
+          />
+          <path
+            d="M3 41 C11 36, 19 44, 27 40 C33 37, 38 38, 42 41 C38 49, 30 52, 22 52 C14 52, 6 48, 3 41 Z"
+            fill="#104F73"
+          />
+        </g>
+
+        <text
+          x="56"
+          y="33"
+          font-family="'Inter Display', 'Inter', sans-serif"
+          font-size="34"
+          font-weight="800"
+          letter-spacing="-0.8"
+          fill="#0B354E"
+        >
+          PEATGUARD
+        </text>
+        <text
+          x="2"
+          y="74"
+          font-family="'Inter', sans-serif"
+          font-size="14.5"
+          font-weight="500"
+          fill="#556B7A"
+        >
+          Masuk untuk memantau kondisi lahan gambut secara real-time.
+        </text>
+      </g>
+
+      <!-- Username input field (debossed cream cardstock well) -->
+      <g id="field-username" transform="translate(0 112)">
+        <text
+          x="2"
+          y="0"
+          font-family="'Inter', sans-serif"
+          font-size="13"
+          font-weight="600"
+          fill="#0B354E"
+        >
+          Username Operator
+        </text>
+        <rect
+          x="0"
+          y="12"
+          width="416"
+          height="52"
+          rx="12"
+          fill="#EFE0C4"
+          stroke="#D7BC93"
+          stroke-width="1.2"
+          filter="url(#paper-deboss)"
+        />
+        <text
+          x="18"
+          y="43"
+          font-family="'Inter', sans-serif"
+          font-size="15"
+          font-weight="500"
+          fill="#0B354E"
+        >
+          operator
+        </text>
+      </g>
+
+      <!-- Password input field -->
+      <g id="field-password" transform="translate(0 202)">
+        <text
+          x="2"
+          y="0"
+          font-family="'Inter', sans-serif"
+          font-size="13"
+          font-weight="600"
+          fill="#0B354E"
+        >
+          Password
+        </text>
+        <rect
+          x="0"
+          y="12"
+          width="416"
+          height="52"
+          rx="12"
+          fill="#EFE0C4"
+          stroke="#D7BC93"
+          stroke-width="1.2"
+          filter="url(#paper-deboss)"
+        />
+        <g fill="#0B354E">
+          <circle cx="23" cy="38" r="3.4" />
+          <circle cx="36" cy="38" r="3.4" />
+          <circle cx="49" cy="38" r="3.4" />
+          <circle cx="62" cy="38" r="3.4" />
+          <circle cx="75" cy="38" r="3.4" />
+          <circle cx="88" cy="38" r="3.4" />
+          <circle cx="101" cy="38" r="3.4" />
+          <circle cx="114" cy="38" r="3.4" />
+          <circle cx="127" cy="38" r="3.4" />
+          <circle cx="140" cy="38" r="3.4" />
+        </g>
+        <g transform="translate(378 30)" fill="none" stroke="#5E7382" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 8 C4 3, 14 3, 17 8 C14 13, 4 13, 1 8 Z" />
+          <circle cx="9" cy="8" r="2.5" />
+        </g>
+      </g>
+
+      <!-- Primary tactile paper-cut CTA button -->
+      <g id="submit-button" transform="translate(0 296)" filter="url(#cut-shadow-soft)">
+        <rect x="0" y="5" width="416" height="54" rx="13" fill="#07273B" />
+        <rect x="0" y="0" width="416" height="54" rx="13" fill="url(#btn-ocean)" />
+        <line x1="14" y1="1.2" x2="402" y2="1.2" stroke="#7EC4DC" stroke-width="1.2" stroke-opacity="0.55" />
+        <text
+          x="208"
+          y="33"
+          text-anchor="middle"
+          font-family="'Inter Display', 'Inter', sans-serif"
+          font-size="15.5"
+          font-weight="700"
+          letter-spacing="0.2"
+          fill="#FDF6E9"
+        >
+          Masuk ke Dashboard
+        </text>
+      </g>
+
+      <!-- Clean uncrowded footer attribution -->
+      <line x1="0" y1="396" x2="416" y2="396" stroke="#DEC59E" stroke-width="1" />
+      <text
+        x="0"
+        y="424"
+        font-family="'Inter', sans-serif"
+        font-size="12.5"
+        font-weight="500"
+        fill="#5E7382"
+      >
+        Kelompok 6 · Teknologi Informasi ITS
+      </text>
+    </g>
+  </g>
+</svg>
