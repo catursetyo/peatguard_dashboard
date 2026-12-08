@@ -45,7 +45,7 @@ export default function LoginPage() {
       <PaperCutBackdrop />
 
       <section className="paper-sheet relative z-10 w-full max-w-md overflow-hidden rounded-3xl">
-        <div className="h-2.5 w-full bg-vermilion" />
+        <div className="h-2.5 w-full bg-ocean" />
 
         <div className="p-8 sm:p-9">
           <div className="mb-7">
