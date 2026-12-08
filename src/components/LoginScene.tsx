@@ -170,7 +170,7 @@ export function MobilePaperBanner() {
   return (
     <div
       aria-hidden="true"
-      className="relative h-52 w-full overflow-hidden bg-[#F6E7CC] select-none sm:h-64 md:h-72 lg:hidden"
+      className="relative h-48 w-full overflow-hidden bg-[#F6E7CC] select-none sm:h-60 md:h-68 lg:hidden"
     >
       {/* Left diorama stage scaled cleanly to fill 100% edge-to-edge on all mobile/tablet widths */}
       <div className="absolute inset-y-0 left-0 w-[172%]">
@@ -288,50 +288,53 @@ export function RangkongPerchMascot({ className = "" }: { className?: string }) 
       aria-hidden="true"
       className={`pointer-events-none relative aspect-[460/315] select-none ${className}`}
     >
-      {/* Tail behind branch */}
+      {/* Tail behind branch (gentle counterbalance sway pivoted behind perch) */}
       <img
         src={`${BASE}/rangkong-tail.svg`}
         alt=""
-        className="absolute"
+        className="anim-rangkong-tail absolute"
         style={{ left: "40.13%", top: "70.18%", width: "11.49%", height: "30.46%" }}
       />
 
-      {/* Body & neck */}
-      <img
-        src={`${BASE}/rangkong-body.svg`}
-        alt=""
-        className="absolute"
-        style={{ left: "31.59%", top: "15.98%", width: "21.35%", height: "58.69%" }}
-      />
+      {/* Cohesive upper bird assembly pivoted at the ankles so head/neck/beak/body never detach */}
+      <div className="anim-rangkong-body absolute inset-0">
+        {/* Body & neck */}
+        <img
+          src={`${BASE}/rangkong-body.svg`}
+          alt=""
+          className="absolute"
+          style={{ left: "31.59%", top: "15.98%", width: "21.35%", height: "58.69%" }}
+        />
 
-      {/* 4 Layered wing feathers */}
-      <img
-        src={`${BASE}/rangkong-wing-1.svg`}
-        alt=""
-        className="absolute"
-        style={{ left: "41.17%", top: "50.75%", width: "12.37%", height: "28.37%" }}
-      />
-      <img
-        src={`${BASE}/rangkong-wing-2.svg`}
-        alt=""
-        className="absolute"
-        style={{ left: "39.32%", top: "43.38%", width: "14.12%", height: "25.0%" }}
-      />
-      <img
-        src={`${BASE}/rangkong-wing-3.svg`}
-        alt=""
-        className="absolute"
-        style={{ left: "38.29%", top: "38.27%", width: "14.4%", height: "18.86%" }}
-      />
-      <img
-        src={`${BASE}/rangkong-wing-4.svg`}
-        alt=""
-        className="absolute"
-        style={{ left: "39.66%", top: "37.38%", width: "10.36%", height: "10.03%" }}
-      />
+        {/* 4 Layered wing feathers (subtle breathing follow-through from shoulder joint) */}
+        <div className="anim-rangkong-wing absolute inset-0">
+          <img
+            src={`${BASE}/rangkong-wing-1.svg`}
+            alt=""
+            className="absolute"
+            style={{ left: "41.17%", top: "50.75%", width: "12.37%", height: "28.37%" }}
+          />
+          <img
+            src={`${BASE}/rangkong-wing-2.svg`}
+            alt=""
+            className="absolute"
+            style={{ left: "39.32%", top: "43.38%", width: "14.12%", height: "25.0%" }}
+          />
+          <img
+            src={`${BASE}/rangkong-wing-3.svg`}
+            alt=""
+            className="absolute"
+            style={{ left: "38.29%", top: "38.27%", width: "14.4%", height: "18.86%" }}
+          />
+          <img
+            src={`${BASE}/rangkong-wing-4.svg`}
+            alt=""
+            className="absolute"
+            style={{ left: "39.66%", top: "37.38%", width: "10.36%", height: "10.03%" }}
+          />
+        </div>
 
-      {/* Articulated head, ivory beak, and flame casque (gentle alive head-bob) */}
-      <div className="anim-rangkong-head absolute inset-0">
+        {/* Head, ivory beak, and flame casque locked seamlessly to neck silhouette */}
         <img
           src={`${BASE}/rangkong-beak.svg`}
           alt=""

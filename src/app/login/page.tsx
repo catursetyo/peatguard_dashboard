@@ -49,7 +49,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="paper-grain relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#FBF2E1] text-[#0B354E] lg:flex-row lg:overflow-hidden">
+    <main className="paper-grain relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#FBF2E1] text-[#0B354E] lg:flex-row lg:overflow-hidden">
       {/* Desktop full-bleed layered paper-cut diorama + curved right cream sheet */}
       <DesktopPaperScene />
 
@@ -57,10 +57,10 @@ export default function LoginPage() {
       <MobilePaperBanner />
 
       {/* Interactive Login Column (aligned to Figma right cream sheet on desktop) */}
-      <div className="relative z-10 flex flex-1 flex-col justify-between px-6 pb-4 pt-6 sm:px-10 lg:ml-[58%] lg:w-[42%] lg:justify-center lg:px-8 lg:pb-44 lg:pt-8 xl:ml-[61%] xl:w-[39%] xl:px-10 xl:pb-52">
+      <div className="relative z-10 flex flex-1 flex-col justify-between px-6 pb-0 pt-5 sm:px-10 lg:ml-[58%] lg:w-[42%] lg:justify-center lg:px-8 lg:pb-44 lg:pt-8 xl:ml-[61%] xl:w-[39%] xl:px-10 xl:pb-52">
         <section className="mx-auto w-full max-w-[424px]">
           {/* Brand Header (Logomark + PEATGUARD wordmark) */}
-          <div className="anim-enter mb-7">
+          <div className="anim-enter mb-6 lg:mb-7">
             <div className="flex items-center gap-3.5">
               <img
                 src="/images/login/logomark.svg"
@@ -157,9 +157,9 @@ export default function LoginPage() {
           </form>
         </section>
 
-        {/* Mobile/tablet bottom-right perched mascot */}
-        <div className="anim-enter-delay-3 mt-4 self-end lg:hidden">
-          <RangkongPerchMascot className="w-[230px] sm:w-[270px]" />
+        {/* Mobile/tablet centered perched mascot anchored cleanly to bottom edge */}
+        <div className="anim-enter-delay-3 pointer-events-none mx-auto mt-auto flex w-full max-w-[424px] justify-center overflow-hidden pt-4 lg:hidden">
+          <RangkongPerchMascot className="w-[94%] max-w-[350px] translate-x-[2%] sm:max-w-[375px] md:max-w-[400px]" />
         </div>
       </div>
 
