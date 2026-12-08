@@ -48,10 +48,11 @@ export async function GET(request: NextRequest) {
 
     if (!upstream.ok) {
       const hint =
+        upstream.status === 400 ||
         upstream.status === 401 ||
         upstream.status === 403 ||
         upstream.status === 404
-          ? "Channel ThingSpeak bersifat privat atau Read API Key belum diisi."
+          ? "Channel ThingSpeak bersifat privat atau Read API Key belum diisi (live MQTT tetap aktif)."
           : `ThingSpeak merespons status ${upstream.status}.`;
       return NextResponse.json(
         { points: [], channelId: rawChannel, error: hint },
