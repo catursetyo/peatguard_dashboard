@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   createSessionToken,
   getAuthConfig,
+  isHttpsRequest,
   SESSION_COOKIE_NAME,
   sessionCookieOptions,
   verifyCredentials,
@@ -48,6 +49,10 @@ export async function POST(request: Request) {
 
   const token = await createSessionToken(username);
   const response = NextResponse.json({ ok: true, username });
-  response.cookies.set(SESSION_COOKIE_NAME, token, sessionCookieOptions());
+  response.cookies.set(
+    SESSION_COOKIE_NAME,
+    token,
+    sessionCookieOptions(undefined, isHttpsRequest(request))
+  );
   return response;
 }

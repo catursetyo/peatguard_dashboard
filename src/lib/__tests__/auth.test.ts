@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   createSessionToken,
   getAuthConfig,
+  isHttpsRequest,
   SESSION_TTL_SECONDS,
   verifyCredentials,
   verifySessionToken,
@@ -78,6 +79,19 @@ describe("auth credentials and signed session tokens", () => {
         now + 1000
       ),
       null
+    );
+  });
+
+  it("derives HTTPS cookie security flag from request protocol or proxy header", () => {
+    assert.equal(isHttpsRequest(new Request("http://localhost:3000/api/auth/login")), false);
+    assert.equal(isHttpsRequest(new Request("https://peatguard.vercel.app/api/auth/login")), true);
+    assert.equal(
+      isHttpsRequest(
+        new Request("http://127.0.0.1:3000/api/auth/login", {
+          headers: { "x-forwarded-proto": "https" },
+        })
+      ),
+      true
     );
   });
 });

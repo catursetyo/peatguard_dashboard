@@ -160,12 +160,18 @@ export async function verifySessionToken(
   }
 }
 
-export function sessionCookieOptions(maxAge = SESSION_TTL_SECONDS) {
+export function isHttpsRequest(request: Request): boolean {
+  const forwarded = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (forwarded) return forwarded === "https";
+  return new URL(request.url).protocol === "https:";
+}
+
+export function sessionCookieOptions(maxAge = SESSION_TTL_SECONDS, secure = true) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
     path: "/",
-    secure: process.env.NODE_ENV === "production",
+    secure,
     maxAge,
   };
 }
