@@ -24,7 +24,7 @@ export const RISK_PALETTE: Record<
     dot: "bg-cerulean",
     bar: "bg-cerulean",
     text: "text-ocean",
-    btn: "bg-cerulean text-cream border-ocean-deep hover:bg-ocean",
+    btn: "bg-cerulean text-cream border-[#0B3D57] hover:brightness-105",
   },
   2: {
     strip: "bg-marigold",
@@ -45,7 +45,7 @@ export const RISK_PALETTE: Record<
     dot: "bg-vermilion",
     bar: "bg-vermilion",
     text: "text-crimson",
-    btn: "bg-vermilion text-cream border-crimson hover:bg-crimson",
+    btn: "bg-vermilion text-cream border-[#941A12] hover:bg-crimson",
   },
 };
 
@@ -63,12 +63,17 @@ export function formatRelativeAge(
   return `${diffHour} jam lalu`;
 }
 
+function clampPct(value: number): number {
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
 function getMetricAccent(
   value: number | null,
-  check: { critical?: boolean; warning?: boolean }
+  check: { critical?: boolean; high?: boolean; warning?: boolean }
 ): string {
   if (value === null) return "bg-edge";
   if (check.critical) return "bg-vermilion";
+  if (check.high) return "bg-tangerine";
   if (check.warning) return "bg-marigold";
   return "bg-cerulean";
 }
@@ -90,125 +95,111 @@ export function SensorCards({
   const palette = level ? RISK_PALETTE[level] : null;
   const riskInfo = level ? RISK_META[level] : null;
 
+  const water = latest?.waterCm ?? null;
+  const soil = latest?.soilC ?? null;
+  const gas = latest?.gasAdc ?? null;
+  const air = latest?.airC ?? null;
+  const rh = latest?.rh ?? null;
+
   const cards = [
     {
       key: "water",
       label: "Tinggi Muka Air",
-      value: latest?.waterCm ?? null,
-      display:
-        latest?.waterCm !== null && latest ? latest.waterCm.toFixed(1) : null,
+      value: water,
+      display: water !== null ? water.toFixed(1) : null,
       unit: "cm",
+      barPct: water !== null ? clampPct((water / 60) * 100) : 0,
       hint: `<${FIRMWARE_THRESHOLDS.waterWaspadaMinCm} Aman · >${FIRMWARE_THRESHOLDS.waterSiagaGtCm} Siaga`,
-      accent: getMetricAccent(latest?.waterCm ?? null, {
-        critical:
-          latest?.waterCm !== null &&
-          latest !== null &&
-          latest.waterCm > FIRMWARE_THRESHOLDS.waterSiagaGtCm,
+      accent: getMetricAccent(water, {
+        critical: water !== null && water > FIRMWARE_THRESHOLDS.waterSiagaGtCm,
         warning:
-          latest?.waterCm !== null &&
-          latest !== null &&
-          latest.waterCm >= FIRMWARE_THRESHOLDS.waterWaspadaMinCm,
+          water !== null && water >= FIRMWARE_THRESHOLDS.waterWaspadaMinCm,
       }),
     },
     {
       key: "soil",
       label: "Suhu Bawah Tanah",
-      value: latest?.soilC ?? null,
-      display:
-        latest?.soilC !== null && latest ? latest.soilC.toFixed(1) : null,
+      value: soil,
+      display: soil !== null ? soil.toFixed(1) : null,
       unit: "°C",
+      barPct: soil !== null ? clampPct((soil / 60) * 100) : 0,
       hint: `<${FIRMWARE_THRESHOLDS.soilAmanLtC} Aman · ≥${FIRMWARE_THRESHOLDS.soilApiMinC} Api Aktif`,
-      accent: getMetricAccent(latest?.soilC ?? null, {
-        critical:
-          latest?.soilC !== null &&
-          latest !== null &&
-          latest.soilC >= FIRMWARE_THRESHOLDS.soilApiMinC,
-        warning:
-          latest?.soilC !== null &&
-          latest !== null &&
-          latest.soilC >= FIRMWARE_THRESHOLDS.soilAmanLtC,
+      accent: getMetricAccent(soil, {
+        critical: soil !== null && soil >= FIRMWARE_THRESHOLDS.soilApiMinC,
+        high: soil !== null && soil >= 35,
+        warning: soil !== null && soil >= FIRMWARE_THRESHOLDS.soilAmanLtC,
       }),
     },
     {
       key: "gas",
       label: "Gas & Asap",
-      value: latest?.gasAdc ?? null,
-      display:
-        latest?.gasAdc !== null && latest ? String(latest.gasAdc) : null,
+      value: gas,
+      display: gas !== null ? String(gas) : null,
       unit: "ADC",
+      barPct: gas !== null ? clampPct((gas / 420) * 100) : 0,
       hint: `≥${FIRMWARE_THRESHOLDS.gasApiMinAdc} Api Aktif`,
-      accent: getMetricAccent(latest?.gasAdc ?? null, {
-        critical:
-          latest?.gasAdc !== null &&
-          latest !== null &&
-          latest.gasAdc >= FIRMWARE_THRESHOLDS.gasApiMinAdc,
-        warning:
-          latest?.gasAdc !== null && latest !== null && latest.gasAdc >= 160,
+      accent: getMetricAccent(gas, {
+        critical: gas !== null && gas >= FIRMWARE_THRESHOLDS.gasApiMinAdc,
+        warning: gas !== null && gas >= 150,
       }),
     },
     {
       key: "air",
       label: "Suhu Udara",
-      value: latest?.airC ?? null,
-      display: latest?.airC !== null && latest ? latest.airC.toFixed(1) : null,
+      value: air,
+      display: air !== null ? air.toFixed(1) : null,
       unit: "°C",
+      barPct: air !== null ? clampPct((air / 50) * 100) : 0,
       hint: `≥${FIRMWARE_THRESHOLDS.airSiagaMinC}°C Siaga`,
-      accent: getMetricAccent(latest?.airC ?? null, {
-        critical:
-          latest?.airC !== null &&
-          latest !== null &&
-          latest.airC >= FIRMWARE_THRESHOLDS.airSiagaMinC,
-        warning: latest?.airC !== null && latest !== null && latest.airC >= 32,
+      accent: getMetricAccent(air, {
+        high: air !== null && air >= FIRMWARE_THRESHOLDS.airSiagaMinC,
+        warning: air !== null && air >= 32,
       }),
     },
     {
       key: "rh",
       label: "Kelembapan Udara",
-      value: latest?.rh ?? null,
-      display: latest?.rh !== null && latest ? String(latest.rh) : null,
+      value: rh,
+      display: rh !== null ? String(rh) : null,
       unit: "%RH",
+      barPct: rh !== null ? clampPct(rh) : 0,
       hint: `≤${FIRMWARE_THRESHOLDS.rhWaspadaMaxPct}% Waspada · ≤${FIRMWARE_THRESHOLDS.rhSiagaMaxPct}% Siaga`,
-      accent: getMetricAccent(latest?.rh ?? null, {
-        critical:
-          latest?.rh !== null &&
-          latest !== null &&
-          latest.rh <= FIRMWARE_THRESHOLDS.rhSiagaMaxPct,
-        warning:
-          latest?.rh !== null &&
-          latest !== null &&
-          latest.rh <= FIRMWARE_THRESHOLDS.rhWaspadaMaxPct,
+      accent: getMetricAccent(rh, {
+        high: rh !== null && rh <= FIRMWARE_THRESHOLDS.rhSiagaMaxPct,
+        warning: rh !== null && rh <= FIRMWARE_THRESHOLDS.rhWaspadaMaxPct,
       }),
     },
   ];
 
   return (
     <section aria-label="Ringkasan Sensor Real-Time" className="space-y-4">
-      <div className="paper-sheet overflow-hidden rounded-2xl">
+      {/* Active zone summary sheet (Figma 4:2 layer-zone-summary) */}
+      <div className="paper-sheet overflow-hidden rounded-[18px]">
         <div className={`h-2 w-full ${palette ? palette.strip : "bg-edge"}`} />
-        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 px-5 py-4 sm:px-7 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-ink">
+            <h2 className="text-[20px] font-extrabold leading-tight tracking-tight text-ink sm:text-[22px]">
               {zone.name}
-              <span className="ml-2 text-sm font-medium text-ink-muted">
+              <span className="ml-1.5 text-[14px] font-semibold text-ink-muted">
                 · {zone.location}
               </span>
             </h2>
-            <p className="mt-1 text-sm text-ink-muted">
+            <p className="mt-1 text-[13.5px] text-ink-muted">
               {riskInfo ? riskInfo.summary : "Belum ada telemetri yang diterima."}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 border-t border-edge/80 pt-3 sm:border-t-0 sm:pt-0">
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+          <div className="grid grid-cols-1 gap-3 border-t border-[#E6D1AE] pt-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-0 lg:border-t-0 lg:pt-0">
+            <div className="sm:pr-6">
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#637887]">
                 Status Risiko
               </div>
               {level && palette && riskInfo ? (
                 <div
-                  className={`mt-0.5 flex items-center gap-2 text-sm font-bold ${palette.text}`}
+                  className={`mt-1 flex items-center gap-2 text-[15px] font-extrabold ${palette.text}`}
                 >
                   <span
-                    className={`h-2.5 w-2.5 rounded-full ${palette.dot} ${
+                    className={`h-2.5 w-2.5 shrink-0 rounded-full ${palette.dot} ${
                       level >= 3 ? "animate-pulse" : ""
                     }`}
                   />
@@ -217,27 +208,29 @@ export function SensorCards({
                   </span>
                 </div>
               ) : (
-                <div className="mt-0.5 text-sm font-semibold text-ink-muted">
+                <div className="mt-1 text-sm font-semibold text-ink-muted">
                   Menunggu sinyal
                 </div>
               )}
             </div>
 
-            <div className="border-l border-edge pl-5">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            <div className="border-t border-[#E6D1AE] pt-2.5 sm:border-l sm:border-t-0 sm:px-6 sm:pt-0">
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#637887]">
                 Prioritas
               </div>
-              <div className="mt-0.5 font-mono text-lg font-extrabold tabular-nums text-ink">
+              <div className="mt-0.5 font-mono text-[22px] font-extrabold leading-tight tabular-nums text-ink">
                 {priority ? priority.score : "—"}
-                <span className="text-xs font-medium text-ink-muted">/100</span>
+                <span className="text-[13px] font-semibold text-ink-muted">
+                  /100
+                </span>
               </div>
             </div>
 
-            <div className="border-l border-edge pl-5">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            <div className="border-t border-[#E6D1AE] pt-2.5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#637887]">
                 Pembaruan
               </div>
-              <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-ink">
+              <div className="mt-1 font-mono text-[15px] font-bold leading-tight tabular-nums text-ink">
                 {formatRelativeAge(latest?.timestamp ?? null, nowMs)}
               </div>
             </div>
@@ -245,17 +238,18 @@ export function SensorCards({
         </div>
       </div>
 
+      {/* 5 Sensor KPI Cards with mini severity progress gauges (Figma 4:2 layer-sensor-cards) */}
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((card) => {
           const isSensorError = latest !== null && card.value === null;
           return (
             <article
               key={card.key}
-              className="paper-sheet overflow-hidden rounded-2xl"
+              className="paper-sheet overflow-hidden rounded-[16px]"
             >
-              <div className={`h-1.5 w-full ${card.accent}`} />
-              <div className="flex h-full flex-col justify-between p-4">
-                <p className="text-xs font-semibold text-ink-muted">
+              <div className={`h-[7px] w-full ${card.accent}`} />
+              <div className="flex h-full flex-col justify-between px-4 pb-4 pt-3.5">
+                <p className="text-[12.5px] font-bold text-ink-muted">
                   {card.label}
                 </p>
 
@@ -265,22 +259,32 @@ export function SensorCards({
                       Sensor Error
                     </span>
                   ) : card.display !== null ? (
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="font-mono text-3xl font-extrabold tracking-tight tabular-nums text-ink">
+                    <div className="flex items-baseline gap-1">
+                      <span className="font-mono text-[30px] font-extrabold leading-none tracking-tight tabular-nums text-ink xl:text-[33px]">
                         {card.display}
                       </span>
-                      <span className="text-xs font-semibold text-ink-muted">
+                      <span className="text-[13px] font-bold text-ink-muted">
                         {card.unit}
                       </span>
                     </div>
                   ) : (
-                    <span className="font-mono text-3xl font-bold text-edge">
+                    <span className="font-mono text-[30px] font-bold leading-none text-edge xl:text-[33px]">
                       —
                     </span>
                   )}
                 </div>
 
-                <p className="text-[11px] text-ink-muted">{card.hint}</p>
+                <div>
+                  <div className="mb-2.5 h-[6px] w-full overflow-hidden rounded-full bg-[#E5D2B1]">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${card.accent}`}
+                      style={{ width: `${isSensorError ? 0 : card.barPct}%` }}
+                    />
+                  </div>
+                  <p className="text-[11.5px] leading-snug text-ink-muted">
+                    {card.hint}
+                  </p>
+                </div>
               </div>
             </article>
           );

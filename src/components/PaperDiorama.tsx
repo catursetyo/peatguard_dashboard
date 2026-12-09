@@ -233,6 +233,3 @@ export function DashboardFooterDiorama() {
     </footer>
   );
 }
-
-/** @deprecated Kept as alias during transition; use DashboardHeaderDiorama */
-export const PaperHorizonBanner = DashboardHeaderDiorama;

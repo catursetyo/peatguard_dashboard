@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- static vector SVG brand & alert icons bypass Next image optimization */
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -13,7 +14,10 @@ import {
   type TelemetryPoint,
   type ZoneId,
 } from "@/lib/telemetry";
-import { PaperHorizonBanner } from "@/components/PaperDiorama";
+import {
+  DashboardFooterDiorama,
+  DashboardHeaderDiorama,
+} from "@/components/PaperDiorama";
 import { SensorCards, RISK_PALETTE } from "@/components/SensorCards";
 import { TelemetryCharts } from "@/components/TelemetryCharts";
 import {
@@ -242,49 +246,75 @@ export function DashboardClient({
     : null;
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-ocean-deep pb-12 text-ink">
-      {/* Paper-cut sunset-to-ocean horizon header */}
-      <header className="relative overflow-hidden">
-        <PaperHorizonBanner />
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 pb-12 pt-6 sm:px-6">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-cream drop-shadow-[0_2px_4px_rgba(58,10,6,0.45)]">
-              PEATGUARD
-            </h1>
-            <p className="text-xs font-medium text-cream/90 drop-shadow-[0_1px_2px_rgba(58,10,6,0.45)]">
-              Monitoring Lahan Gambut · Kelompok 6 ITS
-            </p>
+    <div className="paper-canvas paper-grain flex min-h-screen flex-col overflow-x-clip text-ink">
+      {/* Panoramic paper-cut sunset-to-ocean header diorama (Figma 4:2) */}
+      <header className="relative min-h-[208px] w-full overflow-hidden sm:min-h-[232px]">
+        <DashboardHeaderDiorama />
+
+        <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col items-stretch justify-between gap-3 px-4 pb-14 pt-4 sm:flex-row sm:items-start sm:px-6 sm:pb-16 sm:pt-8 lg:px-8">
+          {/* Floating cream cut-paper brand pill */}
+          <div className="inline-flex items-center gap-3 self-start rounded-[16px] border border-[#E6CEA6] border-b-[4px] border-b-[#D5B585] bg-[#FFF8EC]/96 px-4 py-2.5 shadow-[0_8px_18px_rgba(92,52,20,0.14)] backdrop-blur-[2px] sm:gap-3.5 sm:px-5 sm:py-3">
+            <img
+              src="/images/login/logomark.svg"
+              alt="Logo PEATGUARD"
+              width={456}
+              height={604}
+              className="h-10 w-auto shrink-0 drop-shadow-[0_3px_5px_rgba(74,24,12,0.16)] sm:h-[46px]"
+            />
+            <div>
+              <h1 className="text-[24px] font-extrabold leading-none tracking-tight text-[#0B354E] sm:text-[29px]">
+                PEAT<span className="text-[#DE3522]">GUARD</span>
+              </h1>
+              <p className="mt-1 text-[11.5px] font-medium leading-none text-[#556B7A] sm:text-[12.5px]">
+                Monitoring Lahan Gambut
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-mist/25 bg-ocean-deep/85 px-4 py-2 text-xs text-cream shadow-lg backdrop-blur-xs">
+          {/* Deep ocean cut-paper status & operator control pill */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 self-start rounded-[16px] border border-[#3895BA]/30 border-b-[4px] border-b-[#072436] bg-[#0C3B57]/95 px-3.5 py-2 text-xs text-[#FDF6E9] shadow-[0_10px_22px_rgba(6,28,43,0.28)] sm:mt-3 sm:justify-end sm:gap-3.5 sm:px-4 sm:py-2.5">
             <span
               title={`${mqttUrl} (${topicPrefix}/+/${topicGroup}/telemetry)`}
-              className="inline-flex items-center gap-2 font-semibold"
+              className="inline-flex items-center gap-2 font-bold"
             >
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`relative flex h-3 w-3 items-center justify-center rounded-full ${
                   mqttStatus === "connected"
-                    ? "bg-sky-cut"
+                    ? "bg-sky-cut/30"
                     : mqttStatus === "connecting"
-                      ? "animate-pulse bg-marigold"
-                      : "bg-vermilion"
+                      ? "bg-marigold/30"
+                      : "bg-vermilion/30"
                 }`}
-              />
-              {mqttStatus === "connected"
-                ? "EMQX Terhubung"
-                : mqttStatus === "connecting"
-                  ? "Menghubungkan..."
-                  : "EMQX Terputus"}
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    mqttStatus === "connected"
+                      ? "bg-sky-cut"
+                      : mqttStatus === "connecting"
+                        ? "animate-pulse bg-marigold"
+                        : "bg-vermilion"
+                  }`}
+                />
+              </span>
+              <span>
+                {mqttStatus === "connected"
+                  ? "EMQX Terhubung"
+                  : mqttStatus === "connecting"
+                    ? "Menghubungkan..."
+                    : "EMQX Terputus"}
+              </span>
             </span>
 
-            <span className="h-3.5 w-px bg-mist/25" aria-hidden="true" />
-            <span className="hidden text-cream/85 sm:inline">{username}</span>
+            <span className="h-4 w-px bg-[#7EC4DC]/30" aria-hidden="true" />
+            <span className="max-w-[110px] truncate text-[#CFE6F0]">
+              {username}
+            </span>
 
             <button
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="paper-btn rounded-lg border-b-2 border-[#941A12] bg-vermilion px-3 py-1 font-bold text-cream hover:bg-crimson disabled:opacity-60"
+              className="paper-btn rounded-[10px] border-b-[3px] border-[#961A12] bg-gradient-to-b from-[#EB432E] to-[#DE3522] px-3.5 py-1.5 text-[12.5px] font-bold text-[#FFF5E4] shadow-[0_3px_6px_rgba(60,10,6,0.28)] hover:brightness-105 disabled:opacity-60"
             >
               Keluar
             </button>
@@ -292,83 +322,128 @@ export function DashboardClient({
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto -mt-4 max-w-7xl space-y-6 px-4 sm:px-6">
+      <main className="relative z-10 mx-auto w-full max-w-[1280px] flex-1 space-y-5 px-4 pt-1 sm:space-y-6 sm:px-6 lg:px-8">
         {topUrgent?.latest && (
           <div
             role="alert"
-            className={`flex flex-col gap-3 rounded-2xl border-b-4 px-5 py-4 text-cream shadow-xl sm:flex-row sm:items-center sm:justify-between ${
+            className={`flex flex-col gap-3.5 rounded-[18px] border-b-[5px] px-4 py-3.5 text-[#FFF5E4] shadow-[0_10px_22px_rgba(142,23,16,0.22)] sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4 ${
               topUrgent.latest.level === 4
-                ? "border-crimson bg-vermilion"
-                : "border-[#B53A10] bg-tangerine"
+                ? "border-[#8E1710] bg-gradient-to-r from-[#C8221A] via-[#DE3522] to-[#C8231A]"
+                : "border-[#A8360D] bg-gradient-to-r from-[#DA4B19] via-[#F25C2A] to-[#DC4D1B]"
             }`}
           >
-            <div>
-              <p className="text-sm font-extrabold tracking-tight">
-                PERINGATAN {RISK_META[topUrgent.latest.level].label.toUpperCase()}{" "}
-                — {ZONES.find((z) => z.id === topUrgent.zoneId)?.name} menempati
-                Prioritas #1 (Skor {topUrgent.priority?.score}/100)
-              </p>
-              <p className="mt-0.5 text-xs text-cream/90">
-                Suhu tanah{" "}
-                {topUrgent.latest.soilC !== null
-                  ? `${topUrgent.latest.soilC.toFixed(1)} °C`
-                  : "Err"}{" "}
-                · Gas MQ-2 {topUrgent.latest.gasAdc ?? "Err"} ADC · Muka air{" "}
-                {topUrgent.latest.waterCm !== null
-                  ? `${topUrgent.latest.waterCm.toFixed(1)} cm`
-                  : "Err"}
-              </p>
+            <div className="flex items-start gap-3.5 sm:items-center sm:gap-4">
+              <img
+                src="/images/dashboard/alert-flame.svg"
+                alt=""
+                aria-hidden="true"
+                width={46}
+                height={50}
+                className="h-10 w-auto shrink-0 sm:h-11"
+              />
+              <div className="min-w-0">
+                <p className="text-[14.5px] font-extrabold leading-snug tracking-tight sm:text-[15.5px]">
+                  PERINGATAN{" "}
+                  {RISK_META[topUrgent.latest.level].label.toUpperCase()} —{" "}
+                  {ZONES.find((z) => z.id === topUrgent.zoneId)?.name} menempati
+                  Prioritas #1 (Skor {topUrgent.priority?.score}/100)
+                </p>
+                <p className="mt-0.5 text-[12.5px] leading-snug text-[#FFE0CF]">
+                  Suhu tanah{" "}
+                  {topUrgent.latest.soilC !== null
+                    ? `${topUrgent.latest.soilC.toFixed(1)} °C`
+                    : "Err"}{" "}
+                  · Gas MQ-2 {topUrgent.latest.gasAdc ?? "Err"} ADC · Muka air{" "}
+                  {topUrgent.latest.waterCm !== null
+                    ? `${topUrgent.latest.waterCm.toFixed(1)} cm`
+                    : "Err"}{" "}
+                  · {RISK_META[topUrgent.latest.level].ledHint}
+                </p>
+              </div>
             </div>
-            {selectedZone !== topUrgent.zoneId && (
+
+            {selectedZone !== topUrgent.zoneId ? (
               <button
                 type="button"
                 onClick={() => setSelectedZone(topUrgent.zoneId)}
-                className="paper-btn shrink-0 rounded-xl border-b-2 border-edge bg-cream px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-sand"
+                className="paper-btn inline-flex shrink-0 items-center gap-2 self-start rounded-[12px] border-b-[3px] border-[#DFC59B] bg-[#FFF8EC] px-4 py-2 text-[12.5px] font-extrabold tracking-wide text-[#B82019] shadow-sm hover:bg-[#F7E9D2] sm:self-center"
               >
-                Lihat Zona
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-vermilion" />
+                <span>Lihat Zona →</span>
               </button>
+            ) : (
+              <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-[12px] border-b-[3px] border-[#DFC59B] bg-[#FFF8EC] px-4 py-2 text-[12px] font-extrabold tracking-wide text-[#B82019] shadow-sm sm:self-center">
+                <span
+                  className={`h-2.5 w-2.5 animate-pulse rounded-full ${
+                    topUrgent.latest.level === 4
+                      ? "bg-vermilion"
+                      : "bg-tangerine"
+                  }`}
+                />
+                <span>
+                  LEVEL {topUrgent.latest.level} ·{" "}
+                  {topUrgent.latest.level === 4 ? "DARURAT" : "SIAGA"}
+                </span>
+              </div>
             )}
           </div>
         )}
 
-        {/* Cut-paper folder tabs for zone switching */}
-        <nav
-          aria-label="Pilih Zona Pemantauan"
-          className="flex flex-wrap items-center gap-2.5"
-        >
-          {ZONES.map((z) => {
-            const latest = latestByZone[z.id];
-            const isSelected = selectedZone === z.id;
-            const dotClass = latest
-              ? RISK_PALETTE[latest.level].dot
-              : "bg-mist/50";
+        {/* Cut-paper folder tabs + live broker/channel metadata */}
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <nav
+            aria-label="Pilih Zona Pemantauan"
+            className="flex flex-wrap items-center gap-2.5 sm:gap-3"
+          >
+            {ZONES.map((z) => {
+              const latest = latestByZone[z.id];
+              const isSelected = selectedZone === z.id;
+              const dotClass = latest
+                ? RISK_PALETTE[latest.level].dot
+                : "bg-mist/60";
+              const inactiveLevelColor =
+                latest?.level === 4
+                  ? "text-[#FFB3A7]"
+                  : latest?.level === 3
+                    ? "text-[#FFBE9D]"
+                    : latest?.level === 2
+                      ? "text-[#FFE48A]"
+                      : "text-[#7EC4DC]";
 
-            return (
-              <button
-                key={z.id}
-                type="button"
-                onClick={() => setSelectedZone(z.id)}
-                className={`paper-btn inline-flex items-center gap-2.5 rounded-xl border-b-[3px] px-4 py-2 text-xs font-bold shadow-md ${
-                  isSelected
-                    ? "border-edge bg-cream text-ink"
-                    : "border-[#08293D] bg-ocean text-cream/90 hover:bg-cerulean"
-                }`}
-              >
-                <span className={`h-2.5 w-2.5 rounded-full ${dotClass}`} />
-                <span>{z.shortName}</span>
-                {latest && (
-                  <span
-                    className={`font-mono text-[11px] ${
-                      isSelected ? "text-ink-muted" : "text-mist"
-                    }`}
-                  >
-                    L{latest.level}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
+              return (
+                <button
+                  key={z.id}
+                  type="button"
+                  onClick={() => setSelectedZone(z.id)}
+                  className={`paper-btn inline-flex items-center gap-2.5 rounded-[14px] border border-b-[4px] px-4 py-2.5 text-[13px] font-bold transition ${
+                    isSelected
+                      ? "border-[#E5CCA4] border-b-[#D5B585] bg-[#FFF8EC] text-[#0B354E] shadow-[0_5px_12px_rgba(92,62,28,0.12)]"
+                      : "border-[#1B6B93]/40 border-b-[#08293D] bg-[#104F73] text-[#FDF6E9] shadow-[0_5px_12px_rgba(8,41,61,0.18)] hover:bg-[#165E85]"
+                  }`}
+                >
+                  <span className={`h-2.5 w-2.5 rounded-full ${dotClass}`} />
+                  <span>{z.shortName}</span>
+                  {latest && (
+                    <span
+                      className={`ml-1 font-mono text-[12px] font-bold ${
+                        isSelected
+                          ? RISK_PALETTE[latest.level].text
+                          : inactiveLevelColor
+                      }`}
+                    >
+                      L{latest.level}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          <p className="font-mono text-[11.5px] text-[#556B7A] break-all sm:break-normal lg:text-right">
+            EMQX: {topicPrefix}/+/{topicGroup}/telemetry · ThingSpeak #
+            {channelId}
+          </p>
+        </div>
 
         <SensorCards
           zone={activeZoneMeta}
@@ -396,6 +471,8 @@ export function DashboardClient({
           nowMs={nowMs}
         />
       </main>
+
+      <DashboardFooterDiorama />
     </div>
   );
 }
