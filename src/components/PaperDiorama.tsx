@@ -220,9 +220,9 @@ export function DashboardFooterDiorama() {
       </div>
 
       {/* Foreground content: Rangkong Badak mascot + footer attribution */}
-      <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-2 px-4 pb-7 sm:flex-row-reverse sm:items-end sm:px-6 lg:px-8">
-        <div className="pointer-events-none shrink-0 sm:-mb-2 sm:mr-2">
-          <RangkongPerchMascot className="w-[210px] sm:w-[238px] lg:w-[266px]" />
+      <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-2 px-4 pb-8 sm:flex-row-reverse sm:items-end sm:px-6 lg:px-8">
+        <div className="pointer-events-none mb-2 shrink-0 sm:mb-3 sm:mr-2">
+          <RangkongPerchMascot className="w-[204px] sm:w-[234px] lg:w-[258px]" />
         </div>
 
         <p className="text-center text-[11.5px] font-bold leading-snug text-[#D8ECF4] sm:pb-1 sm:text-left sm:text-[12.5px]">

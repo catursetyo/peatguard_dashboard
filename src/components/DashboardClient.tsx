@@ -272,7 +272,7 @@ export function DashboardClient({
           </div>
 
           {/* Deep ocean cut-paper status & operator control pill */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 self-start rounded-[16px] border border-[#3895BA]/30 border-b-[4px] border-b-[#072436] bg-[#0C3B57]/95 px-3.5 py-2 text-xs text-[#FDF6E9] shadow-[0_10px_22px_rgba(6,28,43,0.28)] sm:mt-3 sm:justify-end sm:gap-3.5 sm:px-4 sm:py-2.5">
+          <div className="flex w-full flex-wrap items-center justify-between gap-2.5 self-start rounded-[16px] border border-[#3895BA]/30 border-b-[4px] border-b-[#072436] bg-[#0C3B57]/95 px-3.5 py-2 text-xs text-[#FDF6E9] shadow-[0_10px_22px_rgba(6,28,43,0.28)] sm:mt-3 sm:w-auto sm:justify-end sm:gap-3.5 sm:px-4 sm:py-2.5">
             <span
               title={`${mqttUrl} (${topicPrefix}/+/${topicGroup}/telemetry)`}
               className="inline-flex items-center gap-2 font-bold"
@@ -415,7 +415,7 @@ export function DashboardClient({
                   key={z.id}
                   type="button"
                   onClick={() => setSelectedZone(z.id)}
-                  className={`paper-btn inline-flex items-center gap-2.5 rounded-[14px] border border-b-[4px] px-4 py-2.5 text-[13px] font-bold transition ${
+                  className={`paper-btn inline-flex items-center gap-2.5 rounded-[14px] border border-b-[4px] px-4 py-2.5 text-[13px] font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3895BA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FCF4E4] ${
                     isSelected
                       ? "border-[#E5CCA4] border-b-[#D5B585] bg-[#FFF8EC] text-[#0B354E] shadow-[0_5px_12px_rgba(92,62,28,0.12)]"
                       : "border-[#1B6B93]/40 border-b-[#08293D] bg-[#104F73] text-[#FDF6E9] shadow-[0_5px_12px_rgba(8,41,61,0.18)] hover:bg-[#165E85]"
@@ -439,9 +439,12 @@ export function DashboardClient({
             })}
           </nav>
 
-          <p className="font-mono text-[11.5px] text-[#556B7A] break-all sm:break-normal lg:text-right">
-            EMQX: {topicPrefix}/+/{topicGroup}/telemetry · ThingSpeak #
-            {channelId}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11.5px] text-[#556B7A] lg:justify-end">
+            <span className="whitespace-nowrap">
+              EMQX: {topicPrefix}/+/{topicGroup}/telemetry
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="whitespace-nowrap">ThingSpeak #{channelId}</span>
           </p>
         </div>
 

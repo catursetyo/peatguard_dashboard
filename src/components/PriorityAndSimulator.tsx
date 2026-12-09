@@ -45,7 +45,7 @@ function getSliderFillColor(field: keyof DraftReadings, value: number): string {
     case "gasAdc":
       if (value >= FIRMWARE_THRESHOLDS.gasApiMinAdc) return "#DE3522";
       if (value >= 150) return "#F25C2A";
-      return "#DE3522";
+      return "#1B6B93";
     case "airC":
       if (value >= FIRMWARE_THRESHOLDS.airSiagaMinC) return "#DE3522";
       if (value >= 31) return "#F25C2A";
