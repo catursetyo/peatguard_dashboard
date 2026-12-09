@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="xMidYMin slice" overflow="visible" style="display: block;" width="1472.24" height="82.4391" viewBox="0 0 1472.24 82.4391" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="header-waves">
+<path id="Vector" d="M0.116405 14.4391C184.116 -9.56092 370.116 32.4391 576.116 8.43908C776.116 -13.5609 964.116 30.4391 1168.12 6.43908C1298.12 -7.56092 1394.12 8.43908 1472.12 16.4391V82.4391H0.116405V14.4391Z" fill="url(#paint0_linear_0_246)"/>
+<path id="Vector_2" opacity="0.72" d="M0.116405 14.4391C184.116 -9.56092 370.116 32.4391 576.116 8.43908C776.116 -13.5609 964.116 30.4391 1168.12 6.43908C1298.12 -7.56092 1394.12 8.43908 1472.12 16.4391" stroke-width="1.8" stroke="#7EC4DC"/>
+<path id="Vector_3" d="M0.116405 34.4391C214.116 10.4391 428.116 48.4391 652.116 26.4391C862.116 4.43909 1070.12 46.4391 1280.12 22.4391C1368.12 12.4391 1426.12 22.4391 1472.12 30.4391V82.4391H0.116405V34.4391Z" fill="url(#paint1_linear_0_246)"/>
+<path id="Vector_4" opacity="0.65" d="M0.116405 34.4391C214.116 10.4391 428.116 48.4391 652.116 26.4391C862.116 4.43909 1070.12 46.4391 1280.12 22.4391C1368.12 12.4391 1426.12 22.4391 1472.12 30.4391" stroke-width="1.5" stroke="#5EA9C8"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_246" x1="0.116405" y1="0.899657" x2="0.116405" y2="82.4391" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2178A1"/>
+<stop offset="1" stop-color="#155D83"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_246" x1="0.116405" y1="18.2451" x2="0.116405" y2="82.4391" gradientUnits="userSpaceOnUse">
+<stop stop-color="#12557A"/>
+<stop offset="1" stop-color="#0D4261"/>
+</linearGradient>
+</defs>
+</svg>
