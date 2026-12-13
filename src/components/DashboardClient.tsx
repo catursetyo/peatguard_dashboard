@@ -75,6 +75,11 @@ export function DashboardClient({
 }: DashboardClientProps) {
   const router = useRouter();
   const clientRef = useRef<MqttClient | null>(null);
+  const lastPumpByZoneRef = useRef<Record<ZoneId, boolean>>({
+    zona_a: false,
+    zona_b: false,
+    zona_c: false,
+  });
 
   const [mqttStatus, setMqttStatus] = useState<MqttStatus>("connecting");
   const [selectedZone, setSelectedZone] = useState<ZoneId>("zona_a");
@@ -154,6 +159,10 @@ export function DashboardClient({
       const point = parseMqttTelemetry(topic, payload.toString());
       if (!point) return;
 
+      if (point.pumpOn !== null) {
+        lastPumpByZoneRef.current[point.node] = point.pumpOn;
+      }
+
       setLiveSeries((prev) => {
         const nextList = [...prev[point.node], point];
         const capped =
@@ -185,7 +194,12 @@ export function DashboardClient({
       const client = clientRef.current;
       if (!client || !client.connected) return;
       const topic = buildTelemetryTopic(zone, topicPrefix, topicGroup);
-      const payload = buildFirmwarePayload(zone, readings);
+      const payload = buildFirmwarePayload(
+        zone,
+        readings,
+        lastPumpByZoneRef.current[zone]
+      );
+      lastPumpByZoneRef.current[zone] = payload.pump === "ON";
       client.publish(topic, JSON.stringify(payload));
     },
     [topicPrefix, topicGroup]
@@ -356,7 +370,10 @@ export function DashboardClient({
                   · Gas MQ-2 {topUrgent.latest.gasAdc ?? "Err"} ADC · Muka air{" "}
                   {topUrgent.latest.waterCm !== null
                     ? `${topUrgent.latest.waterCm.toFixed(1)} cm`
-                    : "Err"}{" "}
+                    : "Err"}
+                  {topUrgent.latest.pumpOn !== null
+                    ? ` · Pompa ${topUrgent.latest.pumpOn ? "ON" : "OFF"}`
+                    : ""}{" "}
                   · {RISK_META[topUrgent.latest.level].ledHint}
                 </p>
               </div>

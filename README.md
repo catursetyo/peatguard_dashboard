@@ -10,7 +10,7 @@ Built with **Next.js (App Router, TypeScript)**, **Tailwind CSS**, **MQTT.js (EM
 - **Hybrid Real-Time + Historical Telemetry**:
   - Live 3-second stream via **EMQX WebSocket Secure** (`wss://broker.emqx.io:8084/mqtt`, subscribing to `peatguard/+/k_6/telemetry`).
   - Historical feed proxy (`/api/history`) pulling from **ThingSpeak Channel `3612059`** (`field1` RH, `field2` Air °C, `field3` Soil °C, `field4` Water cm, `field5` Gas ADC, `field6` Risk Level).
-- **Interactive Telemetry Charts**: Dual responsive charts with ESP32 threshold reference lines (`40 cm` Siaga, `45 °C` & `220 ADC` Api Aktif) and safe gaps for invalid sensor sentinels (`-1` / DHT error).
+- **Interactive Telemetry Charts**: Dual responsive charts with ESP32 threshold reference lines (`27 cm` Siaga, `30 cm` / `40 °C` / `1500 ADC` Api Aktif), live pump status (`ON`/`OFF`, auto `>26 cm` / off `≤25 cm` or Level 1), and safe gaps for invalid sensor sentinels (`-1` / sonar outside `2–450 cm` / DHT error).
 - **3-Zone Priority Ranking (0–100) + Virtual Simulator**:
   - Composite score weighted per proposal §4.4 (40% water depth, 30% soil heat, 15% air dryness, 15% gas spike) calibrated to the revised ESP32 thresholds, with automatic **95–100 override** on **Level 4 (Api Aktif)**.
   - Built-in **Zona B & Zona C** virtual simulator publishing ESP32-format JSON directly to EMQX (`peatguard/zona_b/k_6/telemetry` and `peatguard/zona_c/k_6/telemetry`) with quick presets and 3-second auto-publish mode.

@@ -26,6 +26,7 @@ interface ChartDatum {
   timeLabel: string;
   fullTime: string;
   source: string;
+  pumpLabel: string | null;
   waterCm: number | null;
   soilC: number | null;
   gasAdc: number | null;
@@ -66,12 +67,16 @@ function PaperTooltip({
         </span>
         <span className="text-[10.5px] font-bold text-ink-muted">
           {row?.source}
+          {row?.pumpLabel ? ` · ${row.pumpLabel}` : ""}
         </span>
       </div>
       <div className="space-y-1">
         {payload.map((entry) => {
           const unit = entry.dataKey ? (TOOLTIP_UNITS[entry.dataKey] ?? "") : "";
           const isHot =
+            (entry.dataKey === "waterCm" &&
+              typeof entry.value === "number" &&
+              entry.value > FIRMWARE_THRESHOLDS.waterApiGtCm) ||
             (entry.dataKey === "soilC" &&
               typeof entry.value === "number" &&
               entry.value >= FIRMWARE_THRESHOLDS.soilApiMinC) ||
@@ -199,6 +204,8 @@ export function TelemetryCharts({
         second: "2-digit",
       }),
       source: pt.source === "mqtt" ? "EMQX Live" : "ThingSpeak",
+      pumpLabel:
+        pt.pumpOn === null ? null : pt.pumpOn ? "Pompa ON" : "Pompa OFF",
       waterCm: pt.waterCm,
       soilC: pt.soilC,
       gasAdc: pt.gasAdc,
@@ -292,7 +299,9 @@ export function TelemetryCharts({
                 Muka Air &amp; Suhu Bawah Tanah
               </h3>
               <p className="mt-0.5 text-[12px] text-ink-muted">
-                Garis batas: Siaga 40 cm · Api Aktif 45 °C
+                Garis batas: Siaga {FIRMWARE_THRESHOLDS.waterSiagaGtCm} cm · Api
+                Aktif {FIRMWARE_THRESHOLDS.waterApiGtCm} cm /{" "}
+                {FIRMWARE_THRESHOLDS.soilApiMinC} °C
               </p>
             </div>
 
@@ -335,7 +344,11 @@ export function TelemetryCharts({
                       yAxisId="water"
                       stroke="#104F73"
                       width={46}
-                      domain={[0, "auto"]}
+                      domain={[
+                        0,
+                        (dataMax: number) =>
+                          Math.max(36, Math.ceil(dataMax * 1.15)),
+                      ]}
                       tick={{
                         fill: "#104F73",
                         fontSize: 10.5,
@@ -351,7 +364,11 @@ export function TelemetryCharts({
                       orientation="right"
                       stroke="#DE3522"
                       width={44}
-                      domain={[0, "auto"]}
+                      domain={[
+                        0,
+                        (dataMax: number) =>
+                          Math.max(48, Math.ceil(dataMax * 1.15)),
+                      ]}
                       tick={{
                         fill: "#DE3522",
                         fontSize: 10.5,
@@ -371,9 +388,25 @@ export function TelemetryCharts({
                       strokeDasharray="4 4"
                       label={
                         <ThresholdPillLabel
-                          text="Siaga 40 cm"
+                          text={`Siaga ${FIRMWARE_THRESHOLDS.waterSiagaGtCm} cm`}
                           fill="#1B6B93"
                           width={74}
+                          dx={6}
+                          dy={5}
+                        />
+                      }
+                    />
+                    <ReferenceLine
+                      yAxisId="water"
+                      y={FIRMWARE_THRESHOLDS.waterApiGtCm}
+                      stroke="#F25C2A"
+                      strokeOpacity={0.7}
+                      strokeDasharray="4 4"
+                      label={
+                        <ThresholdPillLabel
+                          text={`Api ${FIRMWARE_THRESHOLDS.waterApiGtCm} cm`}
+                          fill="#F25C2A"
+                          width={64}
                           dx={6}
                           dy={-20}
                         />
@@ -387,10 +420,11 @@ export function TelemetryCharts({
                       strokeDasharray="4 4"
                       label={
                         <ThresholdPillLabel
-                          text="Api Aktif 45 °C"
+                          text={`Api ${FIRMWARE_THRESHOLDS.soilApiMinC} °C`}
                           fill="#DE3522"
-                          width={88}
-                          dx={86}
+                          width={64}
+                          align="right"
+                          dx={6}
                           dy={-20}
                         />
                       }
@@ -455,7 +489,7 @@ export function TelemetryCharts({
                 Gas/Asap &amp; Kondisi Atmosfer
               </h3>
               <p className="mt-0.5 text-[12px] text-ink-muted">
-                Garis batas: Api Aktif 220 ADC
+                Garis batas: Api Aktif {FIRMWARE_THRESHOLDS.gasApiMinAdc} ADC
               </p>
             </div>
 
@@ -493,8 +527,12 @@ export function TelemetryCharts({
                     <YAxis
                       yAxisId="gas"
                       stroke="#B82019"
-                      width={38}
-                      domain={[0, "auto"]}
+                      width={44}
+                      domain={[
+                        0,
+                        (dataMax: number) =>
+                          Math.max(1800, Math.ceil(dataMax * 1.15)),
+                      ]}
                       tick={{
                         fill: "#B82019",
                         fontSize: 10.5,
@@ -528,9 +566,9 @@ export function TelemetryCharts({
                       strokeDasharray="4 4"
                       label={
                         <ThresholdPillLabel
-                          text="Api Aktif 220 ADC"
+                          text={`Api Aktif ${FIRMWARE_THRESHOLDS.gasApiMinAdc} ADC`}
                           fill="#B82019"
-                          width={106}
+                          width={112}
                           align="right"
                           dx={6}
                           dy={6}

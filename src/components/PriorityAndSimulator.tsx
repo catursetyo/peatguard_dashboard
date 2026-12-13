@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import {
   classifyRiskLevel,
   computePriorityScore,
+  deriveAutoPumpState,
   FIRMWARE_THRESHOLDS,
   RISK_META,
   SIMULATOR_PRESETS,
@@ -34,17 +35,19 @@ interface DraftReadings {
 function getSliderFillColor(field: keyof DraftReadings, value: number): string {
   switch (field) {
     case "waterCm":
-      if (value > FIRMWARE_THRESHOLDS.waterSiagaGtCm) return "#DE3522";
-      if (value >= FIRMWARE_THRESHOLDS.waterWaspadaMinCm) return "#1B6B93";
+      if (value > FIRMWARE_THRESHOLDS.waterApiGtCm) return "#DE3522";
+      if (value > FIRMWARE_THRESHOLDS.waterSiagaGtCm) return "#F25C2A";
+      if (value >= FIRMWARE_THRESHOLDS.waterWaspadaMinCm) return "#FFB33B";
       return "#1B6B93";
     case "soilC":
       if (value >= FIRMWARE_THRESHOLDS.soilApiMinC) return "#DE3522";
-      if (value >= 35) return "#F25C2A";
+      if (value >= 32) return "#F25C2A";
       if (value >= FIRMWARE_THRESHOLDS.soilAmanLtC) return "#FFB33B";
       return "#1B6B93";
     case "gasAdc":
       if (value >= FIRMWARE_THRESHOLDS.gasApiMinAdc) return "#DE3522";
-      if (value >= 150) return "#F25C2A";
+      if (value >= 1000) return "#F25C2A";
+      if (value >= 600) return "#FFB33B";
       return "#1B6B93";
     case "airC":
       if (value >= FIRMWARE_THRESHOLDS.airSiagaMinC) return "#DE3522";
@@ -90,6 +93,13 @@ export function PriorityAndSimulator({
   const previewLevel = classifyRiskLevel(activeDraft);
   const previewPriority = computePriorityScore(activeDraft, previewLevel);
   const previewPalette = RISK_PALETTE[previewLevel];
+  const latestTargetPump =
+    rankedZones.find((r) => r.zoneId === targetZone)?.latest?.pumpOn ?? false;
+  const previewPumpOn = deriveAutoPumpState(
+    activeDraft.waterCm,
+    previewLevel,
+    latestTargetPump
+  );
 
   useEffect(() => {
     if (!mqttConnected) return;
@@ -226,6 +236,9 @@ export function PriorityAndSimulator({
                       : "Err"}{" "}
                     · Gas {item.latest.gasAdc ?? "Err"} · RH{" "}
                     {item.latest.rh !== null ? `${item.latest.rh}%` : "Err"}
+                    {item.latest.pumpOn !== null
+                      ? ` · Pompa ${item.latest.pumpOn ? "ON" : "OFF"}`
+                      : ""}
                   </p>
                 )}
               </button>
@@ -289,8 +302,8 @@ export function PriorityAndSimulator({
               {
                 key: "waterCm",
                 label: "Muka Air",
-                min: 0,
-                max: 60,
+                min: 2,
+                max: 45,
                 step: 0.5,
                 unit: "cm",
                 format: (v: number) => v.toFixed(1),
@@ -299,7 +312,7 @@ export function PriorityAndSimulator({
                 key: "soilC",
                 label: "Suhu Tanah",
                 min: 18,
-                max: 65,
+                max: 60,
                 step: 0.5,
                 unit: "°C",
                 format: (v: number) => v.toFixed(1),
@@ -307,9 +320,9 @@ export function PriorityAndSimulator({
               {
                 key: "gasAdc",
                 label: "Gas MQ-2",
-                min: 20,
-                max: 600,
-                step: 5,
+                min: 0,
+                max: 4095,
+                step: 25,
                 unit: "ADC",
                 format: (v: number) => String(Math.round(v)),
               },
@@ -374,12 +387,22 @@ export function PriorityAndSimulator({
           })}
         </div>
 
-        <div className="paper-well mt-4 flex items-center justify-between rounded-[12px] px-3.5 py-2.5 text-[12.5px]">
+        <div className="paper-well mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[12px] px-3.5 py-2.5 text-[12.5px]">
           <span className="font-bold text-ink-muted">Klasifikasi:</span>
-          <span className={`font-bold ${previewPalette.text}`}>
-            Level {previewLevel} · {RISK_META[previewLevel].label}{" "}
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-bold">
+            <span className={previewPalette.text}>
+              Level {previewLevel} · {RISK_META[previewLevel].label}
+            </span>
             <span className="font-mono text-ink">
               ({previewPriority.score}/100)
+            </span>
+            <span className="text-ink-muted">·</span>
+            <span
+              className={`font-mono text-[12px] ${
+                previewPumpOn ? "text-ocean" : "text-ink-muted"
+              }`}
+            >
+              Pompa {previewPumpOn ? "ON" : "OFF"}
             </span>
           </span>
         </div>

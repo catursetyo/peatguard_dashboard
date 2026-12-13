@@ -108,10 +108,11 @@ export function SensorCards({
       value: water,
       display: water !== null ? water.toFixed(1) : null,
       unit: "cm",
-      barPct: water !== null ? clampPct((water / 60) * 100) : 0,
-      hint: `<${FIRMWARE_THRESHOLDS.waterWaspadaMinCm} Aman · >${FIRMWARE_THRESHOLDS.waterSiagaGtCm} Siaga`,
+      barPct: water !== null ? clampPct((water / 40) * 100) : 0,
+      hint: `<${FIRMWARE_THRESHOLDS.waterWaspadaMinCm} Aman · >${FIRMWARE_THRESHOLDS.waterSiagaGtCm} Siaga · >${FIRMWARE_THRESHOLDS.waterApiGtCm} Api`,
       accent: getMetricAccent(water, {
-        critical: water !== null && water > FIRMWARE_THRESHOLDS.waterSiagaGtCm,
+        critical: water !== null && water > FIRMWARE_THRESHOLDS.waterApiGtCm,
+        high: water !== null && water > FIRMWARE_THRESHOLDS.waterSiagaGtCm,
         warning:
           water !== null && water >= FIRMWARE_THRESHOLDS.waterWaspadaMinCm,
       }),
@@ -122,11 +123,11 @@ export function SensorCards({
       value: soil,
       display: soil !== null ? soil.toFixed(1) : null,
       unit: "°C",
-      barPct: soil !== null ? clampPct((soil / 60) * 100) : 0,
+      barPct: soil !== null ? clampPct((soil / 55) * 100) : 0,
       hint: `<${FIRMWARE_THRESHOLDS.soilAmanLtC} Aman · ≥${FIRMWARE_THRESHOLDS.soilApiMinC} Api Aktif`,
       accent: getMetricAccent(soil, {
         critical: soil !== null && soil >= FIRMWARE_THRESHOLDS.soilApiMinC,
-        high: soil !== null && soil >= 35,
+        high: soil !== null && soil >= 32,
         warning: soil !== null && soil >= FIRMWARE_THRESHOLDS.soilAmanLtC,
       }),
     },
@@ -136,11 +137,12 @@ export function SensorCards({
       value: gas,
       display: gas !== null ? String(gas) : null,
       unit: "ADC",
-      barPct: gas !== null ? clampPct((gas / 420) * 100) : 0,
-      hint: `≥${FIRMWARE_THRESHOLDS.gasApiMinAdc} Api Aktif`,
+      barPct: gas !== null ? clampPct((gas / 3000) * 100) : 0,
+      hint: `≥${FIRMWARE_THRESHOLDS.gasApiMinAdc} Api Aktif (0–${FIRMWARE_THRESHOLDS.gasMaxAdc})`,
       accent: getMetricAccent(gas, {
         critical: gas !== null && gas >= FIRMWARE_THRESHOLDS.gasApiMinAdc,
-        warning: gas !== null && gas >= 150,
+        high: gas !== null && gas >= 1000,
+        warning: gas !== null && gas >= 600,
       }),
     },
     {
@@ -189,14 +191,14 @@ export function SensorCards({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 border-t border-[#E6D1AE] pt-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-0 lg:border-t-0 lg:pt-0">
-            <div className="sm:pr-6">
+          <div className="grid grid-cols-2 gap-3 border-t border-[#E6D1AE] pt-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-0 lg:border-t-0 lg:pt-0">
+            <div className="sm:pr-5">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#637887]">
                 Status Risiko
               </div>
               {level && palette && riskInfo ? (
                 <div
-                  className={`mt-1 flex items-center gap-2 text-[15px] font-extrabold ${palette.text}`}
+                  className={`mt-1 flex items-center gap-2 text-[14.5px] font-extrabold sm:text-[15px] ${palette.text}`}
                 >
                   <span
                     className={`h-2.5 w-2.5 shrink-0 rounded-full ${palette.dot} ${
@@ -214,23 +216,47 @@ export function SensorCards({
               )}
             </div>
 
-            <div className="border-t border-[#E6D1AE] pt-2.5 sm:border-l sm:border-t-0 sm:px-6 sm:pt-0">
+            <div className="border-l border-[#E6D1AE] pl-3 sm:px-5">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#637887]">
                 Prioritas
               </div>
-              <div className="mt-0.5 font-mono text-[22px] font-extrabold leading-tight tabular-nums text-ink">
+              <div className="mt-0.5 font-mono text-[20px] font-extrabold leading-tight tabular-nums text-ink sm:text-[22px]">
                 {priority ? priority.score : "—"}
-                <span className="text-[13px] font-semibold text-ink-muted">
+                <span className="text-[12.5px] font-semibold text-ink-muted sm:text-[13px]">
                   /100
                 </span>
               </div>
             </div>
 
-            <div className="border-t border-[#E6D1AE] pt-2.5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+            <div
+              title={`Auto pompa: ON >${FIRMWARE_THRESHOLDS.pumpOnGtCm} cm (siklus 2 dtk / jeda 1 dtk) · OFF ≤${FIRMWARE_THRESHOLDS.pumpOffLteCm} cm atau Level 1`}
+              className="border-t border-[#E6D1AE] pt-2.5 sm:border-l sm:border-t-0 sm:px-5 sm:pt-0"
+            >
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#637887]">
+                Pompa Air
+              </div>
+              {latest?.pumpOn === true ? (
+                <div className="mt-1 flex items-center gap-1.5 text-[14.5px] font-extrabold text-ocean sm:text-[15px]">
+                  <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-sky-cut" />
+                  <span>ON · Aktif</span>
+                </div>
+              ) : latest?.pumpOn === false ? (
+                <div className="mt-1 flex items-center gap-1.5 text-[14.5px] font-bold text-ink-muted sm:text-[15px]">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-edge" />
+                  <span>OFF · Siaga</span>
+                </div>
+              ) : (
+                <div className="mt-1 font-mono text-[15px] font-bold text-ink-muted">
+                  —
+                </div>
+              )}
+            </div>
+
+            <div className="border-l border-t border-[#E6D1AE] pl-3 pt-2.5 sm:border-t-0 sm:pl-5 sm:pt-0">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#637887]">
                 Pembaruan
               </div>
-              <div className="mt-1 font-mono text-[15px] font-bold leading-tight tabular-nums text-ink">
+              <div className="mt-1 font-mono text-[14.5px] font-bold leading-tight tabular-nums text-ink sm:text-[15px]">
                 {formatRelativeAge(latest?.timestamp ?? null, nowMs)}
               </div>
             </div>
