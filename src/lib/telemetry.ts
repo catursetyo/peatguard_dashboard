@@ -12,6 +12,7 @@ export interface SensorReadings {
 export interface TelemetryPoint extends SensorReadings {
   node: ZoneId;
   level: RiskLevel;
+  pumpOn: boolean | null; // Live EMQX reports "ON" | "OFF"; ThingSpeak 6-field history is null
   timestamp: number; // Unix epoch ms
   source: "mqtt" | "thingspeak";
 }
@@ -68,7 +69,7 @@ export const RISK_META: Record<
   1: {
     label: "Aman",
     summary: "Kondisi gambut basah dan stabil.",
-    ledHint: "LED Hijau aktif, buzzer mati",
+    ledHint: "LED Hijau aktif, buzzer & pompa mati",
   },
   2: {
     label: "Waspada",
@@ -82,18 +83,24 @@ export const RISK_META: Record<
   },
   4: {
     label: "Api Aktif",
-    summary: "Indikasi smoldering/asap terdeteksi — prioritas utama!",
+    summary: "Indikasi smoldering/asap atau kekeringan ekstrem — prioritas utama!",
     ledHint: "LED Merah & buzzer menyala kontinu",
   },
 };
 
-// Revised ESP32 firmware thresholds (kept in one place for parity with C++ loop)
+// Exact ESP32 firmware thresholds (kept in one place for 1:1 parity with C++ loop)
 export const FIRMWARE_THRESHOLDS = {
-  waterWaspadaMinCm: 25,
-  waterSiagaGtCm: 40,
+  sonarMinValidCm: 2,
+  sonarMaxValidCm: 450,
+  waterWaspadaMinCm: 23,
+  waterSiagaGtCm: 27,
+  waterApiGtCm: 30,
+  pumpOnGtCm: 26,
+  pumpOffLteCm: 25,
   soilAmanLtC: 25,
-  soilApiMinC: 45,
-  gasApiMinAdc: 220,
+  soilApiMinC: 40,
+  gasApiMinAdc: 1500,
+  gasMaxAdc: 4095,
   airSiagaMinC: 35,
   rhSiagaMaxPct: 40,
   rhWaspadaMaxPct: 50,
@@ -105,19 +112,19 @@ export const SIMULATOR_PRESETS: Record<
 > = {
   1: {
     name: "Aman",
-    readings: { waterCm: 14.5, soilC: 23.2, gasAdc: 65, airC: 28.4, rh: 72 },
+    readings: { waterCm: 16.5, soilC: 23.2, gasAdc: 280, airC: 28.4, rh: 72 },
   },
   2: {
     name: "Waspada",
-    readings: { waterCm: 31.0, soilC: 29.8, gasAdc: 115, airC: 31.6, rh: 48 },
+    readings: { waterCm: 25.0, soilC: 29.8, gasAdc: 520, airC: 31.6, rh: 48 },
   },
   3: {
     name: "Siaga",
-    readings: { waterCm: 45.5, soilC: 37.4, gasAdc: 175, airC: 36.2, rh: 36 },
+    readings: { waterCm: 28.5, soilC: 35.4, gasAdc: 980, airC: 36.2, rh: 36 },
   },
   4: {
     name: "Api Aktif",
-    readings: { waterCm: 48.0, soilC: 49.6, gasAdc: 340, airC: 38.5, rh: 32 },
+    readings: { waterCm: 33.5, soilC: 44.6, gasAdc: 2150, airC: 38.5, rh: 32 },
   },
 };
 
@@ -136,6 +143,24 @@ function toFiniteNumber(value: unknown): number | null {
   return null;
 }
 
+function parsePumpState(value: unknown): boolean | null {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "string") {
+    const upper = value.trim().toUpperCase();
+    if (upper === "ON" || upper === "1" || upper === "TRUE") return true;
+    if (upper === "OFF" || upper === "0" || upper === "FALSE") return false;
+  }
+  return null;
+}
+
+function isValidWaterCm(value: number | null): value is number {
+  return (
+    value !== null &&
+    value >= FIRMWARE_THRESHOLDS.sonarMinValidCm &&
+    value <= FIRMWARE_THRESHOLDS.sonarMaxValidCm
+  );
+}
+
 function normalizeReadings(raw: {
   waterCm: number | null;
   soilC: number | null;
@@ -143,12 +168,12 @@ function normalizeReadings(raw: {
   airC: number | null;
   rh: number | null;
 }): SensorReadings {
-  // Firmware uses -1.0f sentinel for sonar/DS18B20 failure and (0, 0) for DHT22 failure
-  const waterCm = raw.waterCm !== null && raw.waterCm >= 0 ? round1(raw.waterCm) : null;
+  // Firmware uses -1.0f sentinel for sonar (<2 or >450 cm)/DS18B20 failure and (0, 0) for DHT22 failure
+  const waterCm = isValidWaterCm(raw.waterCm) ? round1(raw.waterCm) : null;
   const soilC = raw.soilC !== null && raw.soilC >= 0 ? round1(raw.soilC) : null;
   const gasAdc =
     raw.gasAdc !== null && raw.gasAdc >= 0
-      ? Math.min(4095, Math.round(raw.gasAdc))
+      ? Math.min(FIRMWARE_THRESHOLDS.gasMaxAdc, Math.round(raw.gasAdc))
       : null;
 
   const dhtFailed = raw.airC === 0 && raw.rh === 0;
@@ -177,16 +202,34 @@ function normalizeRange(value: number, low: number, high: number): number {
 }
 
 /**
- * Exact mirror of the revised ESP32 firmware classification logic in loop().
+ * Exact mirror of ESP32 CTRL_AUTO pump hysteresis in updatePumpStateMachine():
+ * - Level 1 (lampu hijau) or water <= 25.0 cm (or invalid) -> OFF
+ * - water > 26.0 cm -> ON (cycles 2s ON / 1s pause on hardware)
+ * - 25.0 < water <= 26.0 cm -> keeps previous state (defaults to OFF)
+ */
+export function deriveAutoPumpState(
+  waterCm: number | null,
+  level: RiskLevel,
+  prevPumpOn = false
+): boolean {
+  if (level === 1 || !isValidWaterCm(waterCm)) return false;
+  if (waterCm <= FIRMWARE_THRESHOLDS.pumpOffLteCm) return false;
+  if (waterCm > FIRMWARE_THRESHOLDS.pumpOnGtCm) return true;
+  return prevPumpOn;
+}
+
+/**
+ * Exact mirror of the ESP32 firmware classification logic in loop().
  */
 export function classifyRiskLevel(r: SensorReadings): RiskLevel {
-  const waterValid = r.waterCm !== null && r.waterCm >= 0;
+  const waterValid = isValidWaterCm(r.waterCm);
   const soilValid = r.soilC !== null;
   const airValid = r.airC !== null;
   const rhValid = r.rh !== null;
   const gasValid = r.gasAdc !== null;
 
   const apiAktif =
+    (waterValid && r.waterCm! > FIRMWARE_THRESHOLDS.waterApiGtCm) ||
     (soilValid && r.soilC! >= FIRMWARE_THRESHOLDS.soilApiMinC) ||
     (gasValid && r.gasAdc! >= FIRMWARE_THRESHOLDS.gasApiMinAdc);
 
@@ -219,17 +262,29 @@ export function classifyRiskLevel(r: SensorReadings): RiskLevel {
 }
 
 /**
- * Proposal §4.4 composite priority score (0..100):
+ * Composite priority score (0..100):
  * 40% water drop + 30% soil heat + 15% air dryness + 15% gas spike,
- * calibrated to revised ESP32 thresholds, with Level 4 override to 95..100.
+ * calibrated to current ESP32 thresholds, with Level 4 override to 95..100.
  */
 export function computePriorityScore(
   r: SensorReadings,
   level: RiskLevel
 ): PriorityResult {
-  const waterNorm = r.waterCm !== null ? normalizeRange(r.waterCm, 10, 50) : 0;
-  const soilNorm = r.soilC !== null ? normalizeRange(r.soilC, 25, 45) : 0;
-  const gasNorm = r.gasAdc !== null ? normalizeRange(r.gasAdc, 80, 220) : 0;
+  const waterNorm = isValidWaterCm(r.waterCm)
+    ? normalizeRange(r.waterCm, 12, FIRMWARE_THRESHOLDS.waterApiGtCm)
+    : 0;
+  const soilNorm =
+    r.soilC !== null
+      ? normalizeRange(
+          r.soilC,
+          FIRMWARE_THRESHOLDS.soilAmanLtC,
+          FIRMWARE_THRESHOLDS.soilApiMinC
+        )
+      : 0;
+  const gasNorm =
+    r.gasAdc !== null
+      ? normalizeRange(r.gasAdc, 200, FIRMWARE_THRESHOLDS.gasApiMinAdc)
+      : 0;
 
   const airParts: number[] = [];
   if (r.rh !== null) airParts.push(normalizeRange(75 - r.rh, 0, 45)); // 75% -> 0, 30% -> 1
@@ -247,11 +302,18 @@ export function computePriorityScore(
   };
 
   if (level === 4) {
+    const waterExcess = isValidWaterCm(r.waterCm)
+      ? normalizeRange(r.waterCm, FIRMWARE_THRESHOLDS.waterApiGtCm, 45)
+      : 0;
     const soilExcess =
-      r.soilC !== null ? normalizeRange(r.soilC, 45, 65) : 0;
+      r.soilC !== null
+        ? normalizeRange(r.soilC, FIRMWARE_THRESHOLDS.soilApiMinC, 60)
+        : 0;
     const gasExcess =
-      r.gasAdc !== null ? normalizeRange(r.gasAdc, 220, 1000) : 0;
-    const severity = Math.max(soilExcess, gasExcess);
+      r.gasAdc !== null
+        ? normalizeRange(r.gasAdc, FIRMWARE_THRESHOLDS.gasApiMinAdc, 3500)
+        : 0;
+    const severity = Math.max(waterExcess, soilExcess, gasExcess);
     return {
       score: Math.min(100, Math.round(95 + severity * 5)),
       breakdown,
@@ -285,7 +347,8 @@ export function buildTelemetryTopic(
 
 export function buildFirmwarePayload(
   zone: ZoneId,
-  readings: SensorReadings
+  readings: SensorReadings,
+  prevPumpOn = false
 ): {
   node: ZoneId;
   water_cm: number;
@@ -294,16 +357,19 @@ export function buildFirmwarePayload(
   air_c: number;
   rh: number;
   level: RiskLevel;
+  pump: "ON" | "OFF";
 } {
   const level = classifyRiskLevel(readings);
+  const pumpOn = deriveAutoPumpState(readings.waterCm, level, prevPumpOn);
   return {
     node: zone,
-    water_cm: readings.waterCm ?? -1,
+    water_cm: isValidWaterCm(readings.waterCm) ? readings.waterCm : -1,
     soil_c: readings.soilC ?? -1,
     gas_adc: readings.gasAdc ?? 0,
     air_c: readings.airC ?? 0,
     rh: readings.rh ?? 0,
     level,
+    pump: pumpOn ? "ON" : "OFF",
   };
 }
 
@@ -347,6 +413,7 @@ export function parseMqttTelemetry(
     node,
     ...readings,
     level,
+    pumpOn: parsePumpState(record.pump),
     timestamp: now,
     source: "mqtt",
   };
@@ -391,6 +458,7 @@ export function mapThingSpeakFeeds(
       node,
       ...readings,
       level,
+      pumpOn: null,
       timestamp,
       source: "thingspeak",
     });
